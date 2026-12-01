@@ -482,12 +482,25 @@ function renderAbout(){
   <h3>Filters <span>the categories on the Work page · rename, add or remove</span></h3>
   <div id="filt">${Object.entries(S.disc).map(([k,v])=>`<div class="cr" style="display:grid;gap:6px;margin-bottom:6px;grid-template-columns:1fr 110px 28px"><input data-disc="${esc(k)}" value="${esc(v)}"><span class="hint" style="align-self:center">${esc(k)} · ${S.projects.filter(p=>p.disc.includes(k)).length} projects</span><button data-rmf="${esc(k)}" title="Remove filter">✕</button></div>`).join('')}</div>
   <p><button id="addF">+ Add filter</button></p>
+  <h3>Site icon <span>the little icon in the browser tab (favicon) · square image, PNG with transparency works best</span></h3>
+  <div class="row" style="display:flex;gap:16px;align-items:center">
+    <div id="favPrev" style="width:64px;height:64px;border:1px solid var(--line);background:var(--soft) center/contain no-repeat"></div>
+    <div><button id="favBtn">Choose image…</button><input type="file" id="favPick" accept="image/*" class="hidden">
+    <p class="hint">It is cropped to a square and saved as favicon.png. Browsers keep the old icon for a while: open the site in a private window to check.</p></div>
+  </div>
   <h3>Font <span>system fonts work offline · other names load from Google Fonts (fonts.google.com)</span></h3>
   <div class="row r2"><div><label>Font name</label><input id="s-font" list="fontlist" value="${esc(s.font)}" placeholder="Helvetica Neue">
   <datalist id="fontlist">${['Helvetica Neue','Arial','Times New Roman','Courier New','Inter','Space Grotesk','IBM Plex Sans','IBM Plex Mono','DM Sans','Manrope','Archivo','Work Sans','Space Mono','EB Garamond','Instrument Serif','Playfair Display'].map(f=>`<option value="${f}">`).join('')}</datalist>
   <p class="hint">Pick from the list or type any Google Font name exactly as written on fonts.google.com.</p></div>
   <div><label>Preview</label><div id="fontPrev" style="font-size:22px;line-height:1.2;padding:6px 0">Némo Rota — Direction, Art direction<br><b>nemo.rota@gmail.com</b></div></div></div>`;
   const lines=v=>v.split('\n').map(x=>x.trim()).filter(Boolean);
+  url('favicon.png').then(u=>{if(u)$('#favPrev').style.backgroundImage=`url("${u}${online&&!pending.has('favicon.png')?'?'+Date.now():''}")`});
+  $('#favBtn').onclick=()=>$('#favPick').click();
+  $('#favPick').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+    const img=await createImageBitmap(f);const n=Math.min(img.width,img.height),c=document.createElement('canvas');c.width=c.height=512;
+    c.getContext('2d').drawImage(img,(img.width-n)/2,(img.height-n)/2,n,n,0,0,512,512);
+    const blob=await new Promise(r=>c.toBlob(r,'image/png'));await writeFile('favicon.png',blob);touch();
+    const u=URL.createObjectURL(blob);urlCache.set('favicon.png',u);$('#favPrev').style.backgroundImage=`url("${u}")`};
   ['name','email','about','vimeo','note'].forEach(k=>$('#s-'+k).oninput=e=>{s[k]=e.target.value;touch()});
   ['textSize','titleSize'].forEach(k=>$('#s-'+k).oninput=e=>{s[k]=+e.target.value||100;touch()});
   $('#s-instagram').oninput=e=>{s.instagram=e.target.value.replace(/^@/,'').trim();touch()};
