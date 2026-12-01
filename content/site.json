@@ -56,7 +56,6 @@
     "theme"
   ],
   "intro": {
-    "on": true,
     "file": "/media/intro/showreel.mp4",
     "small": "/media/intro/showreel-720.mp4",
     "poster": "/media/intro/showreel-poster.jpg",
@@ -66,11 +65,11 @@
         "Experimentation"
       ],
       [
-        2.0,
+        2,
         "The Martinez Brothers Impressions"
       ],
       [
-        3.0,
+        3,
         "Under Armour Bouncy Tee"
       ],
       [
@@ -157,6 +156,7 @@
         26.85,
         "Experimentation"
       ]
-    ]
+    ],
+    "on": false
   }
 }
