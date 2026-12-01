@@ -1,0 +1,47 @@
+{
+  "name": "Némo Rota",
+  "about": "Director, art director and graphic designer working between Paris, Barcelona and New York. Building films, campaigns and identities for sport, music and fashion, currently working as an Art Director in house at Slaps Creative.",
+  "practice": [
+    "Direction",
+    "Art direction",
+    "Graphic design"
+  ],
+  "clients": [
+    "Adidas",
+    "Salomon",
+    "Nike",
+    "Under Armour",
+    "Burberry",
+    "NuModa"
+  ],
+  "based": [
+    "Paris",
+    "Barcelona",
+    "New York"
+  ],
+  "email": "nemo.rota@gmail.com",
+  "instagram": "nemo.pnj",
+  "vimeo": "https://vimeo.com/user140792521",
+  "note": "",
+  "textSize": 100,
+  "titleSize": 100,
+  "filters": [
+    {
+      "code": "D",
+      "label": "Direction"
+    },
+    {
+      "code": "AD",
+      "label": "Art direction"
+    },
+    {
+      "code": "GD",
+      "label": "Graphic design"
+    },
+    {
+      "code": "VFX",
+      "label": "VFX / CGI"
+    }
+  ],
+  "font": "Helvetica Neue"
+}

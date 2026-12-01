@@ -1,0 +1,132 @@
+# Decap CMS — the online admin at yoursite.com/admin
+# Replace YOUR-GITHUB-USERNAME below with your GitHub username (see SETUP.md, step 3).
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/nemo-rota-website
+  branch: main
+  commit_messages:
+    update: "Update {{slug}} (admin)"
+    uploadMedia: "Upload {{path}} (admin)"
+
+site_url: /
+display_url: /
+logo_url: ""
+locale: en
+
+# Files you upload in the admin go here
+media_folder: "media/uploads"
+public_folder: "/media/uploads"
+
+collections:
+  - name: "content"
+    label: "Website"
+    editor: { preview: false }
+    files:
+
+      - name: "projects"
+        label: "Projects"
+        file: "content/projects.json"
+        fields:
+          - label: "Projects (drag to reorder — the order on the site)"
+            name: "projects"
+            widget: "list"
+            collapsed: true
+            summary: "{{fields.title}}  ·  {{fields.client}}  {{fields.year}}"
+            add_to_top: true
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Client", name: "client", widget: "string", required: false }
+              - { label: "Year", name: "year", widget: "string", required: false }
+              - label: "Disciplines (filters — edit the list in About & Contact → Filters)"
+                name: "disciplines"
+                widget: "relation"
+                collection: "content"
+                file: "site"
+                search_fields: ["filters.*.label"]
+                value_field: "filters.*.code"
+                display_fields: ["filters.*.label"]
+                multiple: true
+                required: false
+              - { label: "Series (optional, e.g. Innovations)", name: "series", widget: "string", required: false }
+              - { label: "Vimeo link (shown first)", name: "vimeo", widget: "string", required: false, hint: "Paste the full Vimeo link, e.g. https://vimeo.com/123456789" }
+              - { label: "YouTube link (shown first)", name: "youtube", widget: "string", required: false }
+              - { label: "Description (optional)", name: "description", widget: "text", required: false }
+              - { label: "Hide this project", name: "hidden", widget: "boolean", default: false, required: false }
+              - { label: "Cover image (optional — otherwise the first image)", name: "cover", widget: "image", required: false, choose_url: false }
+              - label: "Media (drag to reorder)"
+                name: "media"
+                widget: "list"
+                collapsed: true
+                summary: "{{fields.type}} — {{fields.file}}"
+                required: false
+                fields:
+                  - label: "Type"
+                    name: "type"
+                    widget: "select"
+                    default: "image"
+                    options:
+                      - { label: "Image", value: "image" }
+                      - { label: "Video — silent loop", value: "loop" }
+                      - { label: "Video — film with sound + controls", value: "film" }
+                  - { label: "File (image, or H.264 .mp4 video under ~50 MB)", name: "file", widget: "file", choose_url: false }
+                  - { label: "Poster (still image shown before a video plays)", name: "poster", widget: "image", required: false, choose_url: false }
+              - label: "Credits"
+                name: "credits"
+                widget: "list"
+                required: false
+                summary: "{{fields.role}}: {{fields.name}}"
+                fields:
+                  - { label: "Role", name: "role", widget: "string" }
+                  - { label: "Name", name: "name", widget: "string" }
+
+      - name: "site"
+        label: "About & Contact"
+        file: "content/site.json"
+        fields:
+          - { label: "Name", name: "name", widget: "string" }
+          - { label: "About text", name: "about", widget: "text" }
+          - { label: "Practice", name: "practice", widget: "list", field: { label: "Item", name: "item", widget: "string" } }
+          - { label: "Selected clients", name: "clients", widget: "list", field: { label: "Client", name: "client", widget: "string" } }
+          - { label: "Based", name: "based", widget: "list", field: { label: "City", name: "city", widget: "string" } }
+          - { label: "Email", name: "email", widget: "string" }
+          - { label: "Instagram handle (without @)", name: "instagram", widget: "string" }
+          - { label: "Vimeo link", name: "vimeo", widget: "string", required: false }
+          - { label: "Small note under About (optional)", name: "note", widget: "string", required: false }
+          - { label: "Text size (%) — 100 = default, e.g. 110 = bigger", name: "textSize", widget: "number", default: 100, min: 70, max: 160, value_type: "int", required: false }
+          - { label: "Big titles size (%) — About text, contact email, Titles view", name: "titleSize", widget: "number", default: 100, min: 50, max: 160, value_type: "int", required: false }
+          - { label: "Font (system font like Helvetica Neue / Arial, or any Google Font name e.g. Inter, Space Grotesk)", name: "font", widget: "string", default: "Helvetica Neue", required: false }
+          - { label: "Trash page: show the top bar (Catalogue / Play switch)", name: "trashBar", widget: "boolean", default: true, required: false }
+          - { label: "Trash page opens on", name: "trashMode", widget: "select", default: "cat", options: [{ label: "Catalogue (numbered grid)", value: "cat" }, { label: "Play (circle, drag)", value: "play" }], required: false }
+          - label: "Trash page: buttons in the top bar"
+            name: "trashButtons"
+            widget: "select"
+            multiple: true
+            required: false
+            default: ["circle", "shuffle", "stack", "tidy", "new", "instagram", "theme"]
+            options:
+              - { label: "Circle", value: "circle" }
+              - { label: "Shuffle", value: "shuffle" }
+              - { label: "Stack", value: "stack" }
+              - { label: "Tidy", value: "tidy" }
+              - { label: "New batch", value: "new" }
+              - { label: "Instagram link", value: "instagram" }
+              - { label: "Light / Dark", value: "theme" }
+          - label: "Filters (categories on the Work page)"
+            name: "filters"
+            widget: "list"
+            summary: "{{fields.label}} ({{fields.code}})"
+            fields:
+              - { label: "Name", name: "label", widget: "string" }
+              - { label: "Short code (unique, e.g. PH — don't change it once used)", name: "code", widget: "string" }
+
+      - name: "trash"
+        label: "Trash page"
+        file: "content/trash.json"
+        fields:
+          - label: "Items (each visit shows a random selection)"
+            name: "items"
+            widget: "list"
+            collapsed: true
+            add_to_top: true
+            summary: "{{fields.file}}"
+            field: { label: "Image or short video loop", name: "file", widget: "file", choose_url: false }

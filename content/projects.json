@@ -1,0 +1,2414 @@
+{
+  "projects": [
+    {
+      "title": "Under Armour HeatGear",
+      "client": "Under Armour",
+      "year": "2026",
+      "disciplines": [
+        "D",
+        "AD"
+      ],
+      "series": "Innovations",
+      "vimeo": "https://vimeo.com/1228024670",
+      "youtube": "",
+      "description": "",
+      "hidden": false,
+      "cover": "/media/under-armour-innovations-series/under-armour-innovations-series-v04-still3.webp",
+      "media": [
+        {
+          "type": "loop",
+          "file": "/media/under-armour-innovations-series/under-armour-innovations-series-v04-loop.mp4",
+          "poster": "/media/under-armour-innovations-series/under-armour-innovations-series-v04-still1.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/under-armour-innovations-series/under-armour-innovations-series-v04-still2.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/under-armour-heatgear/instasave-website-719476109-18595371073056294-1845770091238707814-n.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/under-armour-innovations-series/under-armour-innovations-series-v04-still3.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/under-armour-heatgear/instasave-website-aqpcmdfe5elovviv-ac7zxtn0-yfaeljjsq-d6hb9jfnbo4ncb6t-zebyxrqqbetccl9xgd2as6eudftuxsdg9nnqgd8wul2x2xk9fs.mp4",
+          "poster": "/media/under-armour-heatgear/instasave-website-aqpcmdfe5elovviv-ac7zxtn0-yfaeljjsq-d6hb9jfnbo4ncb6t-zebyxrqqbetccl9xgd2as6eudftuxsdg9nnqgd8wul2x2xk9fs-poster.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/under-armour-heatgear/instasave-website-aqmol9mmfq3pwwtsdr190icpjaz3ovszonbkepvg7jynfehqdpthikapmbjd6mqzz4o3so4rto89waeixmeozuax0asegogwudifolg.mp4",
+          "poster": "/media/under-armour-heatgear/instasave-website-aqmol9mmfq3pwwtsdr190icpjaz3ovszonbkepvg7jynfehqdpthikapmbjd6mqzz4o3so4rto89waeixmeozuax0asegogwudifolg-poster.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/under-armour-heatgear/instasave-website-720283146-18595371130056294-4681909498915721673-n.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/under-armour-heatgear/instasave-website-720509406-18595371115056294-8989216560550671578-n.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/under-armour-heatgear/instasave-website-aqncq0utskkuhh2-ljlhzivcggax8liwwbztu8xcslgcg-nqgsmx45uadhn8qhcnu9e60uv609uch7g3pvcotd33lqbc8omqptcn9l8.mp4",
+          "poster": "/media/under-armour-heatgear/instasave-website-aqncq0utskkuhh2-ljlhzivcggax8liwwbztu8xcslgcg-nqgsmx45uadhn8qhcnu9e60uv609uch7g3pvcotd33lqbc8omqptcn9l8-poster.webp"
+        }
+      ],
+      "credits": [
+        {
+          "role": "Directors",
+          "name": "Némo Rota, Laia Jornet"
+        },
+        {
+          "role": "Cinematographer",
+          "name": "Biel Capellas"
+        },
+        {
+          "role": "Production",
+          "name": "MadStuff"
+        },
+        {
+          "role": "Agency",
+          "name": "Slaps"
+        },
+        {
+          "role": "Set design",
+          "name": "Dani Flamarique"
+        },
+        {
+          "role": "Makeup",
+          "name": "Esther Carbonell"
+        },
+        {
+          "role": "Editor",
+          "name": "Ruben Somson"
+        },
+        {
+          "role": "Colorist",
+          "name": "Lucas Hope"
+        }
+      ]
+    },
+    {
+      "title": "Under Armour ColdGear",
+      "client": "Under Armour",
+      "year": "2026",
+      "disciplines": [
+        "D",
+        "AD"
+      ],
+      "series": "Innovations",
+      "vimeo": "https://vimeo.com/1240236708",
+      "youtube": "",
+      "description": "",
+      "hidden": false,
+      "cover": "/media/under-armour-innovations-series/under-armour-innovations-series-v02-still1.webp",
+      "media": [
+        {
+          "type": "loop",
+          "file": "/media/under-armour-innovations-series/under-armour-innovations-series-v02-loop.mp4",
+          "poster": "/media/under-armour-innovations-series/under-armour-innovations-series-v02-still1.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/under-armour-innovations-series/under-armour-innovations-series-v02-still2.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/under-armour-coldgear/instasave-website-926208994-18184677640434144-3221591174775300042-n.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/under-armour-coldgear/instasave-website-aqmqp7mtyyytxtho25c0v22cn-sqerzfmosnazqyvawcog7u-y1iedkgixxl-1qpkutyldsjqkfa05yohre3m4vupvkuku04ah4ctpu.mp4",
+          "poster": "/media/under-armour-coldgear/instasave-website-aqmqp7mtyyytxtho25c0v22cn-sqerzfmosnazqyvawcog7u-y1iedkgixxl-1qpkutyldsjqkfa05yohre3m4vupvkuku04ah4ctpu-poster.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/under-armour-coldgear/instasave-website-928923466-18184677622434144-661555340015938794-n.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/under-armour-innovations-series/under-armour-innovations-series-v02-still3.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/under-armour-coldgear/instasave-website-aqn9rwadtqfomyzdbkqzzrp0yu2rs94g28jdh95mh-chjixxia8drbuak4ude5pbnbl5whl040rwc7iadigs9kxolcgx8-hppnehdni.mp4",
+          "poster": "/media/under-armour-coldgear/instasave-website-aqn9rwadtqfomyzdbkqzzrp0yu2rs94g28jdh95mh-chjixxia8drbuak4ude5pbnbl5whl040rwc7iadigs9kxolcgx8-hppnehdni-poster.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/under-armour-coldgear/instasave-website-928490998-18184677619434144-355061044655374692-n.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/under-armour-coldgear/instasave-website-aqppcfgspabdjmutjy-wglxwkpgukjwjfrwggaifhe6emcfvmks6kgrrm1xohx2xwukmyvtblqx4ai2rkcgeckzqojjxhl2ipvwcvnq.mp4",
+          "poster": "/media/under-armour-coldgear/instasave-website-aqppcfgspabdjmutjy-wglxwkpgukjwjfrwggaifhe6emcfvmks6kgrrm1xohx2xwukmyvtblqx4ai2rkcgeckzqojjxhl2ipvwcvnq-poster.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/under-armour-coldgear/instasave-website-aqm8cbkrw77a6ja9ftjvna-fftsig9uvfw-zlwvzqhvax3hf5qa-myo63iq8-19ujvkidvnsxqfanehzt4goiizyx46b1up9cww8nau.mp4",
+          "poster": "/media/under-armour-coldgear/instasave-website-aqm8cbkrw77a6ja9ftjvna-fftsig9uvfw-zlwvzqhvax3hf5qa-myo63iq8-19ujvkidvnsxqfanehzt4goiizyx46b1up9cww8nau-poster.webp"
+        }
+      ],
+      "credits": [
+        {
+          "role": "Directors",
+          "name": "Némo Rota, Laia Jornet"
+        },
+        {
+          "role": "Cinematographer",
+          "name": "Biel Capellas"
+        },
+        {
+          "role": "Production",
+          "name": "MadStuff"
+        },
+        {
+          "role": "Agency",
+          "name": "Slaps"
+        },
+        {
+          "role": "Set design",
+          "name": "Dani Flamarique"
+        },
+        {
+          "role": "Editor",
+          "name": "Ruben Somson"
+        },
+        {
+          "role": "Colorist",
+          "name": "Lucas Hope"
+        }
+      ]
+    },
+    {
+      "title": "Under Armour Velociti",
+      "client": "Under Armour",
+      "year": "2026",
+      "disciplines": [
+        "D",
+        "AD",
+        "VFX"
+      ],
+      "series": "Innovations",
+      "vimeo": "https://vimeo.com/1228025865",
+      "youtube": "",
+      "description": "",
+      "hidden": false,
+      "cover": "/media/under-armour-innovations-series/under-armour-innovations-series-v03-still1.webp",
+      "media": [
+        {
+          "type": "loop",
+          "file": "/media/under-armour-innovations-series/under-armour-innovations-series-v03-loop.mp4",
+          "poster": "/media/under-armour-innovations-series/under-armour-innovations-series-v03-still1.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/under-armour-innovations-series/under-armour-innovations-series-v03-still2.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/under-armour-velociti/instasave-website-aqp6mgspteriuzowxvrbjmyrakwh5lgxxwgjxj5dav-z5fe-yo9uk7rii7c8u5w2lx6-thfgg8iupilfvpqlfpholuyyvaubveeoega.mp4",
+          "poster": "/media/under-armour-velociti/instasave-website-aqp6mgspteriuzowxvrbjmyrakwh5lgxxwgjxj5dav-z5fe-yo9uk7rii7c8u5w2lx6-thfgg8iupilfvpqlfpholuyyvaubveeoega-poster.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/under-armour-innovations-series/under-armour-innovations-series-v03-still3.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/under-armour-innovations-series/under-armour-innovations-series-v03-still4.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/under-armour-velociti/instasave-website-753488185-18609261004056294-2881787295861660445-n.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/under-armour-velociti/instasave-website-aqnrke2flt1kqgeq32w-1qdoxf11aqk2yuqk3r9obpseuztnk69qqovgazyifawg7xqyoootmf7t4muirt2sg0sgclvdi-oyyq52z6a.mp4",
+          "poster": "/media/under-armour-velociti/instasave-website-aqnrke2flt1kqgeq32w-1qdoxf11aqk2yuqk3r9obpseuztnk69qqovgazyifawg7xqyoootmf7t4muirt2sg0sgclvdi-oyyq52z6a-poster.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/under-armour-velociti/instasave-website-aqmoulmq5temxyelibkhy21mmrau493as5eifetkvuq-7atoyok7kxluh9kij6ijtplcuxpdtysqhmxueh-fshee3nskvouqnob-bwc.mp4",
+          "poster": "/media/under-armour-velociti/instasave-website-aqmoulmq5temxyelibkhy21mmrau493as5eifetkvuq-7atoyok7kxluh9kij6ijtplcuxpdtysqhmxueh-fshee3nskvouqnob-bwc-poster.webp"
+        }
+      ],
+      "credits": [
+        {
+          "role": "Director",
+          "name": "Némo Rota, Laia Jornet"
+        },
+        {
+          "role": "Agency",
+          "name": "Slaps Creative"
+        },
+        {
+          "role": "Cinematographer",
+          "name": "Biel Capellas"
+        },
+        {
+          "role": "Production",
+          "name": "Mad Stuff"
+        },
+        {
+          "role": "Set Design",
+          "name": "Dani Flamarique"
+        },
+        {
+          "role": "Editor",
+          "name": "Ruben Somson"
+        },
+        {
+          "role": "Colorist",
+          "name": "Lucas Hope"
+        }
+      ]
+    },
+    {
+      "title": "Under Armour Bouncy Tee",
+      "client": "Under Armour",
+      "year": "2026",
+      "disciplines": [
+        "D",
+        "AD"
+      ],
+      "series": "Innovations",
+      "vimeo": "https://vimeo.com/1251245569",
+      "youtube": "",
+      "description": "",
+      "hidden": false,
+      "cover": "/media/under-armour-innovations-series/under-armour-innovations-series-v01-still1.webp",
+      "media": [
+        {
+          "type": "loop",
+          "file": "/media/under-armour-innovations-series/under-armour-innovations-series-v01-loop.mp4",
+          "poster": "/media/under-armour-innovations-series/under-armour-innovations-series-v01-still1.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/under-armour-innovations-series/under-armour-innovations-series-v01-still2.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/under-armour-innovations-series/under-armour-innovations-series-v01-still3.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/under-armour-bouncy-tee/instasave-website-aqmisvl7vffasokq4tohb11uhmhtjeze4t7zomz87wl3u2wqypfx6ptaw5rwgcuw5lc2fluiqq75oidu6elxol2lrhvcyvwplmuvpsi.mp4",
+          "poster": "/media/under-armour-bouncy-tee/instasave-website-aqmisvl7vffasokq4tohb11uhmhtjeze4t7zomz87wl3u2wqypfx6ptaw5rwgcuw5lc2fluiqq75oidu6elxol2lrhvcyvwplmuvpsi-poster.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/under-armour-innovations-series/under-armour-innovations-series-v01-still4.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/under-armour-bouncy-tee/instasave-website-aqokvv-ktjaxrp-cpnretllaiuo28zku-xo5ttfr-gl66gmafdr-ore5vrkhktfdfj4we4vcaz7iqld-jtrtxuk6felen9blt6edgda.mp4",
+          "poster": "/media/under-armour-bouncy-tee/instasave-website-aqokvv-ktjaxrp-cpnretllaiuo28zku-xo5ttfr-gl66gmafdr-ore5vrkhktfdfj4we4vcaz7iqld-jtrtxuk6felen9blt6edgda-poster.webp"
+        }
+      ],
+      "credits": [
+        {
+          "role": "Agency ",
+          "name": "Slaps Creative"
+        },
+        {
+          "role": "Director ",
+          "name": "Némo Rota, Laia Jornet"
+        },
+        {
+          "role": "Cinematographer",
+          "name": "Biel Capellas"
+        },
+        {
+          "role": "Production",
+          "name": "Mad Stuff"
+        },
+        {
+          "role": "Set Design",
+          "name": "Dani Flamarique"
+        },
+        {
+          "role": "Editor",
+          "name": "Ruben Somson"
+        },
+        {
+          "role": "Colorist",
+          "name": "Lucas Hope"
+        }
+      ]
+    },
+    {
+      "title": "The Martinez Brothers Impressions",
+      "client": "The Martinez Brothers",
+      "year": "2026",
+      "disciplines": [
+        "D",
+        "AD",
+        "GD"
+      ],
+      "series": "",
+      "vimeo": "https://vimeo.com/1228735593",
+      "youtube": "",
+      "description": "",
+      "hidden": false,
+      "cover": "/media/the-martinez-brothers-impressions/the-martinez-brothers-impressions-v01-still2.webp",
+      "media": [
+        {
+          "type": "loop",
+          "file": "/media/the-martinez-brothers-impressions/the-martinez-brothers-impressions-v01-loop.mp4",
+          "poster": "/media/the-martinez-brothers-impressions/the-martinez-brothers-impressions-v01-still1.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/the-martinez-brothers-impressions/instasave-website-aqm15gbckibedkkcwkn1qzcfihsg-maczshk-jjijbpqlew7-ld8btvwb1ypckwvulbiw-cq7jlbirnsyhufbpgqxmgl-pf9jycasqc.mp4",
+          "poster": "/media/the-martinez-brothers-impressions/instasave-website-aqm15gbckibedkkcwkn1qzcfihsg-maczshk-jjijbpqlew7-ld8btvwb1ypckwvulbiw-cq7jlbirnsyhufbpgqxmgl-pf9jycasqc-poster.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/the-martinez-brothers-impressions/the-martinez-brothers-impressions-01.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/the-martinez-brothers-impressions/instasave-website-aqplkerf8anhuzks2glgpzeczi23tnluq5tacfimplg5zl3shzlnbcfxrlkvotsjhebpmaaq618grugnhcnbtcuvx9ini8syqo-s8su.mp4",
+          "poster": "/media/the-martinez-brothers-impressions/instasave-website-aqplkerf8anhuzks2glgpzeczi23tnluq5tacfimplg5zl3shzlnbcfxrlkvotsjhebpmaaq618grugnhcnbtcuvx9ini8syqo-s8su-poster.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/the-martinez-brothers-impressions/instasave-website-aqpzt3kzclq35qtejuzlq3arb-tr4g3zd8hu8ow7kbyoxuucte60hndchcpcf5msrrrqzenrqf6kibg7ssorxzmxtmyjtb4plytd3ys.mp4",
+          "poster": "/media/the-martinez-brothers-impressions/instasave-website-aqpzt3kzclq35qtejuzlq3arb-tr4g3zd8hu8ow7kbyoxuucte60hndchcpcf5msrrrqzenrqf6kibg7ssorxzmxtmyjtb4plytd3ys-poster.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/the-martinez-brothers-impressions/the-martinez-brothers-impressions-02.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/the-martinez-brothers-impressions/the-martinez-brothers-impressions-03.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/the-martinez-brothers-impressions/the-martinez-brothers-impressions-v01-still2.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/the-martinez-brothers-impressions/the-martinez-brothers-impressions-v01-still3.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/the-martinez-brothers-impressions/instasave-website-aqp0uimqj7ix-2ffx1fhox9vlwjxhl1mgu-ck0upb-xy8-p9culhtocoegsocjexvqagny-pjsb6hwxfcrox5stwz9vxwpoznrrcxa4.mp4",
+          "poster": "/media/the-martinez-brothers-impressions/instasave-website-aqp0uimqj7ix-2ffx1fhox9vlwjxhl1mgu-ck0upb-xy8-p9culhtocoegsocjexvqagny-pjsb6hwxfcrox5stwz9vxwpoznrrcxa4-poster.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/the-martinez-brothers-impressions/the-martinez-brothers-impressions-v01-still4.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/the-martinez-brothers-impressions/instasave-website-aqnqenhvaq4660qtasbz2aikar1-bktoojxfn-rdifeydbkcu6e1ly-e5lqzuhha6hwhz5piv9k8bwouk-fylztdvxiw9utx7pxspfi.mp4",
+          "poster": "/media/the-martinez-brothers-impressions/instasave-website-aqnqenhvaq4660qtasbz2aikar1-bktoojxfn-rdifeydbkcu6e1ly-e5lqzuhha6hwhz5piv9k8bwouk-fylztdvxiw9utx7pxspfi-poster.webp"
+        }
+      ],
+      "credits": [
+        {
+          "role": "Directors",
+          "name": "Némo Rota, Ruca Verde"
+        },
+        {
+          "role": "Cinematographer",
+          "name": "Elián Gimelli"
+        },
+        {
+          "role": "Production",
+          "name": "Slaps"
+        },
+        {
+          "role": "Editor",
+          "name": "Ruben Somson"
+        },
+        {
+          "role": "Colorist",
+          "name": "Adrià P. Carrilero"
+        },
+        {
+          "role": "Agency",
+          "name": "Slaps Creative"
+        }
+      ]
+    },
+    {
+      "title": "Complex × Blackpink",
+      "client": "Complex",
+      "year": "2026",
+      "disciplines": [
+        "D",
+        "AD"
+      ],
+      "series": "",
+      "vimeo": "",
+      "youtube": "",
+      "description": "",
+      "hidden": false,
+      "cover": "/media/complex-blackpink/complex-blackpink-n03.webp",
+      "media": [
+        {
+          "type": "film",
+          "file": "/media/complex-blackpink/complex-blackpink-full.mp4",
+          "poster": "/media/complex-blackpink/complex-blackpink-nv01-still.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/complex-blackpink/complex-blackpink-n01.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/complex-blackpink/complex-blackpink-n02.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/complex-blackpink/complex-blackpink-n03.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/complex-blackpink/complex-blackpink-n04.webp"
+        }
+      ],
+      "credits": [
+        {
+          "role": "Agency",
+          "name": "Slaps Creative"
+        }
+      ]
+    },
+    {
+      "title": "Complex × Nike",
+      "client": "Complex, Nike",
+      "year": "2026",
+      "disciplines": [
+        "D",
+        "AD"
+      ],
+      "series": "",
+      "vimeo": "",
+      "youtube": "",
+      "description": "",
+      "hidden": false,
+      "cover": "/media/complex-nike/complex-nike-n04.webp",
+      "media": [
+        {
+          "type": "film",
+          "file": "/media/complex-nike/complex-nike-full.mp4",
+          "poster": "/media/complex-nike/complex-nike-full-poster.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/complex-nike/complex-nike-n01.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/complex-nike/complex-nike-n02.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/complex-nike/complex-nike-n03.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/complex-nike/complex-nike-n04.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/complex-nike/complex-nike-n05.webp"
+        }
+      ],
+      "credits": [
+        {
+          "role": "Agency",
+          "name": "Slaps Creative"
+        }
+      ]
+    },
+    {
+      "title": "Perplexity Orchestrate Greatness",
+      "client": "Perplexity",
+      "year": "2026",
+      "disciplines": [
+        "GD"
+      ],
+      "series": "",
+      "vimeo": "",
+      "youtube": "",
+      "description": "",
+      "hidden": false,
+      "cover": "/media/perplexity/perplexity-01.webp",
+      "media": [
+        {
+          "type": "film",
+          "file": "/media/perplexity/perplexity-full.mp4",
+          "poster": "/media/perplexity/perplexity-s6.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/perplexity/perplexity-v01-loop.mp4",
+          "poster": "/media/perplexity/perplexity-s10.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/perplexity/perplexity-01.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/perplexity/perplexity-02.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/perplexity/perplexity-s2.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/perplexity/perplexity-s14.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/perplexity/perplexity-s18.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/perplexity/perplexity-s22.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/perplexity/perplexity-s26.webp"
+        }
+      ],
+      "credits": [
+        {
+          "role": "Agency",
+          "name": "Slaps Creative"
+        },
+        {
+          "role": "Art Director",
+          "name": "Ruca Verde"
+        }
+      ]
+    },
+    {
+      "title": "Under Armour Halo",
+      "client": "Under Armour",
+      "year": "2025",
+      "disciplines": [
+        "VFX"
+      ],
+      "series": "",
+      "vimeo": "",
+      "youtube": "",
+      "description": "",
+      "hidden": false,
+      "cover": "/media/under-armour-halo/under-armour-halo-nv01-still.webp",
+      "media": [
+        {
+          "type": "loop",
+          "file": "/media/under-armour-halo/under-armour-halo-nv01-loop.mp4",
+          "poster": "/media/under-armour-halo/under-armour-halo-nv01-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/under-armour-halo/under-armour-halo-nv02-loop.mp4",
+          "poster": "/media/under-armour-halo/under-armour-halo-nv02-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/under-armour-halo/under-armour-halo-nv03-loop.mp4",
+          "poster": "/media/under-armour-halo/under-armour-halo-nv03-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/under-armour-halo/under-armour-halo-nv04-loop.mp4",
+          "poster": "/media/under-armour-halo/under-armour-halo-nv04-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/under-armour-halo/under-armour-halo-nv05-loop.mp4",
+          "poster": "/media/under-armour-halo/under-armour-halo-nv05-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/under-armour-halo/under-armour-halo-nv06-loop.mp4",
+          "poster": "/media/under-armour-halo/under-armour-halo-nv06-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/under-armour-halo/under-armour-halo-nv07-loop.mp4",
+          "poster": "/media/under-armour-halo/under-armour-halo-nv07-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/under-armour-halo/under-armour-halo-nv08-loop.mp4",
+          "poster": "/media/under-armour-halo/under-armour-halo-nv08-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/under-armour-halo/under-armour-halo-nv09-loop.mp4",
+          "poster": "/media/under-armour-halo/under-armour-halo-nv09-still.webp"
+        }
+      ],
+      "credits": [
+        {
+          "role": "Agency",
+          "name": "Slaps Creative"
+        },
+        {
+          "role": "Director",
+          "name": "Tom Seager"
+        }
+      ]
+    },
+    {
+      "title": "Nike × Piel Esposito",
+      "client": "Nike, Piel Esposito",
+      "year": "2026",
+      "disciplines": [
+        "AD",
+        "VFX"
+      ],
+      "series": "",
+      "vimeo": "",
+      "youtube": "",
+      "description": "",
+      "hidden": false,
+      "cover": "/media/nike-piel/nike-piel-n02.webp",
+      "media": [
+        {
+          "type": "film",
+          "file": "/media/nike-piel/nike-piel-nv03-full.mp4",
+          "poster": "/media/nike-piel/nike-piel-nv03-still.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/nike-piel/nike-piel-n01.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/nike-piel/nike-piel-n02.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/nike-piel/nike-piel-nv01-loop.mp4",
+          "poster": "/media/nike-piel/nike-piel-nv01-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/nike-piel/nike-piel-nv02-loop.mp4",
+          "poster": "/media/nike-piel/nike-piel-nv02-still.webp"
+        }
+      ],
+      "credits": [
+        {
+          "role": "Director",
+          "name": "Tom Seager"
+        }
+      ]
+    },
+    {
+      "title": "Nike DN8",
+      "client": "Nike",
+      "year": "2025",
+      "disciplines": [
+        "D",
+        "AD",
+        "VFX"
+      ],
+      "series": "",
+      "vimeo": "",
+      "youtube": "",
+      "description": "",
+      "hidden": false,
+      "cover": "/media/nike-dn8/dn8-2025-full-poster.webp",
+      "media": [
+        {
+          "type": "film",
+          "file": "/media/nike-dn8/dn8-2025-full.mp4",
+          "poster": "/media/nike-dn8/dn8-2025-full-poster.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/nike-dn8/dn8-2025-v01-loop.mp4",
+          "poster": "/media/nike-dn8/dn8-2025-v01-still1.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/nike-dn8/dn8-2025-v02-loop.mp4",
+          "poster": "/media/nike-dn8/dn8-2025-v02-still1.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/nike-dn8/dn8-2025-v03-loop.mp4",
+          "poster": "/media/nike-dn8/dn8-2025-v03-still1.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/nike-dn8/dn8-2025-v04-loop.mp4",
+          "poster": "/media/nike-dn8/dn8-2025-v04-still1.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/nike-dn8/dn8-2025-v05-loop.mp4",
+          "poster": "/media/nike-dn8/dn8-2025-v05-still1.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/nike-dn8/dn8-2025-v06-loop.mp4",
+          "poster": "/media/nike-dn8/dn8-2025-v06-still1.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/nike-dn8/dn8-2025-v01-still2.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/nike-dn8/dn8-2025-v02-still2.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/nike-dn8/dn8-2025-v03-still2.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/nike-dn8/dn8-2025-v04-still2.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/nike-dn8/dn8-2025-v05-still2.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/nike-dn8/dn8-2025-v06-still2.webp"
+        }
+      ],
+      "credits": []
+    },
+    {
+      "title": "Nike By You",
+      "client": "Nike",
+      "year": "2026",
+      "disciplines": [
+        "AD",
+        "GD"
+      ],
+      "series": "",
+      "vimeo": "",
+      "youtube": "",
+      "description": "",
+      "hidden": false,
+      "cover": "/media/nike-by-you/nby-2025-cover.webp",
+      "media": [
+        {
+          "type": "film",
+          "file": "/media/nike-by-you/nby-2025-full.mp4",
+          "poster": "/media/nike-by-you/nby-2025-pdg_01-0.25.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/nike-by-you/nby-2025-cover.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/nike-by-you/nby-2025-v01-loop.mp4",
+          "poster": "/media/nike-by-you/nby-2025-pdg_03-0.25.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/nike-by-you/nby-2025-v02-loop.mp4",
+          "poster": "/media/nike-by-you/nby-2025-pdg_04-0.25.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/nike-by-you/nby-2025-v03-loop.mp4",
+          "poster": "/media/nike-by-you/nby-2025-pdg_06-0.25.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/nike-by-you/nby-2025-pdg_08.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/nike-by-you/nby-2025-pdg_01-0.6.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/nike-by-you/nby-2025-pdg_03-0.6.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/nike-by-you/nby-2025-pdg_04-0.6.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/nike-by-you/nby-2025-pdg_06-0.6.webp"
+        }
+      ],
+      "credits": [
+        {
+          "role": "Agency",
+          "name": "Slaps Creative"
+        }
+      ]
+    },
+    {
+      "title": "Burberry Loves Printemps",
+      "client": "Burberry, Printemps",
+      "year": "2020",
+      "disciplines": [
+        "VFX"
+      ],
+      "series": "",
+      "vimeo": "https://vimeo.com/396974733",
+      "youtube": "",
+      "description": "",
+      "hidden": false,
+      "cover": "/media/burberry/burberry-01.webp",
+      "media": [
+        {
+          "type": "image",
+          "file": "/media/burberry/burberry-01.webp"
+        }
+      ],
+      "credits": [
+        {
+          "role": "Production",
+          "name": "Antidote"
+        },
+        {
+          "role": "Director",
+          "name": "Yann Weber"
+        },
+        {
+          "role": "DoP",
+          "name": "Antoine Cormier"
+        },
+        {
+          "role": "Editor",
+          "name": "Jean-Philippe Mure"
+        },
+        {
+          "role": "VFX supervisor",
+          "name": "Serge Miot"
+        },
+        {
+          "role": "Rotoscoping, After Effects",
+          "name": "Némo Rota"
+        },
+        {
+          "role": "Color",
+          "name": "Sylvain Canaux"
+        },
+        {
+          "role": "Post-producer",
+          "name": "Daniel Rota"
+        }
+      ]
+    },
+    {
+      "title": "Salomon",
+      "client": "Salomon",
+      "year": "2026",
+      "disciplines": [
+        "AD",
+        "VFX"
+      ],
+      "series": "",
+      "vimeo": "",
+      "youtube": "",
+      "description": "",
+      "hidden": false,
+      "cover": "/media/salomon/salomon-nv02-still.webp",
+      "media": [
+        {
+          "type": "loop",
+          "file": "/media/salomon/salomon-nv01-loop.mp4",
+          "poster": "/media/salomon/salomon-nv01-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/salomon/salomon-nv02-loop.mp4",
+          "poster": "/media/salomon/salomon-nv02-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/salomon/salomon-nv03-loop.mp4",
+          "poster": "/media/salomon/salomon-nv03-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/salomon/salomon-nv04-loop.mp4",
+          "poster": "/media/salomon/salomon-nv04-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/salomon/salomon-nv05-loop.mp4",
+          "poster": "/media/salomon/salomon-nv05-still.webp"
+        }
+      ],
+      "credits": [
+        {
+          "role": "Director",
+          "name": "Tom Seager"
+        }
+      ]
+    },
+    {
+      "title": "NuModa",
+      "client": "NuModa",
+      "year": "2025",
+      "disciplines": [
+        "AD",
+        "GD"
+      ],
+      "series": "",
+      "vimeo": "",
+      "youtube": "",
+      "description": "",
+      "hidden": false,
+      "cover": "/media/numoda/numoda-12.webp",
+      "media": [
+        {
+          "type": "image",
+          "file": "/media/numoda/numoda-12.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/numoda/numoda-v01-loop.mp4",
+          "poster": "/media/numoda/numoda-v01-still1.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/numoda/numoda-v02-loop.mp4",
+          "poster": "/media/numoda/numoda-v02-still1.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/numoda/capture-d-ecran-2026-11-30-a-17-26-55.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/numoda/numoda-01.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/numoda/numoda-v03-loop.mp4",
+          "poster": "/media/numoda/numoda-v03-still1.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/numoda/numoda-02.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/numoda/numoda-03.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/numoda/numoda-04.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/numoda/numoda-05.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/numoda/numoda-06.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/numoda/numoda-07.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/numoda/numoda-08.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/numoda/numoda-09.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/numoda/numoda-10.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/numoda/numoda-13.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/numoda/numoda-14.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/numoda/numoda-15.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/numoda/numoda-16.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/numoda/numoda-17.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/numoda/numoda-18.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/numoda/numoda-19.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/numoda/numoda-20.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/numoda/numoda-v01-still2.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/numoda/capture-d-ecran-2026-11-30-a-17-26-38.webp"
+        }
+      ],
+      "credits": [
+        {
+          "role": "Agency",
+          "name": "Slaps Creative"
+        }
+      ]
+    },
+    {
+      "title": "Ballaro",
+      "client": "Ballaro",
+      "year": "2026",
+      "disciplines": [
+        "AD",
+        "GD"
+      ],
+      "series": "",
+      "vimeo": "",
+      "youtube": "",
+      "description": "",
+      "hidden": true,
+      "cover": "",
+      "media": [],
+      "credits": []
+    },
+    {
+      "title": "Adidas Predator",
+      "client": "Adidas",
+      "year": "2024",
+      "disciplines": [
+        "AD",
+        "GD"
+      ],
+      "series": "",
+      "vimeo": "",
+      "youtube": "",
+      "description": "",
+      "hidden": false,
+      "cover": "/media/adidas-predator/adidas-predator-01.webp",
+      "media": [
+        {
+          "type": "image",
+          "file": "/media/adidas-predator/adidas-predator-01.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/adidas-predator/adidas-predator-02.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/adidas-predator/adidas-predator-03.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/adidas-predator/adidas-predator-04.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/adidas-predator/adidas-predator-05.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/adidas-predator/adidas-predator-06.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/adidas-predator/adidas-predator-07.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/adidas-predator/adidas-predator-08.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/adidas-predator/adidas-predator-09.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/adidas-predator/adidas-predator-10.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/adidas-predator/adidas-predator-11.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/adidas-predator/adidas-predator-12.webp"
+        }
+      ],
+      "credits": [
+        {
+          "role": "Agency",
+          "name": "We Are Young"
+        }
+      ]
+    },
+    {
+      "title": "Adidas Crazyfast",
+      "client": "Adidas",
+      "year": "2023",
+      "disciplines": [
+        "AD",
+        "GD"
+      ],
+      "series": "",
+      "vimeo": "",
+      "youtube": "",
+      "description": "",
+      "hidden": false,
+      "cover": "/media/adidas-crazyfast/adidas-crazyfast-p01.webp",
+      "media": [
+        {
+          "type": "image",
+          "file": "/media/adidas-crazyfast/adidas-crazyfast-p01.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/adidas-crazyfast/adidas-crazyfast-p02.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/adidas-crazyfast/adidas-crazyfast-p03.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/adidas-crazyfast/adidas-crazyfast-01.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/adidas-crazyfast/adidas-crazyfast-02.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/adidas-crazyfast/adidas-crazyfast-03.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/adidas-crazyfast/adidas-crazyfast-04.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/adidas-crazyfast/adidas-crazyfast-05.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/adidas-crazyfast/adidas-crazyfast-06.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/adidas-crazyfast/adidas-crazyfast-07.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/adidas-crazyfast/adidas-crazyfast-08.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/adidas-crazyfast/adidas-crazyfast-09.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/adidas-crazyfast/adidas-crazyfast-10.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/adidas-crazyfast/adidas-crazyfast-11.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/adidas-crazyfast/adidas-crazyfast-12.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/adidas-crazyfast/adidas-crazyfast-13.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/adidas-crazyfast/adidas-crazyfast-14.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/adidas-crazyfast/adidas-crazyfast-15.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/adidas-crazyfast/adidas-crazyfast-16.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/adidas-crazyfast/adidas-crazyfast-17.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/adidas-crazyfast/adidas-crazyfast-18.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/adidas-crazyfast/adidas-crazyfast-19.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/adidas-crazyfast/adidas-crazyfast-20.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/adidas-crazyfast/adidas-crazyfast-21.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/adidas-crazyfast/adidas-crazyfast-22.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/adidas-crazyfast/adidas-crazyfast-23.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/adidas-crazyfast/adidas-crazyfast-24.webp"
+        }
+      ],
+      "credits": [
+        {
+          "role": "Agency",
+          "name": "We Are Young"
+        }
+      ]
+    },
+    {
+      "title": "On Citadium",
+      "client": "On, Citadium",
+      "year": "2024",
+      "disciplines": [
+        "AD",
+        "GD"
+      ],
+      "series": "",
+      "vimeo": "",
+      "youtube": "",
+      "description": "",
+      "hidden": false,
+      "cover": "/media/on-citadium/on-citadium-01.webp",
+      "media": [
+        {
+          "type": "image",
+          "file": "/media/on-citadium/on-citadium-01.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/on-citadium/on-citadium-02.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/on-citadium/on-citadium-03.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/on-citadium/on-citadium-04.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/on-citadium/on-citadium-05.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/on-citadium/on-citadium-06.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/on-citadium/on-citadium-07.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/on-citadium/on-citadium-08.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/on-citadium/on-citadium-09.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/on-citadium/on-citadium-10.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/on-citadium/on-citadium-11.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/on-citadium/on-citadium-12.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/on-citadium/on-citadium-13.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/on-citadium/on-citadium-14.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/on-citadium/on-citadium-15.webp"
+        }
+      ],
+      "credits": [
+        {
+          "role": "Agency",
+          "name": "We Are Young"
+        }
+      ]
+    },
+    {
+      "title": "On Clubnights",
+      "client": "On",
+      "year": "2025",
+      "disciplines": [
+        "AD",
+        "GD"
+      ],
+      "series": "",
+      "vimeo": "",
+      "youtube": "",
+      "description": "",
+      "hidden": false,
+      "cover": "/media/on-clubnights/on-clubnights-01.webp",
+      "media": [
+        {
+          "type": "image",
+          "file": "/media/on-clubnights/on-clubnights-01.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/on-clubnights/on-clubnights-03.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/on-clubnights/on-clubnights-04.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/on-clubnights/on-clubnights-08.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/on-clubnights/on-clubnights-06.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/on-clubnights/on-clubnights-09.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/on-clubnights/on-clubnights-10.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/on-clubnights/on-clubnights-05.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/on-clubnights/on-clubnights-02.webp"
+        }
+      ],
+      "credits": [
+        {
+          "role": "Agency",
+          "name": "We Are Young"
+        }
+      ]
+    },
+    {
+      "title": "On Flowleague",
+      "client": "On",
+      "year": "2024",
+      "disciplines": [
+        "AD",
+        "GD"
+      ],
+      "series": "",
+      "vimeo": "",
+      "youtube": "",
+      "description": "",
+      "hidden": true,
+      "cover": "/media/on-flowleague/on-flowleague-01.webp",
+      "media": [
+        {
+          "type": "image",
+          "file": "/media/on-flowleague/on-flowleague-01.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/on-flowleague/on-flowleague-02.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/on-flowleague/on-flowleague-03.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/on-flowleague/on-flowleague-04.webp"
+        }
+      ],
+      "credits": []
+    },
+    {
+      "title": "Max Styler — Stage Visual",
+      "client": "Max Styler",
+      "year": "2025",
+      "disciplines": [
+        "AD",
+        "GD",
+        "VFX"
+      ],
+      "series": "",
+      "vimeo": "",
+      "youtube": "",
+      "description": "",
+      "hidden": false,
+      "cover": "/media/max-style/max-style-v04-still1.webp",
+      "media": [
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-v01-loop.mp4",
+          "poster": "/media/max-style/max-style-v01-still1.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-v02-loop.mp4",
+          "poster": "/media/max-style/max-style-v02-still1.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-v03-loop.mp4",
+          "poster": "/media/max-style/max-style-v03-still1.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-v04-loop.mp4",
+          "poster": "/media/max-style/max-style-v04-still1.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-v05-loop.mp4",
+          "poster": "/media/max-style/max-style-v05-still1.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-v06-loop.mp4",
+          "poster": "/media/max-style/max-style-v06-still1.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/max-style/max-style-v02-still2.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/max-style/max-style-v03-still2.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/max-style/max-style-v05-still2.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/max-style/max-style-v06-still2.webp"
+        }
+      ],
+      "credits": [
+        {
+          "role": "Agency",
+          "name": "Slaps Creative"
+        }
+      ]
+    },
+    {
+      "title": "Way TV",
+      "client": "Way TV",
+      "year": "2023",
+      "disciplines": [
+        "AD",
+        "GD"
+      ],
+      "series": "",
+      "vimeo": "",
+      "youtube": "",
+      "description": "",
+      "hidden": false,
+      "cover": "/media/way-tv/way-tv-01.webp",
+      "media": [
+        {
+          "type": "loop",
+          "file": "/media/way-tv/way-tv-v01-loop.mp4",
+          "poster": "/media/way-tv/way-tv-v01-still1.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/way-tv/way-tv-01.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/way-tv/way-tv-02.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/way-tv/way-tv-03.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/way-tv/way-tv-04.webp"
+        }
+      ],
+      "credits": [
+        {
+          "role": "Agency",
+          "name": "We Are Young"
+        }
+      ]
+    },
+    {
+      "title": "Under Armour ColdGear New Gen",
+      "client": "Under Armour",
+      "year": "",
+      "disciplines": [
+        "AD"
+      ],
+      "series": "",
+      "vimeo": "",
+      "youtube": "",
+      "description": "",
+      "hidden": true,
+      "cover": "",
+      "media": [],
+      "credits": []
+    },
+    {
+      "title": "Traxx",
+      "client": "Traxx",
+      "year": "2024",
+      "disciplines": [
+        "GD"
+      ],
+      "series": "",
+      "vimeo": "",
+      "youtube": "",
+      "description": "",
+      "hidden": false,
+      "cover": "/media/traxx/traxx-02.webp",
+      "media": [
+        {
+          "type": "loop",
+          "file": "/media/traxx/traxx-v01-loop.mp4",
+          "poster": "/media/traxx/traxx-v01-still.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/traxx/traxx-02.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/traxx/traxx-v03-loop.mp4",
+          "poster": "/media/traxx/traxx-v03-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/traxx/traxx-v04-loop.mp4",
+          "poster": "/media/traxx/traxx-v04-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/traxx/traxx-v05-loop.mp4",
+          "poster": "/media/traxx/traxx-v05-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/traxx/traxx-v06-loop.mp4",
+          "poster": "/media/traxx/traxx-v06-still.webp"
+        }
+      ],
+      "credits": [
+        {
+          "role": "Agency",
+          "name": "Slaps Creative"
+        },
+        {
+          "role": "Art Director",
+          "name": "Nicolas Vasquez"
+        }
+      ]
+    },
+    {
+      "title": "Circa",
+      "client": "Circa",
+      "year": "2024",
+      "disciplines": [
+        "GD"
+      ],
+      "series": "",
+      "vimeo": "",
+      "youtube": "",
+      "description": "",
+      "hidden": false,
+      "cover": "/media/circa/circa-01.webp",
+      "media": [
+        {
+          "type": "loop",
+          "file": "/media/circa/circa-v01-loop.mp4",
+          "poster": "/media/circa/circa-v01-still1.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/circa/circa-01.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/circa/circa-v02-loop.mp4",
+          "poster": "/media/circa/circa-v02-still1.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/circa/circa-v03-loop.mp4",
+          "poster": "/media/circa/circa-v03-still1.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/circa/circa-v04-loop.mp4",
+          "poster": "/media/circa/circa-v04-still1.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/circa/circa-v05-loop.mp4",
+          "poster": "/media/circa/circa-v05-still1.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/circa/circa-v06-loop.mp4",
+          "poster": "/media/circa/circa-v06-still1.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/circa/circa-02.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/circa/circa-03.webp"
+        }
+      ],
+      "credits": [
+        {
+          "role": "Agency",
+          "name": "Slaps Creative"
+        },
+        {
+          "role": "Art Director",
+          "name": "Nicolas Vasquez"
+        }
+      ]
+    },
+    {
+      "title": "BFB — Beats From The Bronco",
+      "client": "Beats From The Bronco",
+      "year": "2025",
+      "disciplines": [
+        "AD",
+        "GD"
+      ],
+      "series": "",
+      "vimeo": "",
+      "youtube": "",
+      "description": "",
+      "hidden": false,
+      "cover": "/media/bfb/bfb-05.webp",
+      "media": [
+        {
+          "type": "image",
+          "file": "/media/bfb/bfb-05.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/bfb/bfb-01.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/bfb/bfb-12.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/bfb/bfb-04.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/bfb/bfb-02.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/bfb/bfb-v01-loop.mp4",
+          "poster": "/media/bfb/bfb-v01-still1.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/bfb/bfb-07.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/bfb/bfb-03.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/bfb/bfb-06.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/bfb/bfb-08.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/bfb/bfb-09.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/bfb/bfb-19.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/bfb/bfb-16.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/bfb/bfb-17.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/bfb/bfb-18.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/bfb/bfb-15.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/bfb/bfb-20.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/bfb/bfb-21.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/bfb/bfb-22.webp"
+        }
+      ],
+      "credits": [
+        {
+          "role": "Agency",
+          "name": "Slaps Creative"
+        }
+      ]
+    },
+    {
+      "title": "Red Star FC United Generation",
+      "client": "Red Star FC",
+      "year": "2024",
+      "disciplines": [
+        "AD",
+        "GD"
+      ],
+      "series": "",
+      "vimeo": "",
+      "youtube": "",
+      "description": "",
+      "hidden": true,
+      "cover": "/media/red-star-fc/red-star-fc-12.webp",
+      "media": [
+        {
+          "type": "image",
+          "file": "/media/red-star-fc/red-star-fc-12.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/red-star-fc/red-star-fc-v01-loop.mp4",
+          "poster": "/media/red-star-fc/red-star-fc-v01-still1.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/red-star-fc/red-star-fc-01.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/red-star-fc/red-star-fc-02.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/red-star-fc/red-star-fc-03.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/red-star-fc/red-star-fc-04.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/red-star-fc/red-star-fc-05.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/red-star-fc/red-star-fc-06.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/red-star-fc/red-star-fc-07.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/red-star-fc/red-star-fc-08.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/red-star-fc/red-star-fc-09.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/red-star-fc/red-star-fc-10.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/red-star-fc/red-star-fc-11.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/red-star-fc/red-star-fc-13.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/red-star-fc/red-star-fc-14.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/red-star-fc/red-star-fc-15.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/red-star-fc/red-star-fc-16.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/red-star-fc/red-star-fc-17.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/red-star-fc/red-star-fc-18.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/red-star-fc/red-star-fc-19.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/red-star-fc/red-star-fc-20.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/red-star-fc/red-star-fc-21.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/red-star-fc/red-star-fc-22.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/red-star-fc/red-star-fc-23.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/red-star-fc/red-star-fc-24.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/red-star-fc/red-star-fc-25.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/red-star-fc/red-star-fc-26.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/red-star-fc/red-star-fc-27.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/red-star-fc/red-star-fc-28.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/red-star-fc/red-star-fc-29.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/red-star-fc/red-star-fc-30.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/red-star-fc/red-star-fc-31.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/red-star-fc/red-star-fc-32.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/red-star-fc/red-star-fc-33.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/red-star-fc/red-star-fc-34.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/red-star-fc/red-star-fc-35.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/red-star-fc/red-star-fc-v01-still2.webp"
+        }
+      ],
+      "credits": []
+    },
+    {
+      "title": "Al1as — J’fais du rap",
+      "client": "Al1as",
+      "year": "2025",
+      "disciplines": [
+        "AD",
+        "VFX"
+      ],
+      "series": "",
+      "vimeo": "",
+      "youtube": "https://youtu.be/VepRymFPW-s",
+      "description": "",
+      "hidden": false,
+      "cover": "/media/al1as/al1as-n09.webp",
+      "media": [
+        {
+          "type": "image",
+          "file": "/media/al1as/al1as-n01.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/al1as/al1as-n02.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/al1as/al1as-n03.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/al1as/al1as-n04.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/al1as/al1as-n05.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/al1as/al1as-n06.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/al1as/al1as-n07.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/al1as/al1as-n08.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/al1as/al1as-n09.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/al1as/al1as-nv01-loop.mp4",
+          "poster": "/media/al1as/al1as-nv01-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/al1as/al1as-nv02-loop.mp4",
+          "poster": "/media/al1as/al1as-nv02-still.webp"
+        }
+      ],
+      "credits": []
+    },
+    {
+      "title": "Layers",
+      "client": "Layers",
+      "year": "2025",
+      "disciplines": [
+        "GD",
+        "VFX"
+      ],
+      "series": "",
+      "vimeo": "",
+      "youtube": "",
+      "description": "",
+      "hidden": false,
+      "cover": "/media/layer/layer-v01-still1.webp",
+      "media": [
+        {
+          "type": "loop",
+          "file": "/media/layer/layer-v01-loop.mp4",
+          "poster": "/media/layer/layer-v01-still1.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/layer/layer-v02-loop.mp4",
+          "poster": "/media/layer/layer-v02-still3.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/layer/layer-06.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/layer/layer-09.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/layer/layer-07.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/layer/layer-08.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/layer/layer-10.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/layer/layer-11.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/layer/layer-02.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/layer/layer-04.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/layer/layer-01.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/layer/layer-03.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/layer/layer-05.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/layer/layer-v01-still2.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/layer/layer-v01-still3.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/layer/layer-v01-still4.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/layer/layer-v02-still2.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/layer/layer-v02-still4.webp"
+        }
+      ],
+      "credits": [
+        {
+          "role": "Agency",
+          "name": "Slaps Creative"
+        }
+      ]
+    },
+    {
+      "title": "Float 374",
+      "client": "",
+      "year": "2026",
+      "disciplines": [
+        "D"
+      ],
+      "series": "",
+      "vimeo": "",
+      "youtube": "",
+      "description": "",
+      "hidden": false,
+      "cover": "/media/float-374/float-374-01.webp",
+      "media": [
+        {
+          "type": "image",
+          "file": "/media/float-374/float-374-01.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/float-374/float-374-02.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/float-374/float-374-03.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/float-374/float-374-04.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/float-374/float-374-05.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/float-374/float-374-06.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/float-374/float-374-07.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/float-374/float-374-08.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/float-374/float-374-09.webp"
+        }
+      ],
+      "credits": []
+    },
+    {
+      "title": "Experimentation",
+      "client": "Personal",
+      "year": "",
+      "disciplines": [
+        "GD",
+        "VFX"
+      ],
+      "series": "",
+      "vimeo": "",
+      "youtube": "",
+      "description": "",
+      "hidden": false,
+      "cover": "/media/experimentation/experimentation-film-poster.webp",
+      "media": [
+        {
+          "type": "film",
+          "file": "/media/experimentation/experimentation-film.mp4",
+          "poster": "/media/experimentation/experimentation-film-poster.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/experimentation/experimentation-42.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/experimentation/experimentation-18.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/experimentation/experimentation-23.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/experimentation/experimentation-10.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/experimentation/experimentation-05.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/experimentation/experimentation-06.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/experimentation/experimentation-07.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/experimentation/experimentation-08.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/experimentation/experimentation-09.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/experimentation/experimentation-11.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/experimentation/experimentation-12.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/experimentation/experimentation-13.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/experimentation/experimentation-14.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/experimentation/experimentation-16.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/experimentation/experimentation-17.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/experimentation/experimentation-20.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/experimentation/experimentation-21.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/experimentation/experimentation-04.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/experimentation/experimentation-22.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/experimentation/experimentation-25.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/experimentation/experimentation-26.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/experimentation/experimentation-28.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/experimentation/experimentation-27.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/experimentation/experimentation-29.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/experimentation/experimentation-30.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/experimentation/experimentation-31.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/experimentation/experimentation-32.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/experimentation/experimentation-33.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/experimentation/experimentation-34.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/experimentation/experimentation-36.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/experimentation/experimentation-37.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/experimentation/experimentation-38.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/experimentation/experimentation-39.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/experimentation/experimentation-40.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/experimentation/experimentation-35.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/experimentation/experimentation-15.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/experimentation/experimentation-01.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/experimentation/experimentation-02.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/experimentation/experimentation-v01-loop.mp4",
+          "poster": "/media/experimentation/experimentation-v01-poster.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/experimentation/experimentation-03.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/experimentation/experimentation-19.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/experimentation/experimentation-41.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/experimentation/experimentation-24.webp"
+        }
+      ],
+      "credits": []
+    }
+  ]
+}

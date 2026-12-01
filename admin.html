@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin — Némo Rota</title>
+<style>
+:root{--fg:#111;--mute:#8a8a8a;--line:#e4e4e4;--bg:#fff;--soft:#f5f5f5;--acc:#111}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:13px/1.35 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg);-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+button{background:none;border:1px solid var(--line);padding:5px 10px;cursor:pointer;border-radius:2px}
+button:hover{border-color:var(--fg)}
+button.pri{background:var(--fg);color:#fff;border-color:var(--fg)}
+button.pri:disabled{background:#bbb;border-color:#bbb;cursor:default}
+button.link{border:0;padding:0;text-decoration:underline;text-underline-offset:2px}
+button.danger:hover{border-color:#c00;color:#c00}
+input[type=text],input:not([type]),textarea{width:100%;border:1px solid var(--line);padding:6px 8px;border-radius:2px;background:#fff}
+input:focus,textarea:focus{outline:none;border-color:var(--fg)}
+textarea{resize:vertical;min-height:70px}
+label{display:block;color:var(--mute);font-size:11px;margin:0 0 4px}
+header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:14px;height:44px;padding:0 14px;border-bottom:1px solid var(--line);background:var(--bg)}
+header .name{font-weight:500}
+header nav{display:flex;gap:4px}
+header nav button{border:0;padding:5px 8px;color:var(--mute)}
+header nav button.on{color:var(--fg)}
+header nav button.on::before{content:'■ '}
+header nav button:not(.on)::before{content:'□ '}
+header .sp{flex:1}
+#status{color:var(--mute);font-size:12px}
+#status.dirty{color:#c60}
+.hidden{display:none!important}
+#start{max-width:560px;margin:12vh auto;padding:0 20px}
+#start h1{font-size:28px;font-weight:400;margin-bottom:14px}
+#start p{margin-bottom:12px;color:#444}
+#start .warn{color:#c00}
+.wrap{display:grid;grid-template-columns:300px 1fr;min-height:calc(100vh - 44px)}
+aside{border-right:1px solid var(--line);padding:10px 0;position:sticky;top:44px;height:calc(100vh - 44px);overflow:auto}
+aside .top{display:flex;justify-content:space-between;align-items:center;padding:0 12px 8px}
+aside ol{list-style:none}
+aside li{display:flex;align-items:center;gap:8px;padding:5px 12px;cursor:pointer;border-top:1px solid transparent;border-bottom:1px solid transparent}
+aside li:hover{background:var(--soft)}
+aside li.sel{background:var(--fg);color:#fff}
+aside li.off .t{opacity:.4;text-decoration:line-through}
+aside li .n{color:var(--mute);width:18px;font-size:11px}
+aside li.sel .n{color:#aaa}
+aside li .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+aside li .eye{border:0;padding:0 2px;font-size:12px;opacity:.6}
+aside li .grip{cursor:grab;color:var(--mute);font-size:11px}
+aside li.over{border-top-color:var(--fg)}
+main{padding:18px 22px 80px;max-width:1100px}
+h2{font-size:20px;font-weight:400;margin-bottom:16px;display:flex;gap:12px;align-items:baseline}
+h2 small{font-size:12px;color:var(--mute)}
+h3{font-size:12px;font-weight:500;margin:26px 0 10px;padding-top:10px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
+h3 span{font-weight:400;color:var(--mute)}
+.row{display:grid;gap:12px;margin-bottom:12px}
+.r2{grid-template-columns:1fr 1fr}.r3{grid-template-columns:1fr 1fr 1fr}.r4{grid-template-columns:2fr 1fr 1fr 1fr}
+.checks{display:flex;gap:14px;padding:6px 0}
+.checks label{display:flex;gap:5px;align-items:center;color:var(--fg);font-size:13px;margin:0}
+.hint{color:var(--mute);font-size:11px;margin-top:4px}
+.credits .cr{display:grid;grid-template-columns:1fr 1fr 28px;gap:6px;margin-bottom:6px}
+.media{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.card{border:1px solid var(--line);background:var(--soft);position:relative;cursor:grab;display:flex;flex-direction:column}
+.card.over{outline:2px solid var(--fg)}
+.card .th{aspect-ratio:4/5;background:#ddd center/cover no-repeat;position:relative;overflow:hidden}
+.card .th img,.card .th video{width:100%;height:100%;object-fit:cover;display:block}
+.card .badge{position:absolute;left:5px;top:5px;background:#fff;font-size:10px;padding:1px 5px}
+.card .badge.cov{left:auto;right:5px;background:var(--fg);color:#fff}
+.card .acts{display:flex;gap:4px;padding:5px;flex-wrap:wrap}
+.card .acts button{padding:2px 6px;font-size:11px}
+.card .fn{font-size:10px;color:var(--mute);padding:0 6px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drop{border:1px dashed #bbb;padding:22px;text-align:center;color:var(--mute);cursor:pointer;margin-top:10px}
+.drop.over{border-color:var(--fg);color:var(--fg);background:var(--soft)}
+.film{border:1px solid var(--line);padding:8px 10px;margin-bottom:10px;font-size:12px;color:#444}
+.busy{position:fixed;right:14px;bottom:14px;background:var(--fg);color:#fff;padding:8px 12px;font-size:12px;z-index:50}
+.trashgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.trashgrid .card{cursor:default}
+.trashgrid .card .th{aspect-ratio:1}
+.foot{display:flex;justify-content:space-between;margin-top:30px;padding-top:12px;border-top:1px solid var(--line)}
+.single{grid-template-columns:1fr}
+.single aside{display:none}
+</style>
+</head>
+<body>
+<header>
+  <span class="name">Némo Rota — Admin</span>
+  <nav id="tabs" class="hidden"><button data-t="projects" class="on">Projects</button><button data-t="about">About &amp; Contact</button><button data-t="trash">Trash</button></nav>
+  <span class="sp"></span>
+  <span id="status"></span>
+  <a href="index.html" target="_blank" id="viewSite" class="hidden">View site ↗</a>
+  <button class="pri hidden" id="saveBtn" disabled>Save</button>
+</header>
+
+<section id="start">
+  <h1>Site admin</h1>
+  <p>Edit projects, media, About/Contact and the Trash page, then click <b>Save</b>. The changes go straight into your website folder.</p>
+  <p>Click below and choose the <b>website folder</b> (the one with <code>index.html</code>, <code>content</code> and <code>media</code>). Chrome will ask to allow editing. Click <b>Allow</b>.</p>
+  <p><button class="pri" id="openBtn">Open website folder</button></p>
+  <p id="noFs" class="warn hidden">This browser can't edit local folders. Open admin.html in <b>Google Chrome</b>, <b>Edge</b> or <b>Arc</b>. Safari and Firefox don't support it.</p>
+  <p class="hint">Nothing is uploaded anywhere: everything stays on your computer. When the site is online (SETUP.md), push your changes with GitHub Desktop and Netlify updates the site.</p>
+</section>
+
+<div class="wrap hidden" id="app">
+  <aside id="side">
+    <div class="top"><b>Projects</b><button id="addProj">+ New</button></div>
+    <ol id="plist"></ol>
+    <p class="hint" style="padding:10px 12px">Drag to reorder · ◉ shown / ○ hidden</p>
+  </aside>
+  <main id="main"></main>
+</div>
+<div class="busy hidden" id="busy"></div>
+
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const J=v=>JSON.stringify(v);
+
+let root=null,origText='',S=null,tab='projects',sel=0,dirty=false;
+const urlCache=new Map();
+
+/* ---------- file system ---------- */
+async function dirAt(path,create=false){let d=root;for(const p of path.split('/').filter(Boolean))d=await d.getDirectoryHandle(p,{create});return d}
+async function fileAt(path){const parts=path.split('/');const name=parts.pop();const d=await dirAt(parts.join('/'));return d.getFileHandle(name)}
+async function readText(path){return (await (await fileAt(path)).getFile()).text()}
+async function writeFile(path,data){const parts=path.split('/');const name=parts.pop();const d=await dirAt(parts.join('/'),true);const fh=await d.getFileHandle(name,{create:true});const w=await fh.createWritable();await w.write(data);await w.close();urlCache.delete(path)}
+async function exists(path){try{await fileAt(path);return true}catch(e){return false}}
+async function url(path){
+  if(urlCache.has(path))return urlCache.get(path);
+  let u='';try{u=URL.createObjectURL(await (await fileAt(path)).getFile())}catch(e){u=''}
+  urlCache.set(path,u);return u;
+}
+async function uniqueName(dir,base,ext){let n=base+ext,i=2;while(await exists(dir+'/'+n))n=`${base}-${i++}${ext}`;return n}
+
+/* ---------- load / parse content.js ---------- */
+/* ---------- load: content/*.json (same files as the online admin) ---------- */
+const rel=p=>(p||'').replace(/^\/?media\//,'');
+const abs=p=>p?'/media/'+p:'';
+const TYPE_IN={image:'i',loop:'v',film:'F'},TYPE_OUT={i:'image',v:'loop',F:'film'};
+function parse(site,proj,trash){
+  const used=new Set();
+  const projects=[],media={};
+  for(const p of (proj.projects||[])){
+    let key=slug(p.title||'project')||'project',n=2;while(used.has(key))key=slug(p.title)+'-'+n++;used.add(key);
+    projects.push({title:p.title||'',client:p.client||'',disc:(p.disciplines||[]).slice(),series:p.series||'',year:p.year||'',key,
+      vimeo:(String(p.vimeo||'').match(/(\d{6,})/)||[])[1]||'',youtube:p.youtube?((String(p.youtube).match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{6,})/)||[])[1]||p.youtube):'',
+      credits:(p.credits||[]).map(c=>[c.role||'',c.name||'']),text:p.description||'',hidden:!!p.hidden});
+    const g=(p.media||[]).filter(m=>m&&m.file).map(m=>{const t=TYPE_IN[m.type]||'i';return t==='i'?['i',rel(m.file)]:[t,rel(m.file),rel(m.poster)]});
+    if(g.length||p.cover){const m={cover:rel(p.cover),gallery:g,thumbs:[]};if(!m.cover){const f=g[0];m.cover=f?(f[0]==='i'?f[1]:f[2]):''}rebuildThumbs(m);media[key]=m}
+  }
+  const disc={};(site.filters&&site.filters.length?site.filters:[{code:'D',label:'Direction'},{code:'AD',label:'Art direction'},{code:'GD',label:'Graphic design'},{code:'VFX',label:'VFX / CGI'}]).forEach(f=>{if(f&&f.code)disc[f.code]=f.label||f.code});
+  return {disc,
+    site:Object.assign({name:'',about:'',practice:[],based:[],email:'',instagram:'',vimeo:'',note:'',textSize:100,titleSize:100,font:'Helvetica Neue',trashBar:true,trashMode:'cat',trashButtons:['circle','shuffle','stack','tidy','new','instagram','theme']},site),
+    clients:(site.clients||[]).slice(),projects,media,trash:(trash.items||[]).map(t=>rel(t.file||t))};
+}
+
+/* ---------- save: content/*.json + content.js (what the site reads) ---------- */
+function toJSON(){
+  const site={name:S.site.name,about:S.site.about,practice:S.site.practice,clients:S.clients,based:S.site.based,email:S.site.email,instagram:S.site.instagram,vimeo:S.site.vimeo,note:S.site.note,textSize:+S.site.textSize||100,titleSize:+S.site.titleSize||100,filters:Object.entries(S.disc).map(([code,label])=>({code,label})),font:S.site.font||'Helvetica Neue',trashBar:S.site.trashBar!==false,trashMode:S.site.trashMode==='play'?'play':'cat',trashButtons:S.site.trashButtons};
+  const projects=S.projects.map(p=>{const m=S.media[p.key];
+    const o={title:p.title,client:p.client,year:p.year,disciplines:p.disc,series:p.series,vimeo:p.vimeo?'https://vimeo.com/'+p.vimeo:'',youtube:p.youtube?'https://youtu.be/'+p.youtube:'',description:p.text,hidden:p.hidden,
+      cover:m?abs(m.cover):'',media:m?m.gallery.map(g=>g[0]==='i'?{type:'image',file:abs(g[1])}:{type:TYPE_OUT[g[0]],file:abs(g[1]),poster:abs(g[2])}):[],
+      credits:p.credits.filter(c=>c[0]||c[1]).map(c=>({role:c[0],name:c[1]}))};return o});
+  return {site:JSON.stringify(site,null,2)+'\n',projects:JSON.stringify({projects},null,2)+'\n',trash:JSON.stringify({items:S.trash.map(abs)},null,2)+'\n'};
+}
+function serialize(){  // same output as build.js
+  const RAW=[],MEDIA={},used=new Set();
+  for(const p of S.projects){if(!p.title)continue;
+    let key=slug(p.title),n=2;while(used.has(key))key=slug(p.title)+'-'+n++;used.add(key);
+    const o={};if(p.year)o.year=String(p.year);if(key!==slug(p.title))o.key=key;if(p.vimeo)o.vimeo=p.vimeo;if(p.youtube)o.youtube=p.youtube;
+    const cr=p.credits.filter(c=>c[0]||c[1]);if(cr.length)o.credits=cr;if(p.text)o.text=p.text;if(p.hidden)o.hidden=true;
+    RAW.push([p.title,p.client,p.disc,p.series||'',o]);
+    const m=S.media[p.key];if(m&&(m.gallery.length||m.cover)){rebuildThumbs(m);MEDIA[key]={cover:m.cover,gallery:m.gallery,thumbs:m.thumbs}}
+  }
+  return `/* GENERATED by admin.html / build.js from content/*.json — edit with the admin, not here. */
+const IMG_CDN=false;
+const DISC=${J(S.disc)};
+const SITE=${J({name:S.site.name,about:S.site.about,practice:S.site.practice,based:S.site.based,email:S.site.email,instagram:S.site.instagram,vimeo:S.site.vimeo,note:S.site.note,textSize:+S.site.textSize||100,titleSize:+S.site.titleSize||100,font:S.site.font||'Helvetica Neue',trashBar:S.site.trashBar!==false,trashMode:S.site.trashMode==='play'?'play':'cat',trashButtons:S.site.trashButtons})};
+const CLIENTS=${J(S.clients)};
+const RAW=${J(RAW)};
+const MEDIA=${J(MEDIA)};
+const TRASH=${J(S.trash)};
+`;
+}
+
+/* thumbs = cover + every image/poster of the gallery */
+function rebuildThumbs(m){
+  const t=[];const add=x=>{if(x&&!t.includes(x))t.push(x)};
+  add(m.cover);m.gallery.forEach(g=>add(g[0]==='i'?g[1]:g[2]));
+  m.thumbs=t;
+}
+
+/* ---------- state helpers ---------- */
+function touch(){dirty=true;$('#saveBtn').disabled=false;$('#status').textContent='Unsaved changes';$('#status').className='dirty'}
+function busy(t){const b=$('#busy');if(t){b.textContent=t;b.classList.remove('hidden')}else b.classList.add('hidden')}
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='s'){e.preventDefault();if(S)save()}});
+
+/* ---------- open ---------- */
+if(!window.showDirectoryPicker){$('#noFs').classList.remove('hidden');$('#openBtn').disabled=true}
+$('#openBtn').onclick=async()=>{
+  try{root=await showDirectoryPicker({id:'nemo-site',mode:'readwrite'})}catch(e){return}
+  let raw;
+  try{raw=[await readText('content/site.json'),await readText('content/projects.json'),await readText('content/trash.json')]}catch(e){alert('No content/ folder here. Choose the website folder (the one with index.html, content/ and media/).');return}
+  try{S=parse(...raw.map(t=>JSON.parse(t)));origText=raw}catch(e){alert('A file in content/ has an error and could not be read:\n'+e.message);return}
+  $('#start').classList.add('hidden');$('#app').classList.remove('hidden');
+  ['#tabs','#saveBtn','#viewSite'].forEach(s=>$(s).classList.remove('hidden'));
+  $('#status').textContent='Loaded '+S.projects.length+' projects';
+  render();
+};
+
+/* ---------- save ---------- */
+$('#saveBtn').onclick=()=>save();
+async function save(){
+  busy('Saving…');
+  try{
+    const txt=serialize();
+    try{new Function(txt+';return RAW')()}catch(e){throw new Error('Generated file failed to parse: '+e.message)}
+    const js=toJSON();
+    await writeFile('content/.previous/site.json',origText[0]);await writeFile('content/.previous/projects.json',origText[1]);await writeFile('content/.previous/trash.json',origText[2]);
+    await writeFile('content/site.json',js.site);await writeFile('content/projects.json',js.projects);await writeFile('content/trash.json',js.trash);
+    await writeFile('content.js',txt);
+    origText=[js.site,js.projects,js.trash];dirty=false;$('#saveBtn').disabled=true;
+    $('#status').textContent='Saved '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+' — refresh the site to see it';$('#status').className='';
+  }catch(e){alert('Could not save: '+e.message)}
+  busy();
+}
+
+/* ---------- tabs ---------- */
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;[...$('#tabs').children].forEach(x=>x.classList.toggle('on',x===b));render()};
+
+function render(){
+  $('#app').classList.toggle('single',tab!=='projects');
+  if(tab==='projects'){renderList();renderProject()}
+  if(tab==='about')renderAbout();
+  if(tab==='trash')renderTrash();
+}
+
+/* ---------- project list ---------- */
+let dragFrom=null;
+function renderList(){
+  const ol=$('#plist');
+  ol.innerHTML=S.projects.map((p,i)=>`<li draggable="true" data-i="${i}" class="${i===sel?'sel':''} ${p.hidden?'off':''}"><span class="grip">⋮⋮</span><span class="n">${String(i+1).padStart(2,'0')}</span><span class="t">${esc(p.title||'Untitled')}</span><button class="eye" title="Show / hide on site">${p.hidden?'○':'◉'}</button></li>`).join('');
+  ol.querySelectorAll('li').forEach(li=>{
+    const i=+li.dataset.i;
+    li.onclick=e=>{if(e.target.classList.contains('eye')){S.projects[i].hidden=!S.projects[i].hidden;touch();renderList();if(i===sel)renderProject();return}sel=i;renderList();renderProject()};
+    li.ondragstart=e=>{dragFrom=i;e.dataTransfer.effectAllowed='move'};
+    li.ondragover=e=>{e.preventDefault();li.classList.add('over')};
+    li.ondragleave=()=>li.classList.remove('over');
+    li.ondrop=e=>{e.preventDefault();li.classList.remove('over');if(dragFrom===null||dragFrom===i)return;
+      const cur=S.projects[sel];const [m]=S.projects.splice(dragFrom,1);S.projects.splice(i,0,m);sel=S.projects.indexOf(cur);dragFrom=null;touch();renderList()};
+  });
+}
+$('#addProj').onclick=()=>{
+  const t=prompt('Project title');if(!t)return;
+  let key=slug(t),n=2;const used=new Set(S.projects.map(p=>p.key));while(used.has(key))key=slug(t)+'-'+n++;
+  S.projects.unshift({title:t,client:'',disc:[],series:'',year:String(new Date().getFullYear()),key,vimeo:'',youtube:'',credits:[],text:'',hidden:false});
+  sel=0;touch();renderList();renderProject();
+};
+
+/* ---------- project editor ---------- */
+function renderProject(){
+  const p=S.projects[sel];const main=$('#main');
+  if(!p){main.innerHTML='<p class="hint">No project. Click + New.</p>';return}
+  const m=S.media[p.key];
+  main.innerHTML=`
+  <h2>${esc(p.title||'Untitled')} <small>${p.hidden?'hidden':'shown'} · #${sel+1}</small></h2>
+  <div class="row r4">
+    <div><label>Title</label><input id="f-title" value="${esc(p.title)}"></div>
+    <div><label>Client</label><input id="f-client" value="${esc(p.client)}"></div>
+    <div><label>Year</label><input id="f-year" value="${esc(p.year)}"></div>
+    <div><label>Series</label><input id="f-series" value="${esc(p.series)}"></div>
+  </div>
+  <div class="row r3">
+    <div><label>Disciplines</label><div class="checks">${Object.entries(S.disc).map(([k,v])=>`<label><input type="checkbox" data-d="${k}" ${p.disc.includes(k)?'checked':''}> ${esc(v)}</label>`).join('')}</div></div>
+    <div><label>Vimeo (link or number)</label><input id="f-vimeo" value="${esc(p.vimeo)}" placeholder="https://vimeo.com/123456789"></div>
+    <div><label>YouTube (link or ID)</label><input id="f-youtube" value="${esc(p.youtube)}" placeholder="https://youtu.be/…"></div>
+  </div>
+  <div class="row"><div><label>Description (shown next to the project, optional)</label><textarea id="f-text" rows="2">${esc(p.text)}</textarea></div></div>
+  <div class="row r2">
+    <div><label>Media folder</label><input id="f-key" value="${esc(p.key)}"><p class="hint">media/${esc(p.key)}/ — change only to point to another existing folder.</p></div>
+    <div><label>Visibility</label><div class="checks"><label><input type="checkbox" id="f-hidden" ${p.hidden?'checked':''}> Hide this project on the site</label></div></div>
+  </div>
+
+  <h3>Credits <button id="addCr">+ Add line</button></h3>
+  <div class="credits" id="credits">${p.credits.map((c,i)=>`<div class="cr"><input data-c="${i}" data-k="0" value="${esc(c[0])}" placeholder="Role"><input data-c="${i}" data-k="1" value="${esc(c[1])}" placeholder="Name"><button data-rmc="${i}" title="Remove">✕</button></div>`).join('')||'<p class="hint">No credits yet.</p>'}</div>
+
+  <h3>Media <span>${m?m.gallery.length+' items · drag to reorder · ★ = cover':'no media yet'}</span></h3>
+  ${p.vimeo||p.youtube?`<div class="film">${p.vimeo?'Vimeo '+esc(p.vimeo):'YouTube '+esc(p.youtube)} film is shown first automatically, before these items.</div>`:''}
+  <div class="media" id="media"></div>
+  <div class="drop" id="drop">Drop images or videos here, or click to choose.<br><span class="hint">Images are resized + compressed automatically. Videos are copied as they are, so export them as H.264 .mp4 and keep them light (or use tools/prepare-media.sh).</span></div>
+  <input type="file" id="pick" multiple accept="image/*,video/*" class="hidden">
+
+  <div class="foot"><span class="hint">Media files are never deleted from your folder, only removed from the site.</span><button class="danger" id="delProj">Delete project</button></div>`;
+
+  const bind=(id,fn)=>{const el=$(id);el.oninput=()=>{fn(el);touch()}};
+  bind('#f-title',el=>{p.title=el.value;$('#plist').children[sel].querySelector('.t').textContent=el.value||'Untitled';main.querySelector('h2').firstChild.textContent=(el.value||'Untitled')+' '});
+  bind('#f-client',el=>p.client=el.value);
+  bind('#f-year',el=>p.year=el.value);
+  bind('#f-series',el=>p.series=el.value);
+  bind('#f-text',el=>p.text=el.value);
+  bind('#f-vimeo',el=>{const v=el.value.trim();const mm=v.match(/(\d{6,})/);p.vimeo=mm?mm[1]:v});
+  bind('#f-youtube',el=>{const v=el.value.trim();const mm=v.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{6,})/);p.youtube=mm?mm[1]:v});
+  $('#f-key').onchange=e=>{p.key=slug(e.target.value)||p.key;touch();renderProject()};
+  $('#f-hidden').onchange=e=>{p.hidden=e.target.checked;touch();renderList()};
+  main.querySelectorAll('[data-d]').forEach(cb=>cb.onchange=()=>{const d=cb.dataset.d;p.disc=Object.keys(S.disc).filter(k=>k===d?cb.checked:p.disc.includes(k));touch()});
+  main.querySelectorAll('[data-c]').forEach(inp=>inp.oninput=()=>{p.credits[+inp.dataset.c][+inp.dataset.k]=inp.value;touch()});
+  main.querySelectorAll('[data-rmc]').forEach(b=>b.onclick=()=>{p.credits.splice(+b.dataset.rmc,1);touch();renderProject()});
+  $('#addCr').onclick=()=>{p.credits.push(['','']);touch();renderProject();const ins=main.querySelectorAll('.cr input');ins[ins.length-2]?.focus()};
+  $('#delProj').onclick=()=>{if(!confirm(`Delete "${p.title}" from the site?\n(Its media files stay in the folder.)`))return;S.projects.splice(sel,1);sel=Math.max(0,sel-1);touch();renderList();renderProject()};
+
+  const drop=$('#drop'),pick=$('#pick');
+  drop.onclick=()=>pick.click();
+  pick.onchange=()=>{addFiles(p,[...pick.files]);pick.value=''};
+  drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};
+  drop.ondragleave=()=>drop.classList.remove('over');
+  drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');addFiles(p,[...e.dataTransfer.files])};
+  renderMedia(p);
+}
+
+let mDrag=null;
+async function renderMedia(p){
+  const box=$('#media');const m=S.media[p.key];
+  if(!m||!m.gallery.length){box.innerHTML='';return}
+  const label={i:'Image',v:'Loop',F:'Film + sound'};
+  box.innerHTML=m.gallery.map((g,i)=>{const img=g[0]==='i'?g[1]:g[2];return `<div class="card" draggable="true" data-i="${i}">
+    <div class="th" data-src="${esc(img||'')}"><span class="badge">${label[g[0]]||g[0]}</span>${img===m.cover?'<span class="badge cov">★ cover</span>':''}</div>
+    <div class="acts">${img!==m.cover&&img?`<button data-cov="${i}" title="Use as cover">★</button>`:''}${g[0]!=='i'?`<button data-type="${i}" title="Switch silent loop / film with sound">${g[0]==='v'?'→ Film':'→ Loop'}</button>`:''}${g[0]!=='i'?`<button data-play="${i}" title="Preview">▶</button>`:''}<button data-rm="${i}" title="Remove from site">✕</button></div>
+    <div class="fn">${esc(g[1].split('/').pop())}</div></div>`}).join('');
+  box.querySelectorAll('.card').forEach(c=>{
+    const i=+c.dataset.i;
+    c.ondragstart=e=>{mDrag=i;e.dataTransfer.effectAllowed='move'};
+    c.ondragover=e=>{e.preventDefault();c.classList.add('over')};
+    c.ondragleave=()=>c.classList.remove('over');
+    c.ondrop=e=>{e.preventDefault();c.classList.remove('over');if(mDrag===null||mDrag===i)return;const [x]=m.gallery.splice(mDrag,1);m.gallery.splice(i,0,x);mDrag=null;rebuildThumbs(m);touch();renderMedia(p)};
+  });
+  box.querySelectorAll('[data-cov]').forEach(b=>b.onclick=()=>{const g=m.gallery[+b.dataset.cov];m.cover=g[0]==='i'?g[1]:g[2];rebuildThumbs(m);touch();renderMedia(p)});
+  box.querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>{const g=m.gallery[+b.dataset.type];g[0]=g[0]==='v'?'F':'v';touch();renderMedia(p)});
+  box.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{m.gallery.splice(+b.dataset.rm,1);const imgs=m.gallery.map(g=>g[0]==='i'?g[1]:g[2]);if(!imgs.includes(m.cover))m.cover=imgs[0]||'';rebuildThumbs(m);touch();renderProject()});
+  box.querySelectorAll('[data-play]').forEach(b=>b.onclick=async()=>{const g=m.gallery[+b.dataset.play];const th=b.closest('.card').querySelector('.th');const u=await url('media/'+g[1]);th.querySelector('video')?.remove();const v=document.createElement('video');v.src=u;v.muted=g[0]==='v';v.controls=g[0]==='F';v.autoplay=true;v.loop=true;v.playsInline=true;th.appendChild(v)});
+  for(const th of box.querySelectorAll('.th[data-src]')){const s=th.dataset.src;if(!s)continue;const u=await url('media/'+s);if(u)th.style.backgroundImage=`url("${u}")`}
+}
+
+/* ---------- adding media ---------- */
+async function imageToWebp(file,max){
+  const bmp=await createImageBitmap(file);
+  const r=Math.min(1,max/Math.max(bmp.width,bmp.height));
+  const c=new OffscreenCanvas(Math.round(bmp.width*r),Math.round(bmp.height*r));
+  c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+  return c.convertToBlob({type:'image/webp',quality:.84});
+}
+function videoPoster(file){
+  return new Promise((res,rej)=>{
+    const bad=()=>rej(new Error("browsers can't play this video format (e.g. ProRes/HEVC). Export it as H.264 .mp4, or run tools/prepare-media.sh"));
+    const v=document.createElement('video');v.muted=true;v.preload='auto';v.src=URL.createObjectURL(file);
+    const to=setTimeout(bad,10000);
+    v.onerror=()=>{clearTimeout(to);bad()};
+    v.onloadedmetadata=()=>{if(!v.videoWidth){clearTimeout(to);return bad()}v.currentTime=Math.min(v.duration*0.4,v.duration-0.1)||0};
+    v.onseeked=async()=>{clearTimeout(to);if(!v.videoWidth)return bad();const r=Math.min(1,1200/Math.max(v.videoWidth,v.videoHeight));const c=new OffscreenCanvas(Math.round(v.videoWidth*r),Math.round(v.videoHeight*r));c.getContext('2d').drawImage(v,0,0,c.width,c.height);res(await c.convertToBlob({type:'image/webp',quality:.82}))};
+  });
+}
+async function addFiles(p,files){
+  if(!files.length)return;
+  if(!S.media[p.key])S.media[p.key]={cover:'',gallery:[],thumbs:[]};
+  const m=S.media[p.key],dir='media/'+p.key,errs=[];
+  let n=0;
+  for(const f of files){
+    n++;busy(`Adding ${n}/${files.length}: ${f.name}`);
+    const base=slug(f.name.replace(/\.[^.]+$/,''))||'file';
+    try{
+      if(f.type.startsWith('image/')||/\.(jpe?g|png|webp|gif|avif)$/i.test(f.name)){
+        const blob=await imageToWebp(f,1800);const name=await uniqueName(dir,base,'.webp');
+        await writeFile(dir+'/'+name,blob);m.gallery.push(['i',p.key+'/'+name]);
+      }else if(f.type.startsWith('video/')||/\.(mp4|mov|m4v|webm)$/i.test(f.name)){
+        if(f.size>60e6&&!confirm(`${f.name} is ${(f.size/1e6).toFixed(0)} MB, which is heavy for a website (slow to load). Add it anyway?\n\nTip: compress it with tools/prepare-media.sh first.`))continue;
+        const poster=await videoPoster(f);
+        const ext=(f.name.match(/\.[^.]+$/)||['.mp4'])[0].toLowerCase();
+        const name=await uniqueName(dir,base,ext);const pname=await uniqueName(dir,base+'-poster','.webp');
+        await writeFile(dir+'/'+name,f);await writeFile(dir+'/'+pname,poster);
+        m.gallery.push(['v',p.key+'/'+name,p.key+'/'+pname]);
+      }else errs.push(f.name+': not an image or video');
+    }catch(e){errs.push(f.name+': '+e.message)}
+  }
+  if(!m.cover&&m.gallery.length){const g=m.gallery[0];m.cover=g[0]==='i'?g[1]:g[2]}
+  rebuildThumbs(m);touch();busy();renderProject();
+  if(errs.length)alert('Some files were skipped:\n'+errs.join('\n'));
+}
+
+/* ---------- About & Contact ---------- */
+function renderAbout(){
+  const s=S.site;
+  $('#main').innerHTML=`<h2>About &amp; Contact</h2>
+  <div class="row r2"><div><label>Name</label><input id="s-name" value="${esc(s.name)}"></div><div><label>Email</label><input id="s-email" value="${esc(s.email)}"></div></div>
+  <div class="row"><div><label>About text</label><textarea id="s-about" rows="3">${esc(s.about)}</textarea></div></div>
+  <div class="row r3">
+    <div><label>Practice (one per line)</label><textarea id="s-practice" rows="4">${esc(s.practice.join('\n'))}</textarea></div>
+    <div><label>Selected clients (one per line)</label><textarea id="s-clients" rows="6">${esc(S.clients.join('\n'))}</textarea></div>
+    <div><label>Based (one per line)</label><textarea id="s-based" rows="4">${esc(s.based.join('\n'))}</textarea></div>
+  </div>
+  <div class="row r2"><div><label>Instagram handle (without @)</label><input id="s-instagram" value="${esc(s.instagram)}"></div><div><label>Vimeo link</label><input id="s-vimeo" value="${esc(s.vimeo)}"></div></div>
+  <div class="row"><div><label>Small note under About (optional)</label><input id="s-note" value="${esc(s.note)}"></div></div>
+  <h3>Text size <span>100 = default · refresh the site after saving to see it</span></h3>
+  <div class="row r2">
+    <div><label>Text (%) — menus, lists, project info</label><input id="s-textSize" type="number" min="70" max="160" step="5" value="${esc(s.textSize)}"></div>
+    <div><label>Big titles (%) — About text, contact email, Titles view</label><input id="s-titleSize" type="number" min="50" max="160" step="5" value="${esc(s.titleSize)}"></div>
+  </div>
+  <h3>Filters <span>the categories on the Work page · rename, add or remove</span></h3>
+  <div id="filt">${Object.entries(S.disc).map(([k,v])=>`<div class="cr" style="display:grid;gap:6px;margin-bottom:6px;grid-template-columns:1fr 110px 28px"><input data-disc="${esc(k)}" value="${esc(v)}"><span class="hint" style="align-self:center">${esc(k)} · ${S.projects.filter(p=>p.disc.includes(k)).length} projects</span><button data-rmf="${esc(k)}" title="Remove filter">✕</button></div>`).join('')}</div>
+  <p><button id="addF">+ Add filter</button></p>
+  <h3>Font <span>system fonts work offline · other names load from Google Fonts (fonts.google.com)</span></h3>
+  <div class="row r2"><div><label>Font name</label><input id="s-font" list="fontlist" value="${esc(s.font)}" placeholder="Helvetica Neue">
+  <datalist id="fontlist">${['Helvetica Neue','Arial','Times New Roman','Courier New','Inter','Space Grotesk','IBM Plex Sans','IBM Plex Mono','DM Sans','Manrope','Archivo','Work Sans','Space Mono','EB Garamond','Instrument Serif','Playfair Display'].map(f=>`<option value="${f}">`).join('')}</datalist>
+  <p class="hint">Pick from the list or type any Google Font name exactly as written on fonts.google.com.</p></div>
+  <div><label>Preview</label><div id="fontPrev" style="font-size:22px;line-height:1.2;padding:6px 0">Némo Rota — Direction, Art direction<br><b>nemo.rota@gmail.com</b></div></div></div>`;
+  const lines=v=>v.split('\n').map(x=>x.trim()).filter(Boolean);
+  ['name','email','about','vimeo','note'].forEach(k=>$('#s-'+k).oninput=e=>{s[k]=e.target.value;touch()});
+  ['textSize','titleSize'].forEach(k=>$('#s-'+k).oninput=e=>{s[k]=+e.target.value||100;touch()});
+  $('#s-instagram').oninput=e=>{s.instagram=e.target.value.replace(/^@/,'').trim();touch()};
+  ['practice','based'].forEach(k=>$('#s-'+k).oninput=e=>{s[k]=lines(e.target.value);touch()});
+  $('#s-clients').oninput=e=>{S.clients=lines(e.target.value);touch()};
+  document.querySelectorAll('[data-disc]').forEach(i=>i.oninput=()=>{S.disc[i.dataset.disc]=i.value;touch()});
+  document.querySelectorAll('[data-rmf]').forEach(b=>b.onclick=()=>{const k=b.dataset.rmf,n=S.projects.filter(p=>p.disc.includes(k)).length;
+    if(!confirm(`Remove the filter "${S.disc[k]}"?`+(n?`\nIt will be removed from ${n} project(s).`:'')))return;
+    delete S.disc[k];S.projects.forEach(p=>p.disc=p.disc.filter(x=>x!==k));touch();renderAbout()});
+  $('#addF').onclick=()=>{const name=prompt('Filter name (e.g. Photography)');if(!name)return;
+    let base=(name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').match(/[A-Za-z0-9]+/g)||['F']).map(w=>w[0]).join('').toUpperCase().slice(0,4)||'F',code=base,n=2;
+    while(S.disc[code])code=base+n++;S.disc[code]=name;touch();renderAbout()};
+  const fp=()=>{const F=(s.font||'').trim();const id='gf-prev';document.getElementById(id)?.remove();
+    if(F&&!['helvetica neue','helvetica','arial','times new roman','times','georgia','courier new','courier','verdana','system-ui'].includes(F.toLowerCase())){const l=document.createElement('link');l.id=id;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+encodeURIComponent(F).replace(/%20/g,'+')+':wght@400;700&display=swap';document.head.appendChild(l)}
+    $('#fontPrev').style.fontFamily=`"${F||'Helvetica Neue'}","Helvetica Neue",Helvetica,Arial,sans-serif`};
+  $('#s-font').oninput=e=>{s.font=e.target.value;touch();fp()};fp();
+}
+
+/* ---------- Trash ---------- */
+async function renderTrash(){
+  $('#main').innerHTML=`<h2>Trash <small>${S.trash.length} items · each visit shows a random selection</small></h2>
+  <h3>Page settings</h3>
+  <div class="row r2">
+    <div><div class="checks"><label><input type="checkbox" id="t-bar" ${S.site.trashBar!==false?'checked':''}> Show the top bar (Catalogue / Play switch, buttons)</label></div>
+      <p class="hint">Off = a clean page with no bar: visitors only see the view chosen on the right.</p></div>
+    <div><label>Trash opens on</label><div class="checks">
+      <label><input type="radio" name="t-mode" value="cat" ${S.site.trashMode!=='play'?'checked':''}> Catalogue (numbered grid)</label>
+      <label><input type="radio" name="t-mode" value="play" ${S.site.trashMode==='play'?'checked':''}> Play (circle, drag)</label></div></div>
+  </div>
+  <div class="row"><div><label>Buttons in the top bar</label><div class="checks" style="flex-wrap:wrap">${[['circle','Circle'],['shuffle','Shuffle'],['stack','Stack'],['tidy','Tidy'],['new','New batch'],['instagram','Instagram link'],['theme','Light / Dark']].map(([k,l])=>`<label><input type="checkbox" data-tb="${k}" ${S.site.trashButtons.includes(k)?'checked':''}> ${l}</label>`).join('')}</div>
+    <p class="hint">Circle → New batch only show in Play. Untick the ones you don't want.</p></div></div>
+  <h3>Add <span>images and short loops</span></h3>
+  <div class="drop" id="tdrop">Drop images or videos here, or click to choose.<br><span class="hint">Images are compressed automatically; keep videos short (a few seconds, H.264 .mp4).</span></div>
+  <input type="file" id="tpick" multiple accept="image/*,video/*" class="hidden">
+  <h3>Items <span>✕ removes from the page (the file stays in the folder)</span></h3>
+  <div class="trashgrid" id="tgrid"></div>`;
+  document.querySelectorAll('[data-tb]').forEach(c=>c.onchange=()=>{S.site.trashButtons=[...document.querySelectorAll('[data-tb]')].filter(x=>x.checked).map(x=>x.dataset.tb);touch()});
+  $('#t-bar').onchange=e=>{S.site.trashBar=e.target.checked;touch()};
+  document.querySelectorAll('[name=t-mode]').forEach(r=>r.onchange=()=>{S.site.trashMode=r.value;touch()});
+  const drop=$('#tdrop'),pick=$('#tpick');
+  drop.onclick=()=>pick.click();pick.onchange=()=>{addTrash([...pick.files]);pick.value=''};
+  drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};drop.ondragleave=()=>drop.classList.remove('over');
+  drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');addTrash([...e.dataTransfer.files])};
+  const g=$('#tgrid');
+  const items=S.trash.slice().reverse();
+  g.innerHTML=items.map(t=>`<div class="card" data-t="${esc(t)}"><div class="th">${/\.mp4$|\.mov$|\.webm$/i.test(t)?'<span class="badge">Loop</span>':''}</div><div class="acts"><button data-rmt="${esc(t)}">✕</button></div><div class="fn">${esc(t)}</div></div>`).join('');
+  g.querySelectorAll('[data-rmt]').forEach(b=>b.onclick=()=>{S.trash=S.trash.filter(x=>x!==b.dataset.rmt);touch();b.closest('.card').remove();$('#main h2 small').textContent=S.trash.length+' items · each visit shows a random selection'});
+  const io=new IntersectionObserver(async es=>{for(const e of es){if(!e.isIntersecting)continue;io.unobserve(e.target);const t=e.target.dataset.t,th=e.target.querySelector('.th');const u=await url('media/'+t);if(!u){th.innerHTML+='<span class="badge">missing</span>';continue}
+    if(/\.(mp4|mov|webm)$/i.test(t)){const v=document.createElement('video');v.src=u;v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;th.appendChild(v)}else th.style.backgroundImage=`url("${u}")`}},{rootMargin:'300px'});
+  g.querySelectorAll('.card').forEach(c=>io.observe(c));
+}
+async function addTrash(files){
+  const errs=[];let n=0;
+  for(const f of files){
+    n++;busy(`Adding ${n}/${files.length}`);
+    const base='t-'+(slug(f.name.replace(/\.[^.]+$/,''))||'file');
+    try{
+      if(f.type.startsWith('image/')||/\.(jpe?g|png|webp|gif|avif)$/i.test(f.name)){const name=await uniqueName('media/trash',base,'.webp');await writeFile('media/trash/'+name,await imageToWebp(f,1000));S.trash.push('trash/'+name)}
+      else if(f.type.startsWith('video/')||/\.(mp4|mov|m4v|webm)$/i.test(f.name)){const ext=(f.name.match(/\.[^.]+$/)||['.mp4'])[0].toLowerCase();const name=await uniqueName('media/trash',base,ext);await writeFile('media/trash/'+name,f);S.trash.push('trash/'+name)}
+      else errs.push(f.name);
+    }catch(e){errs.push(f.name+': '+e.message)}
+  }
+  touch();busy();renderTrash();if(errs.length)alert('Skipped:\n'+errs.join('\n'));
+}
+</script>
+</body>
+</html>
