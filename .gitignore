@@ -1,3 +1,8 @@
 .DS_Store
 node_modules/
 content/.previous/
+
+_reel/seg/
+_reel/out/
+_reel/strips/
+_reel/*.jpg

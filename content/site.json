@@ -54,5 +54,109 @@
     "new",
     "instagram",
     "theme"
-  ]
+  ],
+  "intro": {
+    "on": true,
+    "file": "/media/intro/showreel.mp4",
+    "small": "/media/intro/showreel-720.mp4",
+    "poster": "/media/intro/showreel-poster.jpg",
+    "cues": [
+      [
+        0,
+        "Experimentation"
+      ],
+      [
+        2.0,
+        "The Martinez Brothers Impressions"
+      ],
+      [
+        3.0,
+        "Under Armour Bouncy Tee"
+      ],
+      [
+        4.2,
+        "Under Armour HeatGear"
+      ],
+      [
+        5.3,
+        "Nike × Piel Esposito"
+      ],
+      [
+        6.4,
+        "Traxx"
+      ],
+      [
+        7.4,
+        "Way TV"
+      ],
+      [
+        8.4,
+        "Nike DN8"
+      ],
+      [
+        9.4,
+        "Salomon"
+      ],
+      [
+        10.5,
+        "Under Armour Velociti"
+      ],
+      [
+        11.5,
+        "Salomon"
+      ],
+      [
+        12.4,
+        "Under Armour Halo"
+      ],
+      [
+        13.05,
+        "Nike DN8"
+      ],
+      [
+        14.15,
+        "Complex × Blackpink"
+      ],
+      [
+        15.35,
+        "Under Armour Halo"
+      ],
+      [
+        17.25,
+        "Under Armour Velociti"
+      ],
+      [
+        18.05,
+        "Perplexity Orchestrate Greatness"
+      ],
+      [
+        19.05,
+        "Under Armour Halo"
+      ],
+      [
+        20.15,
+        "The Martinez Brothers Impressions"
+      ],
+      [
+        21.35,
+        "NuModa"
+      ],
+      [
+        22.15,
+        "Complex × Nike"
+      ],
+      [
+        23.15,
+        "Under Armour ColdGear"
+      ],
+      [
+        24.85,
+        "Under Armour HeatGear"
+      ],
+      [
+        26.85,
+        "Experimentation"
+      ]
+    ]
+  }
 }

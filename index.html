@@ -227,9 +227,30 @@ img.media,video.media{display:block;object-fit:cover;background:var(--line)}
   .about,.contact{padding:14px 10px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---------- intro showreel ---------- */
+#intro{position:fixed;inset:0;z-index:9999;background:#000;color:#fff;cursor:pointer;transition:opacity .7s ease;font:calc(12px*var(--ts))/1.35 var(--font)}
+#intro.out{opacity:0;pointer-events:none}
+#intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+#intro.on video{opacity:1}
+#intro .i-top,#intro .i-bot{position:absolute;left:0;right:0;display:flex;justify-content:space-between;align-items:baseline;padding:10px 12px;mix-blend-mode:difference;pointer-events:none}
+#intro .i-top{top:0}#intro .i-bot{bottom:6px}
+#intro button{pointer-events:auto;background:none;border:0;color:#fff;font:inherit;cursor:pointer;padding:0}
+#intro button:hover{text-decoration:underline;text-underline-offset:2px}
+#intro .i-name{transition:opacity .15s}
+#intro .i-bar{position:absolute;left:0;bottom:0;height:2px;width:0;background:#fff;mix-blend-mode:difference}
+body.intro-lock{overflow:hidden}
 </style>
 </head>
-<body>
+<body class="intro-lock">
+<div id="intro" aria-label="Showreel — click to enter">
+  <video muted playsinline preload="auto"></video>
+  <div class="i-top"><span>Némo Rota</span><button id="iSkip">Skip →</button></div>
+  <div class="i-bot"><span class="i-name" id="iName"></span><span id="iTime">00:00</span></div>
+  <div class="i-bar" id="iBar"></div>
+</div>
+<script>/* deep links (a project, About…) open straight on the page, without the intro */
+if(location.hash&&!/^#(work)?$/.test(location.hash)){document.getElementById('intro').remove();document.body.classList.remove('intro-lock')}</script>
 <header class="top">
   <a class="id" href="#work"><span>Némo Rota</span></a>
   <nav><a href="#work" data-r="work">Work</a><a href="#trash" data-r="trash">Trash</a><a href="#about" data-r="about">About</a><a href="#contact" data-r="contact">Contact</a></nav>
@@ -659,6 +680,24 @@ document.getElementById('clients').innerHTML=CLIENTS.map(esc).join('<br>');
  $('tIg').href=ig;$('tIg').textContent='Instagram @'+S.instagram+' ↗';
  document.title=S.name;}
 
+/* ---------- intro showreel (settings in the admin: About & Contact → Intro) ---------- */
+{const box=document.getElementById('intro');
+ if(box){const I=SITE.intro||{},v=box.querySelector('video'),bar=document.getElementById('iBar'),nm=document.getElementById('iName'),tm=document.getElementById('iTime');
+  let done=false;const end=()=>{if(done)return;done=true;box.classList.add('out');document.body.classList.remove('intro-lock');v.pause();setTimeout(()=>box.remove(),800)};
+  if(!I.on||!I.file){box.remove();document.body.classList.remove('intro-lock')}
+  else{
+   const small=I.small&&(innerWidth<900||(navigator.connection&&navigator.connection.saveData));
+   v.src='media/'+(small?I.small:I.file);if(I.poster)v.poster='media/'+I.poster;
+   const cues=I.cues||[],two=n=>String(Math.floor(n)).padStart(2,'0');let cur=-1;
+   v.addEventListener('playing',()=>box.classList.add('on'));
+   v.addEventListener('timeupdate',()=>{const t=v.currentTime;bar.style.width=(v.duration?t/v.duration*100:0)+'%';tm.textContent=two(t/60)+':'+two(t%60);
+     let k=-1;for(let i=0;i<cues.length;i++)if(t>=cues[i][0])k=i;if(k!==cur){cur=k;nm.textContent=k>=0?cues[k][1]:''}});
+   v.addEventListener('ended',end);v.addEventListener('error',end);
+   box.addEventListener('click',end);addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Enter'||e.key===' ')end()});
+   addEventListener('wheel',end,{once:true,passive:true});
+   const p=v.play();if(p&&p.catch)p.catch(end);   /* autoplay refused (e.g. low-power mode) → straight to the site */
+   setTimeout(()=>{if(!box.classList.contains('on'))end()},6000);  /* too slow to load → don't keep people waiting */
+  }}}
 route();
 }
 </script>
