@@ -56,21 +56,35 @@
     "theme"
   ],
   "intro": {
+<<<<<<< HEAD
     "on": true,
     "file": "/media/intro/showreel-v2.mp4",
     "small": "/media/intro/showreel-v2-720.mp4",
     "poster": "/media/intro/showreel-v2-poster.jpg",
+=======
+    "file": "/media/intro/showreel.mp4",
+    "small": "/media/intro/showreel-720.mp4",
+    "poster": "/media/intro/showreel-poster.jpg",
+>>>>>>> 6c986823fb88b6e7ae710428e7173790008ab1ee
     "cues": [
       [
         0.0,
         "Experimentation"
       ],
       [
+<<<<<<< HEAD
         2.04,
         "The Martinez Brothers Impressions"
       ],
       [
         3.04,
+=======
+        2,
+        "The Martinez Brothers Impressions"
+      ],
+      [
+        3,
+>>>>>>> 6c986823fb88b6e7ae710428e7173790008ab1ee
         "Under Armour Bouncy Tee"
       ],
       [
@@ -158,7 +172,11 @@
         "Experimentation"
       ]
     ],
+<<<<<<< HEAD
     "names": true,
     "sound": "button"
+=======
+    "on": false
+>>>>>>> 6c986823fb88b6e7ae710428e7173790008ab1ee
   }
 }
