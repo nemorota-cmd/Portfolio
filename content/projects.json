@@ -2220,6 +2220,10 @@
         },
         {
           "type": "image",
+          "file": "/media/layer/layer-v01-still2.webp"
+        },
+        {
+          "type": "image",
           "file": "/media/layer/layer-07.webp"
         },
         {
@@ -2253,26 +2257,6 @@
         {
           "type": "image",
           "file": "/media/layer/layer-05.webp"
-        },
-        {
-          "type": "image",
-          "file": "/media/layer/layer-v01-still2.webp"
-        },
-        {
-          "type": "image",
-          "file": "/media/layer/layer-v01-still3.webp"
-        },
-        {
-          "type": "image",
-          "file": "/media/layer/layer-v01-still4.webp"
-        },
-        {
-          "type": "image",
-          "file": "/media/layer/layer-v02-still2.webp"
-        },
-        {
-          "type": "image",
-          "file": "/media/layer/layer-v02-still4.webp"
         }
       ],
       "credits": [
