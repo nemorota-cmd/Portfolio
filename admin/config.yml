@@ -28,7 +28,8 @@ collections:
         label: "Projects"
         file: "content/projects.json"
         fields:
-          - label: "Projects (drag to reorder — the order on the site)"
+          - label: "Projects — drag ═ to reorder (order on the site)"
+            label_singular: "project"
             name: "projects"
             widget: "list"
             collapsed: true
@@ -55,6 +56,7 @@ collections:
               - { label: "Hide this project", name: "hidden", widget: "boolean", default: false, required: false }
               - { label: "Cover image (optional — otherwise the first image)", name: "cover", widget: "image", required: false, choose_url: false }
               - label: "Media (drag to reorder)"
+                label_singular: "media"
                 name: "media"
                 widget: "list"
                 collapsed: true
@@ -72,6 +74,7 @@ collections:
                   - { label: "File (image, or H.264 .mp4 video under ~50 MB)", name: "file", widget: "file", choose_url: false }
                   - { label: "Poster (still image shown before a video plays)", name: "poster", widget: "image", required: false, choose_url: false }
               - label: "Credits"
+                label_singular: "credit"
                 name: "credits"
                 widget: "list"
                 required: false
@@ -114,6 +117,7 @@ collections:
               - { label: "Light / Dark", value: "theme" }
           - label: "Filters (categories on the Work page)"
             name: "filters"
+            label_singular: "filter"
             widget: "list"
             summary: "{{fields.label}} ({{fields.code}})"
             fields:
@@ -124,7 +128,8 @@ collections:
         label: "Trash page"
         file: "content/trash.json"
         fields:
-          - label: "Items (each visit shows a random selection)"
+          - label: "Trash items — each visit shows a random selection"
+            label_singular: "item"
             name: "items"
             widget: "list"
             collapsed: true
