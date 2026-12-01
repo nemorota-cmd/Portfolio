@@ -34,6 +34,7 @@ header .sp{flex:1}
 #start h1{font-size:28px;font-weight:400;margin-bottom:14px}
 #start p{margin-bottom:12px;color:#444}
 #start .warn{color:#c00}
+body:not(.web) .onweb,body.web .onlocal{display:none}
 .wrap{display:grid;grid-template-columns:300px 1fr;min-height:calc(100vh - 44px)}
 aside{border-right:1px solid var(--line);padding:10px 0;position:sticky;top:44px;height:calc(100vh - 44px);overflow:auto}
 aside .top{display:flex;justify-content:space-between;align-items:center;padding:0 12px 8px}
@@ -93,11 +94,18 @@ h3 span{font-weight:400;color:var(--mute)}
 
 <section id="start">
   <h1>Site admin</h1>
-  <p>Edit projects, media, About/Contact and the Trash page, then click <b>Save</b>. The changes go straight into your website folder.</p>
-  <p>Click below and choose the <b>website folder</b> (the one with <code>index.html</code>, <code>content</code> and <code>media</code>). Chrome will ask to allow editing. Click <b>Allow</b>.</p>
-  <p><button class="pri" id="openBtn">Open website folder</button></p>
-  <p id="noFs" class="warn hidden">This browser can't edit local folders. Open admin.html in <b>Google Chrome</b>, <b>Edge</b> or <b>Arc</b>. Safari and Firefox don't support it.</p>
-  <p class="hint">Nothing is uploaded anywhere: everything stays on your computer. When the site is online (SETUP.md), push your changes with GitHub Desktop and Netlify updates the site.</p>
+  <div class="onweb">
+    <p>Edit projects, media, About/Contact and the Trash page, then click <b>Publish</b>. The site updates by itself about a minute later.</p>
+    <p><button class="pri" id="loginBtn">Log in with GitHub</button></p>
+    <p class="hint">Works in any browser, also on your phone. Only you can log in (your GitHub account).</p>
+  </div>
+  <div class="onlocal">
+    <p>Edit projects, media, About/Contact and the Trash page, then click <b>Save</b>. The changes go straight into your website folder.</p>
+    <p>Click below and choose the <b>website folder</b> (the one with <code>index.html</code>, <code>content</code> and <code>media</code>). Chrome will ask to allow editing. Click <b>Allow</b>.</p>
+    <p><button class="pri" id="openBtn">Open website folder</button></p>
+    <p id="noFs" class="warn hidden">This browser can't edit local folders. Open admin.html in <b>Google Chrome</b>, <b>Edge</b> or <b>Arc</b>. Safari and Firefox don't support it.</p>
+    <p class="hint">Saves to your computer only. Then push with GitHub Desktop (Commit → Push) and the site updates. Tip: the online admin at nemorota.art/admin publishes directly.</p>
+  </div>
 </section>
 
 <div class="wrap hidden" id="app">
@@ -120,18 +128,59 @@ const J=v=>JSON.stringify(v);
 let root=null,origText='',S=null,tab='projects',sel=0,dirty=false;
 const urlCache=new Map();
 
-/* ---------- file system ---------- */
+/* ---------- storage: local folder (Chrome) OR online (GitHub, on nemorota.art) ---------- */
+const REPO='nemorota-cmd/Portfolio',BRANCH='main',GH='https://api.github.com/repos/'+REPO;
+let online=false,token='',pending=new Map(),loadedSha={};
+async function gh(path,opt={}){
+  const r=await fetch(path.startsWith('http')?path:GH+path,{...opt,headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json',...(opt.body?{'Content-Type':'application/json'}:{}),...(opt.headers||{})},cache:'no-store'});
+  if(r.status===401){sessionStorage.removeItem('gh_token');throw new Error('GitHub login expired — reload the page and log in again.')}
+  if(!r.ok)throw new Error('GitHub '+r.status+': '+(await r.text()).slice(0,200));
+  return r.status===204?null:r.json();
+}
+const b64utf8=s=>{const b=new TextEncoder().encode(s);let o='';for(let i=0;i<b.length;i+=0x8000)o+=String.fromCharCode(...b.subarray(i,i+0x8000));return btoa(o)};
+const b64blob=blob=>new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(String(f.result).split(',')[1]);f.onerror=rej;f.readAsDataURL(blob)});
 async function dirAt(path,create=false){let d=root;for(const p of path.split('/').filter(Boolean))d=await d.getDirectoryHandle(p,{create});return d}
 async function fileAt(path){const parts=path.split('/');const name=parts.pop();const d=await dirAt(parts.join('/'));return d.getFileHandle(name)}
-async function readText(path){return (await (await fileAt(path)).getFile()).text()}
-async function writeFile(path,data){const parts=path.split('/');const name=parts.pop();const d=await dirAt(parts.join('/'),true);const fh=await d.getFileHandle(name,{create:true});const w=await fh.createWritable();await w.write(data);await w.close();urlCache.delete(path)}
-async function exists(path){try{await fileAt(path);return true}catch(e){return false}}
+async function readText(path){
+  if(online){const j=await gh('/contents/'+path+'?ref='+BRANCH);loadedSha[path]=j.sha;
+    const bin=atob(j.content.replace(/\n/g,''));return new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0)))}
+  return (await (await fileAt(path)).getFile()).text()}
+async function writeFile(path,data){
+  urlCache.delete(path);
+  if(online){pending.set(path,data);return}
+  const parts=path.split('/');const name=parts.pop();const d=await dirAt(parts.join('/'),true);const fh=await d.getFileHandle(name,{create:true});const w=await fh.createWritable();await w.write(data);await w.close()}
+async function exists(path){
+  if(online){if(pending.has(path))return true;try{const r=await fetch('/'+path,{method:'HEAD',cache:'no-store'});return r.ok}catch(e){return false}}
+  try{await fileAt(path);return true}catch(e){return false}}
 async function url(path){
   if(urlCache.has(path))return urlCache.get(path);
-  let u='';try{u=URL.createObjectURL(await (await fileAt(path)).getFile())}catch(e){u=''}
+  let u='';
+  if(online){const p=pending.get(path);u=p?URL.createObjectURL(p instanceof Blob?p:new Blob([p])):'/'+path.split('/').map(encodeURIComponent).join('/')}
+  else{try{u=URL.createObjectURL(await (await fileAt(path)).getFile())}catch(e){u=''}}
   urlCache.set(path,u);return u;
 }
 async function uniqueName(dir,base,ext){let n=base+ext,i=2;while(await exists(dir+'/'+n))n=`${base}-${i++}${ext}`;return n}
+/* one GitHub commit with every changed file (texts + uploaded media) */
+async function commitAll(message){
+  const ref=await gh('/git/ref/heads/'+BRANCH);const head=ref.object.sha;
+  const base=await gh('/git/commits/'+head);
+  for(const p of ['content/site.json','content/projects.json','content/trash.json']){
+    const now=await gh('/contents/'+p+'?ref='+head);
+    if(loadedSha[p]&&now.sha!==loadedSha[p])throw new Error(p+' was changed somewhere else since you opened the admin (another tab or GitHub Desktop). Reload the page to get the latest version — your unsaved edits here will be lost, so note them first.');
+  }
+  const tree=[];let i=0;
+  for(const [path,data] of pending){
+    busy('Uploading '+(++i)+' / '+pending.size+' …');
+    const blob=await gh('/git/blobs',{method:'POST',body:JSON.stringify(typeof data==='string'?{content:data,encoding:'utf-8'}:{content:await b64blob(data),encoding:'base64'})});
+    tree.push({path,mode:'100644',type:'blob',sha:blob.sha});
+  }
+  busy('Publishing…');
+  const t=await gh('/git/trees',{method:'POST',body:JSON.stringify({base_tree:base.tree.sha,tree})});
+  const c=await gh('/git/commits',{method:'POST',body:JSON.stringify({message,tree:t.sha,parents:[head]})});
+  await gh('/git/refs/heads/'+BRANCH,{method:'PATCH',body:JSON.stringify({sha:c.sha})});
+  pending.clear();
+  for(const p of ['content/site.json','content/projects.json','content/trash.json']){try{loadedSha[p]=(await gh('/contents/'+p+'?ref='+c.sha)).sha}catch(e){}}
+}
 
 /* ---------- load / parse content.js ---------- */
 /* ---------- load: content/*.json (same files as the online admin) ---------- */
@@ -201,14 +250,38 @@ document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='s'){
 if(!window.showDirectoryPicker){$('#noFs').classList.remove('hidden');$('#openBtn').disabled=true}
 $('#openBtn').onclick=async()=>{
   try{root=await showDirectoryPicker({id:'nemo-site',mode:'readwrite'})}catch(e){return}
-  let raw;
-  try{raw=[await readText('content/site.json'),await readText('content/projects.json'),await readText('content/trash.json')]}catch(e){alert('No content/ folder here. Choose the website folder (the one with index.html, content/ and media/).');return}
+  online=false;start();
+};
+async function start(){
+  let raw;busy('Loading…');
+  try{raw=[await readText('content/site.json'),await readText('content/projects.json'),await readText('content/trash.json')]}catch(e){busy();alert(online?'Could not load the site content from GitHub:\n'+e.message:'No content/ folder here. Choose the website folder (the one with index.html, content/ and media/).');return}
   try{S=parse(...raw.map(t=>JSON.parse(t)));origText=raw}catch(e){alert('A file in content/ has an error and could not be read:\n'+e.message);return}
   $('#start').classList.add('hidden');$('#app').classList.remove('hidden');
   ['#tabs','#saveBtn','#viewSite'].forEach(s=>$(s).classList.remove('hidden'));
   $('#status').textContent='Loaded '+S.projects.length+' projects';
+  $('#saveBtn').textContent=online?'Publish':'Save';busy();
   render();
-};
+}
+/* online: log in with GitHub through /api/auth (popup) */
+function login(){
+  const w=window.open('/api/auth','gh-login','width=620,height=720');
+  if(!w){alert('Allow pop-ups for this site, then click again.');return}
+  const on=e=>{
+    if(e.origin!==location.origin||typeof e.data!=='string')return;
+    if(e.data==='authorizing:github'){w.postMessage(e.data,e.origin);return}
+    const m=e.data.match(/^authorization:github:(success|error):(.*)$/s);if(!m)return;
+    window.removeEventListener('message',on);
+    const d=JSON.parse(m[2]);
+    if(m[1]!=='success'||!d.token){alert('Login failed: '+(d.message||'unknown error'));return}
+    token=d.token;sessionStorage.setItem('gh_token',token);online=true;start().catch(err=>{busy();alert(err.message)});
+  };
+  window.addEventListener('message',on);
+}
+if(location.protocol.startsWith('http')&&!/^(localhost|127\.)/.test(location.hostname)){
+  document.body.classList.add('web');$('#viewSite').href='/';
+  $('#loginBtn').onclick=login;
+  const t=sessionStorage.getItem('gh_token');if(t){token=t;online=true;start().catch(e=>{busy();sessionStorage.removeItem('gh_token');online=false})}
+}
 
 /* ---------- save ---------- */
 $('#saveBtn').onclick=()=>save();
@@ -218,11 +291,12 @@ async function save(){
     const txt=serialize();
     try{new Function(txt+';return RAW')()}catch(e){throw new Error('Generated file failed to parse: '+e.message)}
     const js=toJSON();
-    await writeFile('content/.previous/site.json',origText[0]);await writeFile('content/.previous/projects.json',origText[1]);await writeFile('content/.previous/trash.json',origText[2]);
+    if(!online){await writeFile('content/.previous/site.json',origText[0]);await writeFile('content/.previous/projects.json',origText[1]);await writeFile('content/.previous/trash.json',origText[2]);}
     await writeFile('content/site.json',js.site);await writeFile('content/projects.json',js.projects);await writeFile('content/trash.json',js.trash);
     await writeFile('content.js',txt);
+    if(online)await commitAll('Update site (admin)');
     origText=[js.site,js.projects,js.trash];dirty=false;$('#saveBtn').disabled=true;
-    $('#status').textContent='Saved '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+' — refresh the site to see it';$('#status').className='';
+    $('#status').textContent=(online?'Published ':'Saved ')+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+(online?' — live in ~1 min':' — refresh the site to see it');$('#status').className='';
   }catch(e){alert('Could not save: '+e.message)}
   busy();
 }
