@@ -596,6 +596,143 @@
       ]
     },
     {
+      "title": "Under Armour ColdGear New Gen",
+      "client": "Under Armour",
+      "year": "2026",
+      "disciplines": [
+        "AD"
+      ],
+      "series": "",
+      "vimeo": "",
+      "youtube": "",
+      "description": "",
+      "hidden": false,
+      "cover": "/media/under-armour-coldgear-new-gen/01-poster.webp",
+      "media": [
+        {
+          "type": "loop",
+          "file": "/media/under-armour-coldgear-new-gen/01.mov",
+          "poster": "/media/under-armour-coldgear-new-gen/01-poster.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/under-armour-coldgear-new-gen/uaxdicks-1-1-2.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/under-armour-coldgear-new-gen/03.mov",
+          "poster": "/media/under-armour-coldgear-new-gen/03-poster.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/under-armour-coldgear-new-gen/uaxdicks-1-1-3.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/under-armour-coldgear-new-gen/04.mov",
+          "poster": "/media/under-armour-coldgear-new-gen/04-poster.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/under-armour-coldgear-new-gen/02.mov",
+          "poster": "/media/under-armour-coldgear-new-gen/02-poster.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/under-armour-coldgear-new-gen/05.mov",
+          "poster": "/media/under-armour-coldgear-new-gen/05-poster.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/under-armour-coldgear-new-gen/06.mov",
+          "poster": "/media/under-armour-coldgear-new-gen/06-poster.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/under-armour-coldgear-new-gen/uaa-1-4-2.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/under-armour-coldgear-new-gen/uaa-1-4-3.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/under-armour-coldgear-new-gen/uaa-1-4-4.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/under-armour-coldgear-new-gen/uaxdicks-1-1-1.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/under-armour-coldgear-new-gen/01-2.mov",
+          "poster": "/media/under-armour-coldgear-new-gen/01-poster-2.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/under-armour-coldgear-new-gen/02-2.mov",
+          "poster": "/media/under-armour-coldgear-new-gen/02-poster-2.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/under-armour-coldgear-new-gen/03-2.mov",
+          "poster": "/media/under-armour-coldgear-new-gen/03-poster-2.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/under-armour-coldgear-new-gen/uawomen-1-1-1.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/under-armour-coldgear-new-gen/04-2.mov",
+          "poster": "/media/under-armour-coldgear-new-gen/04-poster-2.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/under-armour-coldgear-new-gen/05-2.mov",
+          "poster": "/media/under-armour-coldgear-new-gen/05-poster-2.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/under-armour-coldgear-new-gen/uawomen-1-1-2.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/under-armour-coldgear-new-gen/uawomen-1-1-3.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/under-armour-coldgear-new-gen/uawomen-1-1-4.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/under-armour-coldgear-new-gen/uawomen-1-1-5.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/under-armour-coldgear-new-gen/uawomen-1-3-1.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/under-armour-coldgear-new-gen/uawomen-1-3-2.webp"
+        }
+      ],
+      "credits": [
+        {
+          "role": "Director",
+          "name": "Loris Russier"
+        },
+        {
+          "role": "Creative Director",
+          "name": "Dave Bonaparte"
+        },
+        {
+          "role": "Art Director",
+          "name": "Némo Rota"
+        }
+      ]
+    },
+    {
       "title": "Under Armour Halo",
       "client": "Under Armour",
       "year": "2025",
@@ -1481,7 +1618,7 @@
       "credits": []
     },
     {
-      "title": "Max Styler — Stage Visual",
+      "title": "Max Styler - Stage Visual",
       "client": "Max Styler",
       "year": "2025",
       "disciplines": [
@@ -1593,22 +1730,6 @@
           "name": "We Are Young"
         }
       ]
-    },
-    {
-      "title": "Under Armour ColdGear New Gen",
-      "client": "Under Armour",
-      "year": "",
-      "disciplines": [
-        "AD"
-      ],
-      "series": "",
-      "vimeo": "",
-      "youtube": "",
-      "description": "",
-      "hidden": true,
-      "cover": "",
-      "media": [],
-      "credits": []
     },
     {
       "title": "Traxx",
@@ -1734,7 +1855,7 @@
       ]
     },
     {
-      "title": "BFB — Beats From The Bronco",
+      "title": "BFB - Beats From The Bronco",
       "client": "Beats From The Bronco",
       "year": "2025",
       "disciplines": [
@@ -2001,7 +2122,7 @@
       "credits": []
     },
     {
-      "title": "Al1as — J’fais du rap",
+      "title": "Al1as - J’fais du rap",
       "client": "Al1as",
       "year": "2025",
       "disciplines": [

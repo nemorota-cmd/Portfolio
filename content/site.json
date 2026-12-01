@@ -43,5 +43,16 @@
       "label": "VFX / CGI"
     }
   ],
-  "font": "Helvetica Neue"
+  "font": "Helvetica Neue",
+  "trashBar": true,
+  "trashMode": "cat",
+  "trashButtons": [
+    "circle",
+    "shuffle",
+    "stack",
+    "tidy",
+    "new",
+    "instagram",
+    "theme"
+  ]
 }
