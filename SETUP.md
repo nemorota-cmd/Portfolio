@@ -1,41 +1,36 @@
-# Put the site online with GitHub Pages (free, about 15 minutes, once)
+# Online admin — nemorota.art/admin (once, about 10 minutes)
 
-Your site will be at `https://YOUR-USERNAME.github.io/nemo-rota-website/`, and later on your own domain if you want.
-You keep editing with **admin.html** on your computer, then send the changes with GitHub Desktop. The site updates by itself in about a minute.
+The site is hosted on **Vercel** from the GitHub repository **nemorota-cmd/Portfolio**.
+The online admin lets you edit from anywhere: log in with GitHub, edit, **Publish**, and the site updates in 1–2 minutes.
 
----
+## 1. Create the GitHub login app
+1. github.com → your avatar → **Settings** → **Developer settings** (bottom left) → **OAuth Apps** → **New OAuth App**.
+2. Fill in:
+   - **Application name**: `Nemo Rota admin`
+   - **Homepage URL**: `https://www.nemorota.art`
+   - **Authorization callback URL**: `https://www.nemorota.art/api/callback`
+     (if nemorota.art isn't working yet, use your `…vercel.app` address instead, and change it later)
+3. **Register application**. Copy the **Client ID**.
+4. Click **Generate a new client secret** and copy it (it's only shown once).
 
-## 1. Send the folder to GitHub (with GitHub Desktop)
-1. Install **GitHub Desktop** (desktop.github.com) and sign in with your GitHub account.
-2. *File → Add Local Repository…* → choose this folder (`nemo-rota-website`).
-   When it says "this directory does not appear to be a Git repository", click **create a repository**, keep the name `nemo-rota-website`, and click **Create Repository**.
-3. Click **Publish repository** (top bar).
-   **Uncheck "Keep this code private"**, because GitHub Pages is free only for public repositories (private needs a paid GitHub Pro plan). Click **Publish**.
-   The first upload takes a few minutes (about 220 MB).
+## 2. Give the two codes to Vercel
+1. vercel.com → project **portfolio** → **Settings** → **Environment Variables**.
+2. Add **GITHUB_CLIENT_ID** = the Client ID → Save.
+3. Add **GITHUB_CLIENT_SECRET** = the secret → Save.
+4. **Deployments** → on the latest one, **⋯ → Redeploy**.
 
-## 2. Turn on GitHub Pages
-1. On github.com, open your repository `nemo-rota-website` → **Settings** → **Pages** (left menu).
-2. Under **Build and deployment** → *Source*: **Deploy from a branch**.
-3. Branch: **main**, folder: **/ (root)**, then **Save**.
-4. Wait 1–2 minutes and refresh that page. It shows your address: `https://YOUR-USERNAME.github.io/nemo-rota-website/`.
-
-## 3. Update the site later
-1. Edit with **admin.html** in Chrome as usual and click **Save**.
-2. Open **GitHub Desktop**: your changes are listed. Write a short summary (e.g. "new project") → **Commit to main** → **Push origin**.
-3. The site updates in about a minute. Do a hard refresh (Cmd+Shift+R) to see it.
-
-## 4. Your own domain (optional)
-1. Buy a domain (OVH, Namecheap, Gandi, Google Domains…), e.g. `nemorota.com`.
-2. GitHub → repository → **Settings → Pages → Custom domain**: type `nemorota.com` → **Save**.
-3. At your domain provider, add these DNS records:
-   - 4 **A** records for `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - 1 **CNAME** record for `www` → `YOUR-USERNAME.github.io`
-4. Wait for the check to turn green (from minutes to a few hours), then tick **Enforce HTTPS**.
+## 3. Use it
+Go to **https://www.nemorota.art/admin** → **Login with GitHub** → edit → **Publish → Publish now**.
+The site updates by itself 1–2 minutes later (refresh with Cmd+Shift+R).
 
 ---
 
-### Good to know
-- **Video size:** GitHub refuses single files over 100 MB. Keep videos light (use `tools/prepare-media.sh`), and put long films on Vimeo and paste the link.
-- **The `admin/` folder** (the online admin) needs Netlify to log in, so it won't work on GitHub Pages. Keep using **admin.html** on your computer. It does everything the online one does.
-- **Vimeo films** play once the video's privacy is set to *Embed: Anywhere* on Vimeo.
-- **Undo:** in GitHub Desktop → *History*, right-click a change → *Revert changes in commit* → **Push origin**.
+## Using both admins (online + admin.html on your Mac)
+They edit the same files. The online admin saves straight to GitHub, so your Mac folder is behind after an online edit.
+- **Before editing on your Mac**: open GitHub Desktop → **Fetch origin → Pull origin**.
+- **After editing on your Mac** (admin.html → Save): GitHub Desktop → **Commit to main → Push origin**.
+
+## Good to know
+- Videos: keep them light (H.264 .mp4, ideally under 30 MB; GitHub refuses files over 100 MB). Long films → Vimeo link.
+- Images can be uploaded at full size.
+- Undo anything: GitHub Desktop → History → right-click → Revert Changes in Commit → Push origin.

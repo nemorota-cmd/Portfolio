@@ -5,7 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex" />
   <title>Admin — Némo Rota</title>
+  <script>window.CMS_MANUAL_INIT = true;</script>
   <script src="https://unpkg.com/decap-cms@^3.3.3/dist/decap-cms.js"></script>
 </head>
-<body></body>
+<body>
+<script>
+  // Log in through this site's own /api/auth (Vercel), whatever the domain.
+  CMS.init({ config: { backend: { name: 'github', repo: 'nemorota-cmd/Portfolio', branch: 'main', base_url: window.location.origin, auth_endpoint: 'api/auth' } } });
+</script>
+</body>
 </html>

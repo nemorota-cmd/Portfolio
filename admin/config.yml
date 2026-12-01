@@ -1,9 +1,10 @@
 # Decap CMS — the online admin at yoursite.com/admin
-# Replace YOUR-GITHUB-USERNAME below with your GitHub username (see SETUP.md, step 3).
+# Login goes through /api/auth on Vercel (see SETUP.md). Repo: nemorota-cmd/Portfolio
 backend:
   name: github
-  repo: YOUR-GITHUB-USERNAME/nemo-rota-website
+  repo: nemorota-cmd/Portfolio
   branch: main
+  auth_endpoint: api/auth
   commit_messages:
     update: "Update {{slug}} (admin)"
     uploadMedia: "Upload {{path}} (admin)"
