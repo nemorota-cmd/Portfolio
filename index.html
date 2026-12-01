@@ -236,6 +236,7 @@ img.media,video.media{display:block;object-fit:cover;background:var(--line)}
 #intro .i-top,#intro .i-bot{position:absolute;left:0;right:0;display:flex;justify-content:space-between;align-items:baseline;padding:10px 12px;mix-blend-mode:difference;pointer-events:none}
 #intro .i-top{top:0}#intro .i-bot{bottom:6px}
 #intro button{pointer-events:auto;background:none;border:0;color:#fff;font:inherit;cursor:pointer;padding:0}
+#intro #iSound{margin-right:18px}
 #intro button:hover{text-decoration:underline;text-underline-offset:2px}
 #intro .i-name{transition:opacity .15s}
 #intro .i-bar{position:absolute;left:0;bottom:0;height:2px;width:0;background:#fff;mix-blend-mode:difference}
@@ -245,7 +246,7 @@ body.intro-lock{overflow:hidden}
 <body class="intro-lock">
 <div id="intro" aria-label="Showreel — click to enter">
   <video muted playsinline preload="auto"></video>
-  <div class="i-top"><span>Némo Rota</span><button id="iSkip">Skip →</button></div>
+  <div class="i-top"><span>Némo Rota</span><span><button id="iSound" hidden>Sound on</button><button id="iSkip">Skip →</button></span></div>
   <div class="i-bot"><span class="i-name" id="iName"></span><span id="iTime">00:00</span></div>
   <div class="i-bar" id="iBar"></div>
 </div>
@@ -683,7 +684,7 @@ document.getElementById('clients').innerHTML=CLIENTS.map(esc).join('<br>');
 /* ---------- intro showreel (settings in the admin: About & Contact → Intro) ---------- */
 {const box=document.getElementById('intro');
  if(box){const I=SITE.intro||{},v=box.querySelector('video'),bar=document.getElementById('iBar'),nm=document.getElementById('iName'),tm=document.getElementById('iTime');
-  let done=false;const end=()=>{if(done)return;done=true;box.classList.add('out');document.body.classList.remove('intro-lock');v.pause();setTimeout(()=>box.remove(),800)};
+  let done=false;const end=()=>{if(done)return;done=true;box.classList.add('out');document.body.classList.remove('intro-lock');const f=setInterval(()=>{v.volume=Math.max(0,v.volume-.1);if(v.volume<=0){clearInterval(f);v.pause()}},60);setTimeout(()=>{clearInterval(f);v.pause();box.remove()},800)};
   if(!I.on||!I.file){box.remove();document.body.classList.remove('intro-lock')}
   else{
    const small=I.small&&(innerWidth<900||(navigator.connection&&navigator.connection.saveData));
@@ -695,7 +696,13 @@ document.getElementById('clients').innerHTML=CLIENTS.map(esc).join('<br>');
    v.addEventListener('ended',end);v.addEventListener('error',end);
    box.addEventListener('click',end);addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Enter'||e.key===' ')end()});
    addEventListener('wheel',end,{once:true,passive:true});
-   const p=v.play();if(p&&p.catch)p.catch(end);   /* autoplay refused (e.g. low-power mode) → straight to the site */
+   /* sound: 'off' = always silent · 'button' = starts silent, visitors can turn it on · 'auto' = tries with sound (browsers often refuse: then silent + button) */
+   const snd=document.getElementById('iSound'),setS=()=>{snd.textContent=v.muted?'Sound on':'Sound off'};
+   if(I.sound==='button'||I.sound==='auto'){snd.hidden=false;snd.addEventListener('click',e=>{e.stopPropagation();v.muted=!v.muted;if(!v.muted)v.volume=1;setS()});}
+   if(I.names===false)nm.style.display='none';
+   const silent=()=>{v.muted=true;setS();const q=v.play();if(q&&q.catch)q.catch(end)};
+   if(I.sound==='auto'){v.muted=false;setS();const q=v.play();if(q&&q.catch)q.catch(silent)}
+   else silent();   /* autoplay refused even silent (e.g. low-power mode) → straight to the site */
    setTimeout(()=>{if(!box.classList.contains('on'))end()},6000);  /* too slow to load → don't keep people waiting */
   }}}
 route();

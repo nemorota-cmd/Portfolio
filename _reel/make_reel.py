@@ -28,46 +28,64 @@ F = {
  'pink': 'complex-blackpink/complex-blackpink-full.mp4', 'cnike': 'complex-nike/complex-nike-full.mp4',
  'perp': 'perplexity/perplexity-v01-loop.mp4', 'numoda': 'numoda/numoda-v02-loop.mp4', 'layers': 'layer/layer-v02-loop.mp4',
 }
-# (clip, start s, duration s, project name) — every cut matches the next by shape, subject or motion
+# Cut to the beat: 118 BPM, exactly 32 s (63 beats; cuts fall on the beats, bars of 4)
+BPM, LENGTH = 118, 32.0
+# (clip, start s in the source, length in BEATS, project name) — every cut matches the next by shape, subject or motion
 CUTS = [
- ('exp',      8.0, 2.0, 'Experimentation'),                 # fire, rider →
- ('fire',     0.4, 1.0, 'The Martinez Brothers Impressions'),# → fireworks
- ('archer',   2.2, 1.2, 'Under Armour Bouncy Tee'),          # dark silhouette →
- ('micro',    0.9, 1.1, 'Under Armour HeatGear'),            # → dark silhouette at the microscope → face in a round lens
- ('tape',     0.6, 1.1, 'Nike × Piel Esposito'),             # circle → ring
- ('disc',     0.8, 1.0, 'Traxx'),                            # ring → disc
- ('way',      1.0, 1.0, 'Way TV'),                           # disc → oval
- ('dn8b',     0.0, 1.0, 'Nike DN8'),                         # oval on white → shoe on white
- ('salomon',  0.8, 1.1, 'Salomon'),                          # shoe → shoe
- ('velo',     0.3, 1.0, 'Under Armour Velociti'),            # shoe → shoe
- ('salglow',  1.0, 0.9, 'Salomon'),                          # red-lit shoe →
- ('halored',  1.45, 0.65, 'Under Armour Halo'),              # → red glowing shoe
- ('flag',     0.8, 1.1, 'Nike DN8'),                         # red → red cloth
- ('pink',     8.3, 1.2, 'Complex × Blackpink'),              # cloth → fur
- ('forest',   0.9, 1.0, 'Under Armour Halo'),                # running →
- ('desert',   1.3, 0.9, 'Under Armour Halo'),                # → running, same direction
- ('velorun',  1.6, 0.8, 'Under Armour Velociti'),            # → feet
- ('perp',     1.2, 1.0, 'Perplexity Orchestrate Greatness'), # → runner in the tunnel
- ('football', 1.0, 1.1, 'Under Armour Halo'),                # → body in motion
- ('rain',     4.5, 1.2, 'The Martinez Brothers Impressions'),# → body in motion
- ('numoda',   0.55, 0.8, 'NuModa'),
- ('cnike',    8.3, 1.0, 'Complex × Nike'),                   # glass box →
- ('labglass', 1.4, 0.9, 'Under Armour ColdGear'),            # → glassware
- ('lab',      0.0, 0.8, 'Under Armour ColdGear'),            # lab under ceiling lights →
- ('lights',   0.9, 0.9, 'Under Armour HeatGear'),            # → same lights switching on
- ('tee',      1.2, 1.1, 'Under Armour HeatGear'),            # hands →
- ('expblue',  2.2, 1.3, 'Experimentation'),                  # falling body
- ('exp',     20.6, 2.0, 'Experimentation'),                  # white horse, fade out
+ # bars 1–2 · fire and silhouettes
+ ('exp',      8.0, 4, 'Experimentation'),                    # fire, rider →
+ ('fire',     0.35, 2, 'The Martinez Brothers Impressions'), # → fireworks
+ ('archer',   2.2, 2, 'Under Armour Bouncy Tee'),            # dark silhouette →
+ # bars 3–4 · circles, one every 2 beats
+ ('micro',    0.9, 2, 'Under Armour HeatGear'),              # → silhouette at the microscope → face in a round lens
+ ('tape',     0.6, 2, 'Nike × Piel Esposito'),               # circle → ring
+ ('disc',     0.8, 2, 'Traxx'),                              # ring → disc
+ ('way',      1.0, 2, 'Way TV'),                             # disc → oval
+ # bars 5–7 · shoes
+ ('dn8b',     0.0, 2, 'Nike DN8'),                           # oval on white → shoe on white
+ ('salomon',  0.8, 2, 'Salomon'),                            # shoe → shoe
+ ('velo',     0.3, 2, 'Under Armour Velociti'),              # shoe → shoe
+ ('salglow',  1.1, 1, 'Salomon'),                            # red-lit shoe →
+ ('halored',  1.5, 1, 'Under Armour Halo'),                  # → red glowing shoe
+ ('flag',     0.8, 2, 'Nike DN8'),                           # red → red cloth
+ ('pink',     8.3, 2, 'Complex × Blackpink'),                # cloth → fur
+ # bars 8–10 · bodies in motion
+ ('forest',   0.9, 2, 'Under Armour Halo'),                  # running →
+ ('desert',   1.3, 2, 'Under Armour Halo'),                  # → running, same direction
+ ('velorun',  1.6, 2, 'Under Armour Velociti'),              # → feet
+ ('perp',     1.2, 2, 'Perplexity Orchestrate Greatness'),   # → runner in the tunnel
+ ('football', 1.0, 2, 'Under Armour Halo'),                  # → body in motion
+ ('rain',     4.5, 2, 'The Martinez Brothers Impressions'),  # → body in motion
+ # bars 11–12 · graphics and glass
+ ('numoda',   0.55, 2, 'NuModa'),
+ ('cnike',    8.3, 2, 'Complex × Nike'),                     # glass box →
+ ('labglass', 1.4, 2, 'Under Armour ColdGear'),              # → glassware
+ ('lab',      0.0, 2, 'Under Armour ColdGear'),              # lab under ceiling lights →
+ # bars 13–16 · ending
+ ('lights',   0.9, 2, 'Under Armour HeatGear'),              # → same lights switching on
+ ('tee',      1.2, 2, 'Under Armour HeatGear'),              # hands →
+ ('expblue',  2.2, 4, 'Experimentation'),                    # falling body
+ ('exp',     20.4, 7, 'Experimentation'),                    # white horse, fade out — ends at exactly 32 s
 ]
 FIT = {'tape', 'disc'}   # black-background clips: shown whole on black instead of cropped
 W, H, FPS = 1920, 1080, 25
+def timeline():
+    """[(clip, source start s, first frame, number of frames, name)] — cuts snapped to the nearest frame of each beat, total = LENGTH"""
+    beat = 60 / BPM; out = []; b = 0; total = round(LENGTH * FPS)
+    for i, (k, ss, nb, name) in enumerate(CUTS):
+        f0 = round(b * beat * FPS); b += nb
+        f1 = total if i == len(CUTS) - 1 else round(b * beat * FPS)
+        out.append((k, ss, f0, f1 - f0, name))
+    return out
+# where the subject is when a clip is cropped to 16:9: (x, y) from 0 (left/top) to 1 (right/bottom), .5 = centre
+FOCUS = {'rain': (.5, .02), 'fire': (.5, .03), 'flag': (.5, .2), 'football': (.5, .3), 'numoda': (.5, .4), 'dn8': (.5, .55)}   # where to keep the frame when cropping tall clips (0 = top, .5 = centre, 1 = bottom)
+# ---- render (everything above is also read by make_premiere_xml.py) ----
 tmp = os.path.join(ROOT, '_reel', 'seg'); os.makedirs(tmp, exist_ok=True)
 out = os.path.join(ROOT, '_reel', 'out'); os.makedirs(out, exist_ok=True)
 def run(a): subprocess.run(a, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
 lst = []
-# where the subject is when a clip is cropped to 16:9: (x, y) from 0 (left/top) to 1 (right/bottom), .5 = centre
-FOCUS = {'rain': (.5, .02), 'fire': (.5, .03), 'flag': (.5, .2), 'football': (.5, .3), 'numoda': (.5, .4), 'dn8': (.5, .55)}   # where to keep the frame when cropping tall clips (0 = top, .5 = centre, 1 = bottom)
-for i, (k, ss, d, _) in enumerate(CUTS):
+TL = timeline()
+for i, (k, ss, f0, nf, _) in enumerate(TL):
     o = os.path.join(tmp, f'{i:02d}.mp4')
     # wide clips fill the frame; tall clips sit centred on black
     # every clip fills the 16:9 frame (scaled up and cropped)
@@ -77,30 +95,29 @@ for i, (k, ss, d, _) in enumerate(CUTS):
     else:
         vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H}:(iw-{W})*{fx}:(ih-{H})*{fy},"
               f"setsar=1,fps={FPS},format=yuv420p")
-    run(['ffmpeg', '-y', '-ss', str(ss), '-i', M(F[k]), '-t', str(d), '-an', '-vf', vf,
+    run(['ffmpeg', '-y', '-ss', str(ss), '-i', M(F[k]), '-frames:v', str(nf), '-an', '-vf', vf,
          '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', o])
     lst.append(f"file '{o}'")
     print(f'{i+1}/{len(CUTS)}', k, flush=True)
 open(os.path.join(tmp, 'list.txt'), 'w').write('\n'.join(lst))
-total = sum(c[2] for c in CUTS)
+total = LENGTH
 full = os.path.join(tmp, 'full.mp4')
 run(['ffmpeg', '-y', '-f', 'concat', '-safe', '0', '-i', os.path.join(tmp, 'list.txt'),
-     '-vf', f'fade=in:0:12,fade=out:st={total-0.8:.2f}:d=0.8', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '14', full])
-run(['ffmpeg', '-y', '-i', full, '-c:v', 'libx264', '-preset', 'medium', '-crf', '24', '-maxrate', '6M', '-bufsize', '12M',
+     '-vf', f'fade=in:0:12,fade=out:st={total-1.2:.2f}:d=1.2', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '14', full])
+run(['ffmpeg', '-y', '-i', full, '-frames:v', str(round(LENGTH * FPS)), '-c:v', 'libx264', '-preset', 'medium', '-crf', '24', '-maxrate', '6M', '-bufsize', '12M',
      '-pix_fmt', 'yuv420p', '-movflags', '+faststart', os.path.join(out, 'showreel.mp4')])
-run(['ffmpeg', '-y', '-i', full, '-vf', 'scale=1280:720', '-c:v', 'libx264', '-preset', 'medium', '-crf', '26', '-maxrate', '2.5M', '-bufsize', '5M',
+run(['ffmpeg', '-y', '-i', full, '-frames:v', str(round(LENGTH * FPS)), '-vf', 'scale=1280:720', '-c:v', 'libx264', '-preset', 'medium', '-crf', '26', '-maxrate', '2.5M', '-bufsize', '5M',
      '-pix_fmt', 'yuv420p', '-movflags', '+faststart', os.path.join(out, 'showreel-720.mp4')])
 run(['ffmpeg', '-y', '-ss', '0.6', '-i', full, '-frames:v', '1', '-vf', 'scale=1280:-2', '-q:v', '5', os.path.join(out, 'showreel-poster.jpg')])
 # cue list for the on-screen project names
-t = 0; cues = []
-for k, ss, d, name in CUTS:
-    if not cues or cues[-1][1] != name: cues.append([round(t, 2), name])
-    t += d
+cues = []
+for k, ss, f0, nf, name in TL:
+    if not cues or cues[-1][1] != name: cues.append([round(f0 / FPS, 2), name])
 import json; open(os.path.join(out, 'cues.json'), 'w').write(json.dumps(cues, ensure_ascii=False))
 print('done', round(total, 1), 's')
 # contact sheet: the middle frame of every cut, to check the framing
-for i, (k, ss, d, _) in enumerate(CUTS):
-    run(['ffmpeg', '-y', '-ss', f'{d/2:.2f}', '-i', os.path.join(tmp, f'{i:02d}.mp4'), '-frames:v', '1', '-vf', 'scale=320:-2', os.path.join(tmp, f'm{i:02d}.jpg')])
-cols = 7; rows = -(-len(CUTS) // cols)
+for i, (k, ss, f0, nf, _) in enumerate(TL):
+    run(['ffmpeg', '-y', '-ss', f'{nf/2/FPS:.2f}', '-i', os.path.join(tmp, f'{i:02d}.mp4'), '-frames:v', '1', '-vf', 'scale=320:-2', os.path.join(tmp, f'm{i:02d}.jpg')])
+cols = 7; rows = -(-len(TL) // cols)
 run(['ffmpeg', '-y', '-framerate', '1', '-i', os.path.join(tmp, 'm%02d.jpg'), '-vf', f'tile={cols}x{rows}:padding=4', '-frames:v', '1', os.path.join(out, 'cuts.jpg')])
 print('sheet ok')

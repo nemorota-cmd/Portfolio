@@ -200,7 +200,7 @@ function parse(site,proj,trash){
   }
   const disc={};(site.filters&&site.filters.length?site.filters:[{code:'D',label:'Direction'},{code:'AD',label:'Art direction'},{code:'GD',label:'Graphic design'},{code:'VFX',label:'VFX / CGI'}]).forEach(f=>{if(f&&f.code)disc[f.code]=f.label||f.code});
   return {disc,
-    site:Object.assign({name:'',about:'',practice:[],based:[],email:'',instagram:'',vimeo:'',note:'',textSize:100,titleSize:100,font:'Helvetica Neue',trashBar:true,trashMode:'cat',trashButtons:['circle','shuffle','stack','tidy','new','instagram','theme'],intro:{on:false,file:'',small:'',poster:'',cues:[]}},site),
+    site:Object.assign({name:'',about:'',practice:[],based:[],email:'',instagram:'',vimeo:'',note:'',textSize:100,titleSize:100,font:'Helvetica Neue',trashBar:true,trashMode:'cat',trashButtons:['circle','shuffle','stack','tidy','new','instagram','theme'],intro:{on:false,file:'',small:'',poster:'',cues:[],names:true,sound:'off'}},site),
     clients:(site.clients||[]).slice(),projects,media,trash:(trash.items||[]).map(t=>rel(t.file||t))};
 }
 
@@ -233,7 +233,7 @@ const TRASH=${J(S.trash)};
 `;
 }
 
-function introOut(){const i=S.site.intro||{};return {on:!!i.on&&!!i.file,file:rel(i.file),small:rel(i.small),poster:rel(i.poster),cues:Array.isArray(i.cues)?i.cues:[]}}
+function introOut(){const i=S.site.intro||{};return {on:!!i.on&&!!i.file,file:rel(i.file),small:rel(i.small),poster:rel(i.poster),cues:Array.isArray(i.cues)?i.cues:[],names:i.names!==false,sound:['button','auto'].includes(i.sound)?i.sound:'off'}}
 /* thumbs = cover + every image/poster of the gallery */
 function rebuildThumbs(m){
   const t=[];const add=x=>{if(x&&!t.includes(x))t.push(x)};
@@ -488,7 +488,16 @@ function renderAbout(){
     <div><div class="checks"><label><input type="checkbox" id="i-on" ${s.intro&&s.intro.on?'checked':''}> Play the intro when the site opens</label></div>
       <p class="hint" id="i-file">${s.intro&&s.intro.file?'Video: '+esc(s.intro.file.replace(/^\/media\//,''))+(s.intro.cues&&s.intro.cues.length?' · '+s.intro.cues.length+' project names':''):'No video yet.'}</p></div>
     <div><button id="i-btn">Replace video…</button><input type="file" id="i-pick" accept="video/mp4" class="hidden">
-      <p class="hint">H.264 .mp4, about 30 s, under ~25 MB. The project names in the corner only work with the reel made for you; a new video plays without them.</p></div>
+      <p class="hint">H.264 .mp4 (with its music if you want sound), about 30 s, under ~25 MB.</p></div>
+  </div>
+  <div class="row r2">
+    <div><label>Sound</label><div class="checks" style="flex-direction:column;align-items:flex-start;gap:4px">
+      <label><input type="radio" name="i-snd" value="off" ${(s.intro&&s.intro.sound||'off')==='off'?'checked':''}> Silent</label>
+      <label><input type="radio" name="i-snd" value="button" ${s.intro&&s.intro.sound==='button'?'checked':''}> Silent at first + “Sound on” button</label>
+      <label><input type="radio" name="i-snd" value="auto" ${s.intro&&s.intro.sound==='auto'?'checked':''}> Try to play with sound (+ button)</label></div>
+      <p class="hint">Browsers block sound until the visitor clicks, so “Try with sound” often starts silent anyway — the button is there for that. The video needs an audio track.</p></div>
+    <div><div class="checks"><label><input type="checkbox" id="i-names" ${!s.intro||s.intro.names!==false?'checked':''}> Show the project names in the corner</label></div>
+      <p class="hint">They follow the timing of the original edit: untick if your new video is cut differently.</p></div>
   </div>
   <h3>Site icon <span>the little icon in the browser tab (favicon) · square image, PNG with transparency works best</span></h3>
   <div class="row" style="display:flex;gap:16px;align-items:center">
@@ -503,11 +512,14 @@ function renderAbout(){
   <div><label>Preview</label><div id="fontPrev" style="font-size:22px;line-height:1.2;padding:6px 0">Némo Rota — Direction, Art direction<br><b>nemo.rota@gmail.com</b></div></div></div>`;
   const lines=v=>v.split('\n').map(x=>x.trim()).filter(Boolean);
   $('#i-on').onchange=e=>{s.intro=Object.assign({file:'',small:'',poster:'',cues:[]},s.intro,{on:e.target.checked});touch()};
+  const IA=()=>s.intro=Object.assign({on:false,file:'',small:'',poster:'',cues:[],names:true,sound:'off'},s.intro);
+  document.querySelectorAll('[name=i-snd]').forEach(r=>r.onchange=()=>{IA().sound=r.value;touch()});
+  $('#i-names').onchange=e=>{IA().names=e.target.checked;touch()};
   $('#i-btn').onclick=()=>$('#i-pick').click();
   $('#i-pick').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>60e6&&!confirm('This video is '+Math.round(f.size/1e6)+' MB: it will load slowly for visitors. Use it anyway?'))return;
     busy('Adding video…');const name=await uniqueName('media/intro','showreel-'+new Date().toISOString().slice(0,10),'.mp4');await writeFile('media/intro/'+name,f);
     let poster='';try{const pb=await videoPoster(f);const pn=name.replace(/\.mp4$/,'-poster.webp');await writeFile('media/intro/'+pn,pb);poster='/media/intro/'+pn}catch(err){}
-    s.intro={on:true,file:'/media/intro/'+name,small:'',poster,cues:[]};busy();touch();renderAbout()};
+    s.intro=Object.assign({cues:[],names:true,sound:'off'},s.intro,{on:true,file:'/media/intro/'+name,small:'',poster});busy();touch();renderAbout()};
   url('favicon.png').then(u=>{if(u)$('#favPrev').style.backgroundImage=`url("${u}${online&&!pending.has('favicon.png')?'?'+Date.now():''}")`});
   $('#favBtn').onclick=()=>$('#favPick').click();
   $('#favPick').onchange=async e=>{const f=e.target.files[0];if(!f)return;

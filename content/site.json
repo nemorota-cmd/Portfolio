@@ -57,106 +57,108 @@
   ],
   "intro": {
     "on": true,
-    "file": "/media/intro/showreel.mp4",
-    "small": "/media/intro/showreel-720.mp4",
-    "poster": "/media/intro/showreel-poster.jpg",
+    "file": "/media/intro/showreel-v2.mp4",
+    "small": "/media/intro/showreel-v2-720.mp4",
+    "poster": "/media/intro/showreel-v2-poster.jpg",
     "cues": [
       [
-        0,
+        0.0,
         "Experimentation"
       ],
       [
-        2.0,
+        2.04,
         "The Martinez Brothers Impressions"
       ],
       [
-        3.0,
+        3.04,
         "Under Armour Bouncy Tee"
       ],
       [
-        4.2,
+        4.08,
         "Under Armour HeatGear"
       ],
       [
-        5.3,
+        5.08,
         "Nike × Piel Esposito"
       ],
       [
-        6.4,
+        6.12,
         "Traxx"
       ],
       [
-        7.4,
+        7.12,
         "Way TV"
       ],
       [
-        8.4,
+        8.12,
         "Nike DN8"
       ],
       [
-        9.4,
+        9.16,
         "Salomon"
       ],
       [
-        10.5,
+        10.16,
         "Under Armour Velociti"
       ],
       [
-        11.5,
+        11.2,
         "Salomon"
       ],
       [
-        12.4,
+        11.68,
         "Under Armour Halo"
       ],
       [
-        13.05,
+        12.2,
         "Nike DN8"
       ],
       [
-        14.15,
+        13.24,
         "Complex × Blackpink"
       ],
       [
-        15.35,
+        14.24,
         "Under Armour Halo"
       ],
       [
-        17.25,
+        16.28,
         "Under Armour Velociti"
       ],
       [
-        18.05,
+        17.28,
         "Perplexity Orchestrate Greatness"
       ],
       [
-        19.05,
+        18.32,
         "Under Armour Halo"
       ],
       [
-        20.15,
+        19.32,
         "The Martinez Brothers Impressions"
       ],
       [
-        21.35,
+        20.32,
         "NuModa"
       ],
       [
-        22.15,
+        21.36,
         "Complex × Nike"
       ],
       [
-        23.15,
+        22.36,
         "Under Armour ColdGear"
       ],
       [
-        24.85,
+        24.4,
         "Under Armour HeatGear"
       ],
       [
-        26.85,
+        26.44,
         "Experimentation"
       ]
-    ]
+    ],
+    "names": true,
+    "sound": "button"
   }
 }

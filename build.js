@@ -51,7 +51,7 @@ const SITE = {
   font: site.font || 'Helvetica Neue',
   trashBar: site.trashBar !== false, trashMode: site.trashMode === 'play' ? 'play' : 'cat',
   trashButtons: Array.isArray(site.trashButtons) ? site.trashButtons : ['circle','shuffle','stack','tidy','new','instagram','theme'],
-  intro: (() => { const i = site.intro || {}; return { on: !!i.on && !!i.file, file: rel(i.file), small: rel(i.small), poster: rel(i.poster), cues: Array.isArray(i.cues) ? i.cues : [] }; })()
+  intro: (() => { const i = site.intro || {}; return { on: !!i.on && !!i.file, file: rel(i.file), small: rel(i.small), poster: rel(i.poster), cues: Array.isArray(i.cues) ? i.cues : [], names: i.names !== false, sound: ['button','auto'].includes(i.sound) ? i.sound : 'off' }; })()
 };
 const TRASH = (trash || []).map(t => rel(t.file || t)).filter(Boolean);
 const IMG_CDN = process.env.NETLIFY === 'true';   // resize/compress images on the fly when hosted on Netlify
