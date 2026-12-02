@@ -733,6 +733,59 @@
       ]
     },
     {
+      "title": "Float 374",
+      "client": "",
+      "year": "2026",
+      "disciplines": [
+        "D"
+      ],
+      "series": "",
+      "vimeo": "",
+      "youtube": "",
+      "description": "",
+      "hidden": false,
+      "cover": "/media/float-374/float-374-01.webp",
+      "media": [
+        {
+          "type": "image",
+          "file": "/media/float-374/float-374-01.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/float-374/float-374-02.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/float-374/float-374-03.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/float-374/float-374-04.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/float-374/float-374-05.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/float-374/float-374-06.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/float-374/float-374-07.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/float-374/float-374-08.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/float-374/float-374-09.webp"
+        }
+      ],
+      "credits": []
+    },
+    {
       "title": "Under Armour Halo",
       "client": "Under Armour",
       "year": "2025",
@@ -1340,6 +1393,70 @@
           "name": "Slaps Creative"
         }
       ]
+    },
+    {
+      "title": "Al1as - J’fais du rap",
+      "client": "Al1as",
+      "year": "2025",
+      "disciplines": [
+        "AD",
+        "VFX"
+      ],
+      "series": "",
+      "vimeo": "",
+      "youtube": "https://youtu.be/VepRymFPW-s",
+      "description": "",
+      "hidden": false,
+      "cover": "/media/al1as/al1as-n09.webp",
+      "media": [
+        {
+          "type": "image",
+          "file": "/media/al1as/al1as-n01.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/al1as/al1as-n02.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/al1as/al1as-n03.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/al1as/al1as-n04.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/al1as/al1as-n05.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/al1as/al1as-n06.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/al1as/al1as-n07.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/al1as/al1as-n08.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/al1as/al1as-n09.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/al1as/al1as-nv01-loop.mp4",
+          "poster": "/media/al1as/al1as-nv01-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/al1as/al1as-nv02-loop.mp4",
+          "poster": "/media/al1as/al1as-nv02-still.webp"
+        }
+      ],
+      "credits": []
     },
     {
       "title": "Ballaro",
@@ -2441,70 +2558,6 @@
       "credits": []
     },
     {
-      "title": "Al1as - J’fais du rap",
-      "client": "Al1as",
-      "year": "2025",
-      "disciplines": [
-        "AD",
-        "VFX"
-      ],
-      "series": "",
-      "vimeo": "",
-      "youtube": "https://youtu.be/VepRymFPW-s",
-      "description": "",
-      "hidden": false,
-      "cover": "/media/al1as/al1as-n09.webp",
-      "media": [
-        {
-          "type": "image",
-          "file": "/media/al1as/al1as-n01.webp"
-        },
-        {
-          "type": "image",
-          "file": "/media/al1as/al1as-n02.webp"
-        },
-        {
-          "type": "image",
-          "file": "/media/al1as/al1as-n03.webp"
-        },
-        {
-          "type": "image",
-          "file": "/media/al1as/al1as-n04.webp"
-        },
-        {
-          "type": "image",
-          "file": "/media/al1as/al1as-n05.webp"
-        },
-        {
-          "type": "image",
-          "file": "/media/al1as/al1as-n06.webp"
-        },
-        {
-          "type": "image",
-          "file": "/media/al1as/al1as-n07.webp"
-        },
-        {
-          "type": "image",
-          "file": "/media/al1as/al1as-n08.webp"
-        },
-        {
-          "type": "image",
-          "file": "/media/al1as/al1as-n09.webp"
-        },
-        {
-          "type": "loop",
-          "file": "/media/al1as/al1as-nv01-loop.mp4",
-          "poster": "/media/al1as/al1as-nv01-still.webp"
-        },
-        {
-          "type": "loop",
-          "file": "/media/al1as/al1as-nv02-loop.mp4",
-          "poster": "/media/al1as/al1as-nv02-still.webp"
-        }
-      ],
-      "credits": []
-    },
-    {
       "title": "Layers",
       "client": "Layers",
       "year": "2025",
@@ -2584,59 +2637,6 @@
           "name": "Slaps Creative"
         }
       ]
-    },
-    {
-      "title": "Float 374",
-      "client": "",
-      "year": "2026",
-      "disciplines": [
-        "D"
-      ],
-      "series": "",
-      "vimeo": "",
-      "youtube": "",
-      "description": "",
-      "hidden": false,
-      "cover": "/media/float-374/float-374-01.webp",
-      "media": [
-        {
-          "type": "image",
-          "file": "/media/float-374/float-374-01.webp"
-        },
-        {
-          "type": "image",
-          "file": "/media/float-374/float-374-02.webp"
-        },
-        {
-          "type": "image",
-          "file": "/media/float-374/float-374-03.webp"
-        },
-        {
-          "type": "image",
-          "file": "/media/float-374/float-374-04.webp"
-        },
-        {
-          "type": "image",
-          "file": "/media/float-374/float-374-05.webp"
-        },
-        {
-          "type": "image",
-          "file": "/media/float-374/float-374-06.webp"
-        },
-        {
-          "type": "image",
-          "file": "/media/float-374/float-374-07.webp"
-        },
-        {
-          "type": "image",
-          "file": "/media/float-374/float-374-08.webp"
-        },
-        {
-          "type": "image",
-          "file": "/media/float-374/float-374-09.webp"
-        }
-      ],
-      "credits": []
     },
     {
       "title": "Experimentation",
