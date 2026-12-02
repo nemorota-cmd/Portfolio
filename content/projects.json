@@ -1,40 +1,6 @@
 {
   "projects": [
     {
-      "title": "Polymarket × Conor McGregor",
-      "client": "Polymarket",
-      "year": "2026",
-      "disciplines": [
-        "D"
-      ],
-      "series": "",
-      "vimeo": "",
-      "youtube": "",
-      "description": "",
-      "hidden": false,
-      "cover": "/media/polymarket-conor/polymarket-conor-film-poster.webp",
-      "media": [
-        {
-          "type": "film",
-          "file": "/media/polymarket-conor/polymarket-conor-film.mp4",
-          "poster": "/media/polymarket-conor/polymarket-conor-film-poster.webp"
-        },
-        {
-          "type": "image",
-          "file": "/media/polymarket-conor/polymarket-conor-01.webp"
-        },
-        {
-          "type": "image",
-          "file": "/media/polymarket-conor/polymarket-conor-02.webp"
-        },
-        {
-          "type": "image",
-          "file": "/media/polymarket-conor/polymarket-conor-03.webp"
-        }
-      ],
-      "credits": []
-    },
-    {
       "title": "Under Armour HeatGear",
       "client": "Under Armour",
       "year": "2026",
@@ -834,6 +800,57 @@
         {
           "role": "Director",
           "name": "Tom Seager"
+        }
+      ]
+    },
+    {
+      "title": "Polymarket × Conor McGregor",
+      "client": "Polymarket",
+      "year": "2026",
+      "disciplines": [
+        "AD"
+      ],
+      "series": "",
+      "vimeo": "",
+      "youtube": "",
+      "description": "",
+      "hidden": false,
+      "cover": "/media/polymarket-conor/polymarket-conor-film-poster.webp",
+      "media": [
+        {
+          "type": "film",
+          "file": "/media/polymarket-conor/polymarket-conor-film.mp4",
+          "poster": "/media/polymarket-conor/polymarket-conor-film-poster.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/polymarket-conor/polymarket-conor-01.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/polymarket-conor/polymarket-conor-02.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/polymarket-conor/polymarket-conor-03.webp"
+        }
+      ],
+      "credits": [
+        {
+          "role": "Agency",
+          "name": "Slaps Creative"
+        },
+        {
+          "role": "Director",
+          "name": "Davey Robinson"
+        },
+        {
+          "role": "Creative Director",
+          "name": "Sebastien Vandecastle"
+        },
+        {
+          "role": "Art Director",
+          "name": "Némo Rota"
         }
       ]
     },
