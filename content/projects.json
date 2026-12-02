@@ -1,6 +1,119 @@
 {
   "projects": [
     {
+      "title": "Wilson Endure",
+      "client": "Wilson",
+      "year": "2026",
+      "disciplines": [
+        "VFX"
+      ],
+      "series": "",
+      "vimeo": "",
+      "youtube": "",
+      "description": "",
+      "hidden": false,
+      "cover": "/media/wilson-endure/wilson-endure-06.webp",
+      "media": [
+        {
+          "type": "film",
+          "file": "/media/wilson-endure/wilson-endure-film.mp4",
+          "poster": "/media/wilson-endure/wilson-endure-film-poster.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/wilson-endure/wilson-endure-06.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/wilson-endure/wilson-endure-05.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/wilson-endure/wilson-endure-04.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/wilson-endure/wilson-endure-03.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/wilson-endure/wilson-endure-02.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/wilson-endure/wilson-endure-01.webp"
+        }
+      ],
+      "credits": [
+        {
+          "role": "Director",
+          "name": "Loa Loaiza"
+        },
+        {
+          "role": "Agency",
+          "name": "Slaps Creative"
+        }
+      ]
+    },
+    {
+      "title": "UNVRS",
+      "client": "UNVRS",
+      "year": "2026",
+      "disciplines": [
+        "VFX",
+        "GD"
+      ],
+      "series": "",
+      "vimeo": "",
+      "youtube": "",
+      "description": "",
+      "hidden": false,
+      "cover": "/media/unvrs/unvrs-v01-still.webp",
+      "media": [
+        {
+          "type": "loop",
+          "file": "/media/unvrs/unvrs-v01-loop.mp4",
+          "poster": "/media/unvrs/unvrs-v01-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/unvrs/unvrs-v02-loop.mp4",
+          "poster": "/media/unvrs/unvrs-v02-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/unvrs/unvrs-v03-loop.mp4",
+          "poster": "/media/unvrs/unvrs-v03-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/unvrs/unvrs-v04-loop.mp4",
+          "poster": "/media/unvrs/unvrs-v04-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/unvrs/unvrs-v05-loop.mp4",
+          "poster": "/media/unvrs/unvrs-v05-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/unvrs/unvrs-v06-loop.mp4",
+          "poster": "/media/unvrs/unvrs-v06-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/unvrs/unvrs-v07-loop.mp4",
+          "poster": "/media/unvrs/unvrs-v07-still.webp"
+        }
+      ],
+      "credits": [
+        {
+          "role": "Agency",
+          "name": "Slaps Creative"
+        }
+      ]
+    },
+    {
       "title": "Under Armour HeatGear",
       "client": "Under Armour",
       "year": "2026",
