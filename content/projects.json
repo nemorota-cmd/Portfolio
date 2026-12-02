@@ -855,11 +855,12 @@
       ]
     },
     {
-      "title": "Nike × Piel Esposito",
-      "client": "Nike, Piel Esposito",
+      "title": "Nike × Pio Esposito",
+      "client": "Nike, Pio Esposito",
       "year": "2026",
       "disciplines": [
         "AD",
+        "GD",
         "VFX"
       ],
       "series": "",
@@ -1817,48 +1818,8 @@
         },
         {
           "type": "loop",
-          "file": "/media/max-style/max-style-v04-loop.mp4",
-          "poster": "/media/max-style/max-style-v04-still1.webp"
-        },
-        {
-          "type": "loop",
-          "file": "/media/max-style/max-style-v05-loop.mp4",
-          "poster": "/media/max-style/max-style-v05-still1.webp"
-        },
-        {
-          "type": "loop",
-          "file": "/media/max-style/max-style-o512-01-loop.mp4",
-          "poster": "/media/max-style/max-style-o512-01-still.webp"
-        },
-        {
-          "type": "loop",
-          "file": "/media/max-style/max-style-o512-02-loop.mp4",
-          "poster": "/media/max-style/max-style-o512-02-still.webp"
-        },
-        {
-          "type": "loop",
-          "file": "/media/max-style/max-style-o512-03-loop.mp4",
-          "poster": "/media/max-style/max-style-o512-03-still.webp"
-        },
-        {
-          "type": "loop",
-          "file": "/media/max-style/max-style-o512-04-loop.mp4",
-          "poster": "/media/max-style/max-style-o512-04-still.webp"
-        },
-        {
-          "type": "loop",
-          "file": "/media/max-style/max-style-o512-05-loop.mp4",
-          "poster": "/media/max-style/max-style-o512-05-still.webp"
-        },
-        {
-          "type": "loop",
-          "file": "/media/max-style/max-style-o512-06-loop.mp4",
-          "poster": "/media/max-style/max-style-o512-06-still.webp"
-        },
-        {
-          "type": "loop",
-          "file": "/media/max-style/max-style-o512-07-loop.mp4",
-          "poster": "/media/max-style/max-style-o512-07-still.webp"
+          "file": "/media/max-style/max-style-o512-09-loop.mp4",
+          "poster": "/media/max-style/max-style-o512-09-still.webp"
         },
         {
           "type": "loop",
@@ -1867,13 +1828,48 @@
         },
         {
           "type": "loop",
-          "file": "/media/max-style/max-style-o512-09-loop.mp4",
-          "poster": "/media/max-style/max-style-o512-09-still.webp"
+          "file": "/media/max-style/max-style-o512-07-loop.mp4",
+          "poster": "/media/max-style/max-style-o512-07-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-v04-loop.mp4",
+          "poster": "/media/max-style/max-style-v04-still1.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-o512-01-loop.mp4",
+          "poster": "/media/max-style/max-style-o512-01-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-o512-14-loop.mp4",
+          "poster": "/media/max-style/max-style-o512-14-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-o512-04-loop.mp4",
+          "poster": "/media/max-style/max-style-o512-04-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-o512-06-loop.mp4",
+          "poster": "/media/max-style/max-style-o512-06-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-o512-02-loop.mp4",
+          "poster": "/media/max-style/max-style-o512-02-still.webp"
         },
         {
           "type": "loop",
           "file": "/media/max-style/max-style-o512-10-loop.mp4",
           "poster": "/media/max-style/max-style-o512-10-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-v05-loop.mp4",
+          "poster": "/media/max-style/max-style-v05-still1.webp"
         },
         {
           "type": "loop",
@@ -1889,11 +1885,6 @@
           "type": "loop",
           "file": "/media/max-style/max-style-o512-13-loop.mp4",
           "poster": "/media/max-style/max-style-o512-13-still.webp"
-        },
-        {
-          "type": "loop",
-          "file": "/media/max-style/max-style-o512-14-loop.mp4",
-          "poster": "/media/max-style/max-style-o512-14-still.webp"
         },
         {
           "type": "loop",
@@ -1972,11 +1963,6 @@
         },
         {
           "type": "loop",
-          "file": "/media/max-style/max-style-o412-10-loop.mp4",
-          "poster": "/media/max-style/max-style-o412-10-still.webp"
-        },
-        {
-          "type": "loop",
           "file": "/media/max-style/max-style-o412-11-loop.mp4",
           "poster": "/media/max-style/max-style-o412-11-still.webp"
         },
@@ -2038,7 +2024,15 @@
         },
         {
           "type": "image",
+          "file": "/media/way-tv/img-5493.webp"
+        },
+        {
+          "type": "image",
           "file": "/media/way-tv/way-tv-02.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/way-tv/img-5492.webp"
         },
         {
           "type": "image",
