@@ -505,11 +505,11 @@
         },
         {
           "type": "image",
-          "file": "/media/complex-nike/complex-nike-n01.webp"
+          "file": "/media/complex-nike/complex-nike-n02.webp"
         },
         {
           "type": "image",
-          "file": "/media/complex-nike/complex-nike-n02.webp"
+          "file": "/media/complex-nike/complex-nike-n01.webp"
         },
         {
           "type": "image",
@@ -620,12 +620,32 @@
         },
         {
           "type": "loop",
+          "file": "/media/under-armour-coldgear-new-gen/05-2.mov",
+          "poster": "/media/under-armour-coldgear-new-gen/05-poster-2.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/under-armour-coldgear-new-gen/02-2.mov",
+          "poster": "/media/under-armour-coldgear-new-gen/02-poster-2.webp"
+        },
+        {
+          "type": "loop",
           "file": "/media/under-armour-coldgear-new-gen/03.mov",
           "poster": "/media/under-armour-coldgear-new-gen/03-poster.webp"
         },
         {
+          "type": "loop",
+          "file": "/media/under-armour-coldgear-new-gen/03-2.mov",
+          "poster": "/media/under-armour-coldgear-new-gen/03-poster-2.webp"
+        },
+        {
           "type": "image",
           "file": "/media/under-armour-coldgear-new-gen/uaxdicks-1-1-3.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/under-armour-coldgear-new-gen/01-2.mov",
+          "poster": "/media/under-armour-coldgear-new-gen/01-poster-2.webp"
         },
         {
           "type": "loop",
@@ -643,6 +663,10 @@
           "poster": "/media/under-armour-coldgear-new-gen/05-poster.webp"
         },
         {
+          "type": "image",
+          "file": "/media/under-armour-coldgear-new-gen/uawomen-1-1-1.webp"
+        },
+        {
           "type": "loop",
           "file": "/media/under-armour-coldgear-new-gen/06.mov",
           "poster": "/media/under-armour-coldgear-new-gen/06-poster.webp"
@@ -653,10 +677,6 @@
         },
         {
           "type": "image",
-          "file": "/media/under-armour-coldgear-new-gen/uaa-1-4-3.webp"
-        },
-        {
-          "type": "image",
           "file": "/media/under-armour-coldgear-new-gen/uaa-1-4-4.webp"
         },
         {
@@ -664,33 +684,13 @@
           "file": "/media/under-armour-coldgear-new-gen/uaxdicks-1-1-1.webp"
         },
         {
-          "type": "loop",
-          "file": "/media/under-armour-coldgear-new-gen/01-2.mov",
-          "poster": "/media/under-armour-coldgear-new-gen/01-poster-2.webp"
-        },
-        {
-          "type": "loop",
-          "file": "/media/under-armour-coldgear-new-gen/02-2.mov",
-          "poster": "/media/under-armour-coldgear-new-gen/02-poster-2.webp"
-        },
-        {
-          "type": "loop",
-          "file": "/media/under-armour-coldgear-new-gen/03-2.mov",
-          "poster": "/media/under-armour-coldgear-new-gen/03-poster-2.webp"
-        },
-        {
           "type": "image",
-          "file": "/media/under-armour-coldgear-new-gen/uawomen-1-1-1.webp"
+          "file": "/media/under-armour-coldgear-new-gen/uawomen-1-1-4.webp"
         },
         {
           "type": "loop",
           "file": "/media/under-armour-coldgear-new-gen/04-2.mov",
           "poster": "/media/under-armour-coldgear-new-gen/04-poster-2.webp"
-        },
-        {
-          "type": "loop",
-          "file": "/media/under-armour-coldgear-new-gen/05-2.mov",
-          "poster": "/media/under-armour-coldgear-new-gen/05-poster-2.webp"
         },
         {
           "type": "image",
@@ -699,10 +699,6 @@
         {
           "type": "image",
           "file": "/media/under-armour-coldgear-new-gen/uawomen-1-1-3.webp"
-        },
-        {
-          "type": "image",
-          "file": "/media/under-armour-coldgear-new-gen/uawomen-1-1-4.webp"
         },
         {
           "type": "image",
@@ -811,6 +807,11 @@
         },
         {
           "type": "loop",
+          "file": "/media/under-armour-halo/under-armour-halo-nv08-loop.mp4",
+          "poster": "/media/under-armour-halo/under-armour-halo-nv08-still.webp"
+        },
+        {
+          "type": "loop",
           "file": "/media/under-armour-halo/under-armour-halo-nv03-loop.mp4",
           "poster": "/media/under-armour-halo/under-armour-halo-nv03-still.webp"
         },
@@ -826,6 +827,11 @@
         },
         {
           "type": "loop",
+          "file": "/media/under-armour-halo/under-armour-halo-nv09-loop.mp4",
+          "poster": "/media/under-armour-halo/under-armour-halo-nv09-still.webp"
+        },
+        {
+          "type": "loop",
           "file": "/media/under-armour-halo/under-armour-halo-nv06-loop.mp4",
           "poster": "/media/under-armour-halo/under-armour-halo-nv06-still.webp"
         },
@@ -833,16 +839,6 @@
           "type": "loop",
           "file": "/media/under-armour-halo/under-armour-halo-nv07-loop.mp4",
           "poster": "/media/under-armour-halo/under-armour-halo-nv07-still.webp"
-        },
-        {
-          "type": "loop",
-          "file": "/media/under-armour-halo/under-armour-halo-nv08-loop.mp4",
-          "poster": "/media/under-armour-halo/under-armour-halo-nv08-still.webp"
-        },
-        {
-          "type": "loop",
-          "file": "/media/under-armour-halo/under-armour-halo-nv09-loop.mp4",
-          "poster": "/media/under-armour-halo/under-armour-halo-nv09-still.webp"
         }
       ],
       "credits": [
@@ -877,15 +873,15 @@
         },
         {
           "type": "image",
+          "file": "/media/polymarket-conor/polymarket-conor-03.webp"
+        },
+        {
+          "type": "image",
           "file": "/media/polymarket-conor/polymarket-conor-01.webp"
         },
         {
           "type": "image",
           "file": "/media/polymarket-conor/polymarket-conor-02.webp"
-        },
-        {
-          "type": "image",
-          "file": "/media/polymarket-conor/polymarket-conor-03.webp"
         }
       ],
       "credits": [
@@ -1520,10 +1516,6 @@
         },
         {
           "type": "image",
-          "file": "/media/adidas-predator/adidas-predator-08.webp"
-        },
-        {
-          "type": "image",
           "file": "/media/adidas-predator/adidas-predator-09.webp"
         },
         {
@@ -1865,10 +1857,6 @@
         {
           "type": "image",
           "file": "/media/on-clubnights/on-clubnights-05.webp"
-        },
-        {
-          "type": "image",
-          "file": "/media/on-clubnights/on-clubnights-02.webp"
         }
       ],
       "credits": [
