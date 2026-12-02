@@ -1804,16 +1804,6 @@
         },
         {
           "type": "loop",
-          "file": "/media/max-style/max-style-v02-loop.mp4",
-          "poster": "/media/max-style/max-style-v02-still1.webp"
-        },
-        {
-          "type": "loop",
-          "file": "/media/max-style/max-style-v03-loop.mp4",
-          "poster": "/media/max-style/max-style-v03-still1.webp"
-        },
-        {
-          "type": "loop",
           "file": "/media/max-style/max-style-v04-loop.mp4",
           "poster": "/media/max-style/max-style-v04-still1.webp"
         },
@@ -1824,8 +1814,178 @@
         },
         {
           "type": "loop",
-          "file": "/media/max-style/max-style-v06-loop.mp4",
-          "poster": "/media/max-style/max-style-v06-still1.webp"
+          "file": "/media/max-style/max-style-o512-01-loop.mp4",
+          "poster": "/media/max-style/max-style-o512-01-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-o512-02-loop.mp4",
+          "poster": "/media/max-style/max-style-o512-02-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-o512-03-loop.mp4",
+          "poster": "/media/max-style/max-style-o512-03-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-o512-04-loop.mp4",
+          "poster": "/media/max-style/max-style-o512-04-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-o512-05-loop.mp4",
+          "poster": "/media/max-style/max-style-o512-05-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-o512-06-loop.mp4",
+          "poster": "/media/max-style/max-style-o512-06-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-o512-07-loop.mp4",
+          "poster": "/media/max-style/max-style-o512-07-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-o512-08-loop.mp4",
+          "poster": "/media/max-style/max-style-o512-08-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-o512-09-loop.mp4",
+          "poster": "/media/max-style/max-style-o512-09-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-o512-10-loop.mp4",
+          "poster": "/media/max-style/max-style-o512-10-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-o512-11-loop.mp4",
+          "poster": "/media/max-style/max-style-o512-11-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-o512-12-loop.mp4",
+          "poster": "/media/max-style/max-style-o512-12-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-o512-13-loop.mp4",
+          "poster": "/media/max-style/max-style-o512-13-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-o512-14-loop.mp4",
+          "poster": "/media/max-style/max-style-o512-14-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-o512-15-loop.mp4",
+          "poster": "/media/max-style/max-style-o512-15-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-o512-16-loop.mp4",
+          "poster": "/media/max-style/max-style-o512-16-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-o512-17-loop.mp4",
+          "poster": "/media/max-style/max-style-o512-17-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-o512-18-loop.mp4",
+          "poster": "/media/max-style/max-style-o512-18-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-o512-19-loop.mp4",
+          "poster": "/media/max-style/max-style-o512-19-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-o512-20-loop.mp4",
+          "poster": "/media/max-style/max-style-o512-20-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-o412-01-loop.mp4",
+          "poster": "/media/max-style/max-style-o412-01-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-o412-02-loop.mp4",
+          "poster": "/media/max-style/max-style-o412-02-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-o412-03-loop.mp4",
+          "poster": "/media/max-style/max-style-o412-03-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-o412-04-loop.mp4",
+          "poster": "/media/max-style/max-style-o412-04-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-o412-05-loop.mp4",
+          "poster": "/media/max-style/max-style-o412-05-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-o412-06-loop.mp4",
+          "poster": "/media/max-style/max-style-o412-06-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-o412-07-loop.mp4",
+          "poster": "/media/max-style/max-style-o412-07-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-o412-08-loop.mp4",
+          "poster": "/media/max-style/max-style-o412-08-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-o412-09-loop.mp4",
+          "poster": "/media/max-style/max-style-o412-09-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-o412-10-loop.mp4",
+          "poster": "/media/max-style/max-style-o412-10-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-o412-11-loop.mp4",
+          "poster": "/media/max-style/max-style-o412-11-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-o412-12-loop.mp4",
+          "poster": "/media/max-style/max-style-o412-12-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-o412-13-loop.mp4",
+          "poster": "/media/max-style/max-style-o412-13-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-o412-14-loop.mp4",
+          "poster": "/media/max-style/max-style-o412-14-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-o412-15-loop.mp4",
+          "poster": "/media/max-style/max-style-o412-15-still.webp"
         },
         {
           "type": "image",
