@@ -57,108 +57,184 @@
   ],
   "intro": {
     "on": true,
-    "file": "/media/intro/showreel-v3.mp4",
-    "small": "/media/intro/showreel-v3-720.mp4",
-    "poster": "/media/intro/showreel-v3-poster.jpg",
+    "file": "/media/intro/showreel-v5.mp4",
+    "small": "/media/intro/showreel-v5-720.mp4",
+    "poster": "/media/intro/showreel-v5-poster.jpg",
     "cues": [
       [
         0,
-        "Experimentation"
+        "Polymarket × Conor McGregor"
       ],
       [
-        2.04,
-        "The Martinez Brothers Impressions"
-      ],
-      [
-        3.04,
+        1.52,
         "Under Armour Bouncy Tee"
       ],
       [
-        4.08,
+        3.0,
+        "Under Armour ColdGear New Gen"
+      ],
+      [
+        4.48,
+        "Wilson Endure"
+      ],
+      [
+        6.0,
+        "Experimentation"
+      ],
+      [
+        7.48,
+        "Under Armour ColdGear New Gen"
+      ],
+      [
+        9.0,
+        "Wilson Endure"
+      ],
+      [
+        10.48,
+        "Under Armour ColdGear New Gen"
+      ],
+      [
+        11.24,
+        "Wilson Endure"
+      ],
+      [
+        12.76,
+        "Max Styler - Stage Visual"
+      ],
+      [
+        13.52,
         "Under Armour HeatGear"
-      ],
-      [
-        5.08,
-        "Nike × Piel Esposito"
-      ],
-      [
-        6.12,
-        "Traxx"
-      ],
-      [
-        7.12,
-        "Way TV"
-      ],
-      [
-        8.12,
-        "Nike DN8"
-      ],
-      [
-        9.16,
-        "Salomon"
-      ],
-      [
-        10.16,
-        "Under Armour Velociti"
-      ],
-      [
-        11.2,
-        "Salomon"
-      ],
-      [
-        11.68,
-        "Under Armour Halo"
-      ],
-      [
-        12.2,
-        "Nike DN8"
-      ],
-      [
-        13.24,
-        "Complex × Blackpink"
       ],
       [
         14.24,
-        "Under Armour Halo"
+        "UNVRS"
       ],
       [
-        16.28,
+        15.0,
+        "Traxx"
+      ],
+      [
+        15.75,
+        "Nike × Piel Esposito"
+      ],
+      [
+        16.48,
+        "Nike DN8"
+      ],
+      [
+        17.25,
+        "Max Styler - Stage Visual"
+      ],
+      [
+        18.0,
+        "Nike DN8"
+      ],
+      [
+        18.76,
+        "Under Armour ColdGear New Gen"
+      ],
+      [
+        20.24,
+        "Wilson Endure"
+      ],
+      [
+        21.0,
+        "Under Armour ColdGear New Gen"
+      ],
+      [
+        21.76,
+        "Way TV"
+      ],
+      [
+        22.48,
+        "UNVRS"
+      ],
+      [
+        23.24,
+        "Nike DN8"
+      ],
+      [
+        24.0,
+        "Salomon"
+      ],
+      [
+        24.76,
         "Under Armour Velociti"
       ],
       [
-        17.28,
-        "Perplexity Orchestrate Greatness"
-      ],
-      [
-        18.32,
+        25.52,
         "Under Armour Halo"
       ],
       [
-        19.32,
+        26.24,
+        "Nike DN8"
+      ],
+      [
+        27.0,
+        "Under Armour Halo"
+      ],
+      [
+        27.76,
+        "Complex × Blackpink"
+      ],
+      [
+        28.48,
+        "Under Armour ColdGear New Gen"
+      ],
+      [
+        29.24,
+        "Under Armour Halo"
+      ],
+      [
+        30.76,
+        "Under Armour ColdGear New Gen"
+      ],
+      [
+        31.52,
+        "Wilson Endure"
+      ],
+      [
+        32.24,
+        "Under Armour Halo"
+      ],
+      [
+        33.0,
+        "Perplexity Orchestrate Greatness"
+      ],
+      [
+        33.76,
         "The Martinez Brothers Impressions"
       ],
       [
-        20.32,
-        "NuModa"
+        34.48,
+        "Max Styler - Stage Visual"
       ],
       [
-        21.36,
+        35.24,
+        "The Martinez Brothers Impressions"
+      ],
+      [
+        36.0,
+        "Circa"
+      ],
+      [
+        36.84,
         "Complex × Nike"
       ],
       [
-        22.36,
-        "Under Armour HeatGear"
-      ],
-      [
-        23.4,
+        37.52,
         "Under Armour ColdGear"
       ],
       [
-        25.44,
+        39.0,
         "Under Armour HeatGear"
       ],
       [
-        26.44,
+        40.48,
+        "Under Armour ColdGear New Gen"
+      ],
+      [
+        42.0,
         "Experimentation"
       ]
     ],

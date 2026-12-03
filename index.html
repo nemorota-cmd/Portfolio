@@ -684,7 +684,7 @@ document.getElementById('clients').innerHTML=CLIENTS.map(esc).join('<br>');
 /* ---------- intro showreel (settings in the admin: About & Contact → Intro) ---------- */
 {const box=document.getElementById('intro');
  if(box){const I=SITE.intro||{},v=box.querySelector('video'),bar=document.getElementById('iBar'),nm=document.getElementById('iName'),tm=document.getElementById('iTime');
-  let done=false;const end=()=>{if(done)return;done=true;box.classList.add('out');document.body.classList.remove('intro-lock');const f=setInterval(()=>{v.volume=Math.max(0,v.volume-.1);if(v.volume<=0){clearInterval(f);v.pause()}},60);setTimeout(()=>{clearInterval(f);v.pause();box.remove()},800)};
+  let done=false;const end=cut=>{if(done)return;done=true;if(cut===true){v.pause();document.body.classList.remove('intro-lock');box.remove();return}box.classList.add('out');document.body.classList.remove('intro-lock');const f=setInterval(()=>{v.volume=Math.max(0,v.volume-.1);if(v.volume<=0){clearInterval(f);v.pause()}},60);setTimeout(()=>{clearInterval(f);v.pause();box.remove()},800)};
   if(!I.on||!I.file){box.remove();document.body.classList.remove('intro-lock')}
   else{
    const small=I.small&&(innerWidth<900||(navigator.connection&&navigator.connection.saveData));
@@ -693,7 +693,7 @@ document.getElementById('clients').innerHTML=CLIENTS.map(esc).join('<br>');
    v.addEventListener('playing',()=>box.classList.add('on'));
    v.addEventListener('timeupdate',()=>{const t=v.currentTime;bar.style.width=(v.duration?t/v.duration*100:0)+'%';tm.textContent=two(t/60)+':'+two(t%60);
      let k=-1;for(let i=0;i<cues.length;i++)if(t>=cues[i][0])k=i;if(k!==cur){cur=k;nm.textContent=k>=0?cues[k][1]:''}});
-   v.addEventListener('ended',end);v.addEventListener('error',end);
+   v.addEventListener('ended',()=>end(true));   /* end of the reel: straight cut to the site, no fade */v.addEventListener('error',end);
    box.addEventListener('click',end);addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Enter'||e.key===' ')end()});
    addEventListener('wheel',end,{once:true,passive:true});
    /* sound: 'off' = always silent · 'button' = starts silent, visitors can turn it on · 'auto' = tries with sound (browsers often refuse: then silent + button) */
