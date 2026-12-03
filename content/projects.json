@@ -1818,6 +1818,24 @@
           "type": "loop",
           "file": "/media/unvrs/unvrs-v07-loop.mp4",
           "poster": "/media/unvrs/unvrs-v07-still.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/unvrs/1302-unvrs-pst-3b.mp4",
+          "poster": "/media/unvrs/1302-unvrs-pst-3b-poster.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/unvrs/1502-unvrs-pst-b.webp"
+        },
+        {
+          "type": "loop",
+          "file": "/media/unvrs/1502-unvrs-pst-c.mp4",
+          "poster": "/media/unvrs/1502-unvrs-pst-c-poster.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/unvrs/2702-brain-v2a.webp"
         }
       ],
       "credits": [
