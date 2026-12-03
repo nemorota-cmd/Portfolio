@@ -131,6 +131,7 @@ const urlCache=new Map();
 /* ---------- storage: local folder (Chrome) OR online (GitHub, on nemorota.art) ---------- */
 const REPO='nemorota-cmd/Portfolio',BRANCH='main',GH='https://api.github.com/repos/'+REPO;
 let online=false,token='',pending=new Map(),loadedSha={};
+const ONLINE_MAX=35e6;  /* GitHub refuses bigger uploads through its web API */
 async function gh(path,opt={}){
   const r=await fetch(path.startsWith('http')?path:GH+path,{...opt,headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json',...(opt.body?{'Content-Type':'application/json'}:{}),...(opt.headers||{})},cache:'no-store'});
   if(r.status===401){sessionStorage.removeItem('gh_token');throw new Error('GitHub login expired — reload the page and log in again.')}
@@ -147,7 +148,10 @@ async function readText(path){
   return (await (await fileAt(path)).getFile()).text()}
 async function writeFile(path,data){
   urlCache.delete(path);
-  if(online){pending.set(path,data);return}
+  if(online){
+    const sz=data&&data.size||0;
+    if(sz>ONLINE_MAX)throw new Error(`${(sz/1e6).toFixed(0)} MB is too big to publish from the online admin (max ${ONLINE_MAX/1e6} MB per file). Compress it first (HandBrake, or Premiere/Media Encoder: H.264, ~8 Mbps, 1920 px), or send it to Claude to add.`);
+    pending.set(path,data);return}
   const parts=path.split('/');const name=parts.pop();const d=await dirAt(parts.join('/'),true);const fh=await d.getFileHandle(name,{create:true});const w=await fh.createWritable();await w.write(data);await w.close()}
 async function exists(path){
   if(online){if(pending.has(path))return true;try{const r=await fetch('/'+path,{method:'HEAD',cache:'no-store'});return r.ok}catch(e){return false}}
@@ -171,7 +175,8 @@ async function commitAll(message){
   const tree=[];let i=0;
   for(const [path,data] of pending){
     busy('Uploading '+(++i)+' / '+pending.size+' …');
-    const blob=await gh('/git/blobs',{method:'POST',body:JSON.stringify(typeof data==='string'?{content:data,encoding:'utf-8'}:{content:await b64blob(data),encoding:'base64'})});
+    let blob;try{blob=await gh('/git/blobs',{method:'POST',body:JSON.stringify(typeof data==='string'?{content:data,encoding:'utf-8'}:{content:await b64blob(data),encoding:'base64'})})}
+    catch(err){throw new Error(path.split('/').pop()+' could not be uploaded ('+err.message.slice(0,80)+'). Reload the page to drop it, then add a lighter version.')}
     tree.push({path,mode:'100644',type:'blob',sha:blob.sha});
   }
   busy('Publishing…');
@@ -517,7 +522,7 @@ function renderAbout(){
   $('#i-names').onchange=e=>{IA().names=e.target.checked;touch()};
   $('#i-btn').onclick=()=>$('#i-pick').click();
   $('#i-pick').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>60e6&&!confirm('This video is '+Math.round(f.size/1e6)+' MB: it will load slowly for visitors. Use it anyway?'))return;
-    busy('Adding video…');const name=await uniqueName('media/intro','showreel-'+new Date().toISOString().slice(0,10),'.mp4');await writeFile('media/intro/'+name,f);
+    busy('Adding video…');const name=await uniqueName('media/intro','showreel-'+new Date().toISOString().slice(0,10),'.mp4');try{await writeFile('media/intro/'+name,f)}catch(err){busy();alert(err.message);return}
     let poster='';try{const pb=await videoPoster(f);const pn=name.replace(/\.mp4$/,'-poster.webp');await writeFile('media/intro/'+pn,pb);poster='/media/intro/'+pn}catch(err){}
     s.intro=Object.assign({cues:[],names:true,sound:'off'},s.intro,{on:true,file:'/media/intro/'+name,small:'',poster});busy();touch();renderAbout()};
   url('favicon.png').then(u=>{if(u)$('#favPrev').style.backgroundImage=`url("${u}${online&&!pending.has('favicon.png')?'?'+Date.now():''}")`});
