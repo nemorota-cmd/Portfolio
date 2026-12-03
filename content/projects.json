@@ -729,11 +729,13 @@
       ]
     },
     {
-      "title": "Float 374",
-      "client": "",
+      "title": "Float - 374",
+      "client": "Float",
       "year": "2026",
       "disciplines": [
-        "D"
+        "D",
+        "AD",
+        "VFX"
       ],
       "series": "",
       "vimeo": "",
@@ -750,6 +752,10 @@
         {
           "type": "image",
           "file": "/media/float-374/float-374-01.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/float-374/capture-d-ecran-2026-12-03-a-17-40-51.webp"
         },
         {
           "type": "image",
@@ -784,7 +790,52 @@
           "file": "/media/float-374/float-374-09.webp"
         }
       ],
-      "credits": []
+      "credits": [
+        {
+          "role": "Director",
+          "name": "Némo Rota"
+        },
+        {
+          "role": "Director Of Photography",
+          "name": "Vinicius Mantovi"
+        },
+        {
+          "role": "Production",
+          "name": "Guilty So Prod"
+        },
+        {
+          "role": "Gaffer",
+          "name": "Marc Leyval"
+        },
+        {
+          "role": "Lightning Electrician",
+          "name": "Arto Rota, Lucas St Aubin"
+        },
+        {
+          "role": "Choregraphy",
+          "name": "Zoé Doudous"
+        },
+        {
+          "role": "1st Camera Assistant",
+          "name": "Carmela Duport"
+        },
+        {
+          "role": "Graphic Design",
+          "name": "Alessio Palazzi"
+        },
+        {
+          "role": "Editor",
+          "name": "Némo Rota"
+        },
+        {
+          "role": "Vfx",
+          "name": "Némo Rota"
+        },
+        {
+          "role": "Colorist",
+          "name": "Némo Rota"
+        }
+      ]
     },
     {
       "title": "Under Armour Halo",
