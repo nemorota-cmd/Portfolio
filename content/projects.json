@@ -743,6 +743,11 @@
       "cover": "/media/float-374/float-374-01.webp",
       "media": [
         {
+          "type": "film",
+          "file": "/media/float-374/float-374-film.mp4",
+          "poster": "/media/float-374/float-374-film-poster.webp"
+        },
+        {
           "type": "image",
           "file": "/media/float-374/float-374-01.webp"
         },
