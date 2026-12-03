@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Nemo's Arcade</title>
 <link rel="icon" type="image/png" href="/favicon.png">
-<link rel="preload" as="image" href="/arcade/cabinet.webp">
+<link rel="preload" as="image" href="/arcade/cabinet.webp"><link rel="preload" as="image" href="/arcade/stick.png">
 <style>
 :root{--ink:#0b0b0b;--mute:#8d8d8a;--font:"Helvetica Neue",Helvetica,Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -30,8 +30,9 @@ a{color:inherit}
 .b4{left:53.9%;top:82.3%;width:2.4%;aspect-ratio:1}
 .red{left:42.9%;top:73.2%;width:4.3%;height:3%;border-radius:2px}
 .red.press{background:rgba(255,60,60,.35);box-shadow:0 0 14px rgba(255,40,40,.7)}
-.stick{left:40.6%;top:77.3%;width:3.7%;height:8.5%;border-radius:40%}
-.stick.press{background:radial-gradient(ellipse at 50% 30%,rgba(0,0,0,.2),transparent 65%)}
+.jstick{position:absolute;left:40.608%;top:76.243%;width:3.591%;height:6.446%;transform-origin:50% 94.3%;cursor:grab;touch-action:none;transition:transform .35s cubic-bezier(.3,1.8,.5,1);z-index:2;-webkit-tap-highlight-color:transparent}
+.jstick img{width:100%;height:100%;display:block;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.jstick.drag{transition:none;cursor:grabbing}
 
 /* the screen (in the photo's white panel) */
 .screen{position:absolute;left:38.15%;top:22.7%;width:23.7%;height:48.3%;background:#fff;overflow:hidden;display:flex;flex-direction:column;container-type:size}
@@ -89,7 +90,7 @@ a{color:inherit}
     <div class="keys"><span>◉ spin</span><span>▮▮ coin</span><span>↓ stick</span></div>
   </div>
   <button class="hot red" id="coin" aria-label="Insert coin"></button>
-  <button class="hot stick" id="stick" aria-label="Joystick: pull down to spin"></button>
+  <div class="jstick" id="stick" role="button" tabindex="0" aria-label="Joystick: drag it, pull down to spin"><img src="/arcade/stick.png" alt=""></div>
   <button class="hot b1" data-act="spin" aria-label="Spin"></button>
   <button class="hot b2" data-act="spin" aria-label="Spin"></button>
   <button class="hot b3" data-act="sound" aria-label="Sound on/off"></button>
@@ -208,12 +209,23 @@ document.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',()
   if(b.dataset.act==='spin')spin();
   if(b.dataset.act==='sound'){snd=!snd;beep(880,.08);say(snd?'<span>Sound on</span>':'<span>Sound off</span>')}}));
 $('coin').onclick=()=>{press($('coin'));coin()};
-$('stick').onclick=()=>{press($('stick'));beep(140,.08,'triangle',.06);spin()};
+/* draggable joystick: tilt left/right, pull down (towards you) to spin */
+const stick=$('stick');let s0=null,moved=false,lastSide=0;
+const tilt=(dx,dy)=>{const ang=Math.max(-28,Math.min(28,dx*.9)),pull=Math.max(0,Math.min(.35,dy/90)),push=Math.max(0,Math.min(.12,-dy/160));
+  stick.style.transform=`rotate(${ang}deg) scaleY(${1-pull+push})`;return {ang,pull}};
+stick.addEventListener('pointerdown',e=>{s0=[e.clientX,e.clientY];moved=false;stick.classList.add('drag');stick.setPointerCapture(e.pointerId);beep(300,.02)});
+stick.addEventListener('pointermove',e=>{if(!s0)return;const dx=e.clientX-s0[0],dy=e.clientY-s0[1];if(Math.abs(dx)+Math.abs(dy)>4)moved=true;
+  const {ang}=tilt(dx,dy);const side=ang>20?1:ang<-20?-1:0;if(side&&side!==lastSide)beep(side>0?420:360,.03);lastSide=side});
+const release=e=>{if(!s0)return;const dy=e.clientY-s0[1];s0=null;lastSide=0;stick.classList.remove('drag');stick.style.transform='';
+  if(dy>18||!moved){beep(140,.08,'triangle',.06);spin()}};
+stick.addEventListener('pointerup',release);stick.addEventListener('pointercancel',e=>{s0=null;stick.classList.remove('drag');stick.style.transform=''});
+stick.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();tilt(0,60);setTimeout(()=>stick.style.transform='',160);spin()}});
 addEventListener('keydown',e=>{
   if(e.key==='Escape'&&$('pop').classList.contains('on'))return closePop();
   if(e.key===' '||e.key==='Enter'){e.preventDefault();if($('pop').classList.contains('on'))return closePop();press(document.querySelector('.b1'));spin()}
   if(e.key==='c'||e.key==='C'){press($('coin'));coin()}
-  if(e.key==='ArrowDown'){press($('stick'));spin()}
+  if(e.key==='ArrowDown'){tilt(0,60);setTimeout(()=>stick.style.transform='',180);spin()}
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){tilt(e.key==='ArrowLeft'?-40:40,0);setTimeout(()=>stick.style.transform='',180);beep(380,.03)}
 });
 
 const clk=()=>{$('clock').textContent=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'})};clk();setInterval(clk,1000);
