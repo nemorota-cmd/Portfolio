@@ -4,114 +4,100 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Némo Rota — Arcade</title>
+<title>Nemo's Arcade</title>
 <link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preload" as="image" href="/arcade/cabinet.webp">
 <style>
-:root{--bg:#e9e9e7;--ink:#0b0b0b;--mute:#8d8d8a;--body:#f6f6f4;--edge:#d2d2cf;--panel:#2a2a2a;--panel2:#1c1c1c;--font:"Helvetica Neue",Helvetica,Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+:root{--ink:#0b0b0b;--mute:#8d8d8a;--font:"Helvetica Neue",Helvetica,Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%}
-body{background:var(--bg);color:var(--ink);font:12px/1.35 var(--font);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100svh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+html,body{height:100%;overflow:hidden}
+body{background:linear-gradient(90deg,#a9a9ad 0%,#b9babe 35%,#cbccd0 60%,#cfd0d4 100%);color:var(--ink);font:12px/1.35 var(--font);-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
 a{color:inherit}
-.top{position:fixed;inset:0 0 auto 0;display:flex;justify-content:space-between;padding:10px 12px;z-index:5}
+.top{position:fixed;inset:0 0 auto 0;display:flex;justify-content:space-between;padding:10px 12px;z-index:20;mix-blend-mode:multiply}
 .top a{text-decoration:none}.top a:hover{text-decoration:underline;text-underline-offset:2px}
-.top .mono{font:10px/1.3 var(--mono);color:var(--mute);letter-spacing:.04em}
+.top .mono{font:10px/1.3 var(--mono);color:#555;letter-spacing:.04em}
 
-/* ---------- cabinet ---------- */
-.cab{width:min(420px,88vw);position:relative;filter:drop-shadow(28px 36px 34px rgba(0,0,0,.16)) drop-shadow(4px 6px 6px rgba(0,0,0,.08));margin:56px 0 40px}
-.screw{position:absolute;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#9b9b98 70%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
-.screw::after{content:"";position:absolute;left:1px;right:1px;top:4px;height:1px;background:rgba(0,0,0,.45);transform:rotate(35deg)}
-.s1{left:8px;top:8px}.s2{right:8px;top:8px}.s3{left:8px;bottom:8px}.s4{right:8px;bottom:8px}
+/* the photographed cabinet; everything interactive is placed on it in % of the photo (1448 × 1086) */
+.stage{position:absolute;left:50%;top:50%;height:100svh;aspect-ratio:1448/1086;transform:translate(-50%,-50%)}
+@media (min-aspect-ratio:1448/1086){.stage{height:100svh}}
+.photo{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);pointer-events:none}
+.hot{position:absolute;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent;background:transparent;border:0}
+.hot.press{background:radial-gradient(circle,rgba(0,0,0,.28),rgba(0,0,0,.08) 60%,transparent 72%)}
+.hot:focus-visible{outline:1px dashed #000;outline-offset:2px}
+.b1{left:51.3%;top:79.7%;width:2.4%;aspect-ratio:1}
+.b2{left:54.8%;top:79.6%;width:2.4%;aspect-ratio:1}
+.b3{left:50.4%;top:82.3%;width:2.4%;aspect-ratio:1}
+.b4{left:53.9%;top:82.3%;width:2.4%;aspect-ratio:1}
+.red{left:42.9%;top:73.2%;width:4.3%;height:3%;border-radius:2px}
+.red.press{background:rgba(255,60,60,.35);box-shadow:0 0 14px rgba(255,40,40,.7)}
+.stick{left:40.6%;top:77.3%;width:3.7%;height:8.5%;border-radius:40%}
+.stick.press{background:radial-gradient(ellipse at 50% 30%,rgba(0,0,0,.2),transparent 65%)}
 
-.marquee{position:relative;background:linear-gradient(#fbfbf9,#efefec);border:1px solid var(--edge);border-bottom:0;height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;overflow:hidden}
-.marquee::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 3px,rgba(0,0,0,.018) 3px 4px);pointer-events:none}
-.logo{font-weight:700;font-size:30px;letter-spacing:-.02em;line-height:1;text-transform:uppercase}
-.logo span{display:inline-block;width:.62em;height:.62em;border:2px solid var(--ink);border-radius:50%;vertical-align:.02em;margin:0 .02em}
-.sub{font:11px/1 var(--mono);letter-spacing:.32em;text-transform:lowercase}
-.marquee.flash{animation:mq .12s steps(2) 10}
-@keyframes mq{50%{background:var(--ink);color:var(--body)}}
-
-.bezel{background:#111;padding:14px;border-left:1px solid #000;border-right:1px solid #000}
-.screen{position:relative;background:#fff;aspect-ratio:3/4;overflow:hidden;display:flex;flex-direction:column}
+/* the screen (in the photo's white panel) */
+.screen{position:absolute;left:38.15%;top:22.7%;width:23.7%;height:48.3%;background:#fff;overflow:hidden;display:flex;flex-direction:column;container-type:size}
 .screen.inv{filter:invert(1)}
-.scanl{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.035) 0 1px,transparent 1px 3px);z-index:4}
-.hud{display:flex;justify-content:space-between;font:9.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:9px 10px 0}
-.title{text-align:center;padding:14px 10px 8px}
-.title b{font-size:22px;letter-spacing:-.01em;display:block;line-height:1.05}
-.title i{font:normal 9.5px/1.4 var(--mono);color:var(--mute);letter-spacing:.08em;text-transform:uppercase}
-.reels{position:relative;flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:4px 10px;min-height:0}
+.scanl{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.03) 0 1px,transparent 1px 3px);z-index:4}
+.glow{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 6cqw rgba(0,0,0,.08);z-index:4}
+.hud{display:flex;justify-content:space-between;font:2.9cqw/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:3.2cqw 3.2cqw 0}
+.title{text-align:center;padding:4cqh 3cqw 2cqh}
+.title b{font-size:7.4cqw;letter-spacing:-.01em;display:block;line-height:1.05}
+.title i{font:normal 2.7cqw/1.4 var(--mono);color:var(--mute);letter-spacing:.08em;text-transform:uppercase}
+.reels{position:relative;flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw;padding:1cqh 3.2cqw;min-height:0}
 .reel{position:relative;overflow:hidden;border:1px solid var(--ink);background:#fafafa}
-.reel::before,.reel::after{content:"";position:absolute;left:0;right:0;height:26%;z-index:2;pointer-events:none}
+.reel::before,.reel::after{content:"";position:absolute;left:0;right:0;height:24%;z-index:2;pointer-events:none}
 .reel::before{top:0;background:linear-gradient(#fff,rgba(255,255,255,0))}
 .reel::after{bottom:0;background:linear-gradient(rgba(255,255,255,0),#fff)}
 .strip{position:absolute;left:0;right:0;top:0;will-change:transform}
-.cell{height:var(--ch);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px}
-.cell img{width:100%;height:calc(100% - 18px);object-fit:cover;filter:grayscale(1) contrast(1.15);display:block;background:#e8e8e8}
-.cell span{font:8.5px/1.1 var(--mono);text-transform:uppercase;letter-spacing:.04em;width:100%;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.payline{position:absolute;left:4px;right:4px;top:50%;height:0;border-top:1px dashed var(--ink);z-index:3;opacity:.55}
-.payline::before,.payline::after{content:"▶";position:absolute;top:-7px;left:-2px;font-size:9px}
-.payline::after{content:"◀";left:auto;right:-2px}
+.cell{height:var(--ch);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqw;padding:1.6cqw}
+.cell img{width:100%;height:calc(100% - 4.6cqw);object-fit:cover;filter:grayscale(1) contrast(1.15);display:block;background:#e8e8e8}
+.cell span{font:2.3cqw/1.1 var(--mono);text-transform:uppercase;letter-spacing:.03em;width:100%;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.payline{position:absolute;left:1cqw;right:1cqw;top:50%;height:0;border-top:1px dashed var(--ink);z-index:3;opacity:.5}
 .win .reel{border-width:2px}
 .win .cell.hit img{filter:none}
-.msg{height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:10.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.08em;text-align:center;padding:0 10px}
-.msg b{font:700 15px/1.1 var(--font);letter-spacing:0;text-transform:none}
-.msg a{font:inherit}
+.msg{height:15cqh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6cqh;font:2.9cqw/1.3 var(--mono);text-transform:uppercase;letter-spacing:.08em;text-align:center;padding:0 3cqw}
+.msg b{font:700 4.6cqw/1.1 var(--font);letter-spacing:0;text-transform:none}
+.keys{display:flex;justify-content:space-between;font:2.2cqw/1 var(--mono);color:var(--mute);letter-spacing:.06em;text-transform:uppercase;padding:0 3.2cqw 3cqw}
 .blink{animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
 
-/* ---------- control panel ---------- */
-.deck{position:relative;background:linear-gradient(#3a3a3a,var(--panel));height:118px;border:1px solid #000;border-top:0;transform:perspective(500px) rotateX(18deg);transform-origin:top;margin:0 -10px;display:flex;align-items:center;justify-content:space-around;padding:0 26px}
-.deck .grid{position:absolute;inset:0;background:linear-gradient(90deg,transparent calc(50% - .5px),rgba(0,0,0,.5) calc(50% - .5px) calc(50% + .5px),transparent 0),linear-gradient(transparent calc(50% - .5px),rgba(0,0,0,.45) 0 calc(50% + .5px),transparent 0);pointer-events:none}
-.stick{position:relative;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle,#2b2b2b 40%,#111 70%);box-shadow:inset 0 0 0 2px #000,0 1px 0 rgba(255,255,255,.08);cursor:grab;touch-action:none}
-.stick i{position:absolute;left:50%;top:50%;width:8px;height:40px;margin:-40px 0 0 -4px;background:linear-gradient(90deg,#9a9a9a,#e8e8e8 45%,#8a8a8a);border-radius:3px;transform-origin:50% 100%;transition:transform .18s}
-.stick i::after{content:"";position:absolute;left:50%;top:-16px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#cfcfcc 55%,#8e8e8b)}
-.btns{display:flex;gap:16px;align-items:center}
-.btn{width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 40% 35%,#fff,#dcdcd8 60%,#a9a9a5);box-shadow:0 4px 0 #6e6e6b,inset 0 -2px 3px rgba(0,0,0,.15);transition:transform .06s,box-shadow .06s}
-.btn.small{width:30px;height:30px;box-shadow:0 3px 0 #6e6e6b}
-.btn:active,.btn.down{transform:translateY(4px);box-shadow:0 0 0 #6e6e6b,inset 0 -1px 2px rgba(0,0,0,.2)}
-.btn:disabled{cursor:default;opacity:.7}
-.tags{position:absolute;bottom:9px;left:0;right:0;display:flex;justify-content:space-around;font:8px/1 var(--mono);color:#9a9a96;letter-spacing:.14em;text-transform:uppercase;pointer-events:none}
-.base{background:linear-gradient(#1f1f1f,#111);height:58px;border:1px solid #000;border-top:0;margin:0 -10px;display:flex;align-items:center;justify-content:center;gap:28px}
-.coin{width:34px;height:40px;border-radius:3px;background:#0b0b0b;box-shadow:inset 0 0 0 1px #333;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;border:0}
-.coin::before{content:"";width:3px;height:16px;background:#e9e9e7;border-radius:2px;box-shadow:0 0 6px rgba(255,255,255,.5)}
-.coin span{font:6.5px/1 var(--mono);color:#888;letter-spacing:.1em}
-.coin:hover::before{background:#fff}
-.vent{display:flex;gap:4px}.vent i{width:3px;height:20px;background:#0a0a0a;box-shadow:inset 0 0 0 1px #2c2c2c}
-
-/* lever */
-.lever{position:absolute;right:-34px;top:calc(96px + 18%);width:30px;height:170px;cursor:pointer;touch-action:none}
-.lever .mount{position:absolute;left:0;bottom:30px;width:14px;height:52px;background:linear-gradient(90deg,#bdbdb9,#f4f4f1 50%,#a5a5a1);border:1px solid #8d8d8a;border-radius:3px}
-.lever .arm{position:absolute;left:3px;bottom:56px;width:6px;height:110px;background:linear-gradient(90deg,#8e8e8b,#efefec 50%,#8e8e8b);transform-origin:50% 100%;transition:transform .35s cubic-bezier(.3,1.6,.5,1);border-radius:3px}
-.lever .arm::after{content:"";position:absolute;left:50%;top:-14px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#555,#111 70%)}
-.lever.pulled .arm{transform:scaleY(-.55);transition:transform .16s ease-in}
-
-.help{font:10px/1.5 var(--mono);color:var(--mute);letter-spacing:.04em;text-align:center;text-transform:uppercase;max-width:420px;padding:0 16px 24px}
-@media (max-width:520px){.lever{right:-26px;transform:scale(.85);transform-origin:left top}.logo{font-size:25px}}
-@media (prefers-reduced-motion:reduce){.blink,.marquee.flash{animation:none}}
+/* jackpot: the project's images pop all over the page */
+.pop{position:fixed;inset:0;z-index:30;pointer-events:none}
+.pop.on{pointer-events:auto;background:rgba(240,240,238,.0);transition:background .4s}
+.pop.on.dim{background:rgba(236,236,233,.55)}
+.pi{position:absolute;transform:translate(-50%,-50%) scale(0);transition:transform .45s cubic-bezier(.2,1.5,.4,1);box-shadow:0 18px 40px rgba(0,0,0,.18);background:#ddd;cursor:pointer}
+.pi.in{transform:translate(-50%,-50%) scale(1)}
+.pi img,.pi video{display:block;width:100%;height:100%;object-fit:cover}
+.pi:hover{z-index:5!important;outline:1px solid #000}
+.popbar{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);z-index:40;display:flex;gap:18px;align-items:baseline;background:#0b0b0b;color:#fff;padding:12px 16px;font:12px/1.2 var(--font);transition:transform .45s cubic-bezier(.2,1.4,.4,1);white-space:nowrap;max-width:94vw}
+.popbar.on{transform:translate(-50%,0)}
+.popbar b{font-weight:500;overflow:hidden;text-overflow:ellipsis}
+.popbar a,.popbar button{color:#fff;background:none;border:0;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.popbar small{font:10px/1 var(--mono);color:#888;letter-spacing:.06em;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.blink{animation:none}.pi{transition:none}}
 </style>
 </head>
 <body>
 <div class="top"><a href="/">Némo Rota</a><span class="mono" id="clock"></span><a href="/#work">Work →</a></div>
 
-<div class="cab" id="cab">
-  <div class="marquee" id="marquee"><i class="screw s1"></i><i class="screw s2"></i><i class="screw s3"></i><i class="screw s4"></i>
-    <div class="logo">NÉMO ROTA</div><div class="sub">arcade</div>
-  </div>
-  <div class="bezel"><div class="screen" id="screen">
-    <div class="scanl"></div>
-    <div class="hud"><span id="credits">Credits 03</span><span id="hi">Won 00</span></div>
-    <div class="title"><b>Project Slots</b><i>Line up three — the project opens</i></div>
+<div class="stage" id="stage">
+  <img class="photo" src="/arcade/cabinet.webp" alt="Nemo's Arcade cabinet">
+  <div class="screen" id="screen">
+    <div class="scanl"></div><div class="glow"></div>
+    <div class="hud"><span id="credits">Credits 10</span><span id="hi">Won 00</span></div>
+    <div class="title"><b>Project Slots</b><i>Line up three · win the project</i></div>
     <div class="reels" id="reels"><div class="payline"></div></div>
-    <div class="msg" id="msg"><span class="blink">Pull the lever · or press spin</span></div>
-  </div></div>
-  <div class="deck">
-    <div class="grid"></div>
-    <div class="stick" id="stick" title="Nudge"><i id="knob"></i></div>
-    <div class="btns"><button class="btn small" id="sound" title="Sound" aria-label="Sound on/off"></button><button class="btn" id="spin" title="Spin" aria-label="Spin"></button></div>
-    <div class="tags"><span>Joy</span><span>Snd · Spin</span></div>
+    <div class="msg" id="msg"><span class="blink">Press a button to spin</span></div>
+    <div class="keys"><span>◉ spin</span><span>▮▮ coin</span><span>↓ stick</span></div>
   </div>
-  <div class="base"><div class="vent"><i></i><i></i><i></i><i></i><i></i></div><button class="coin" id="coin" aria-label="Insert coin"><span>COIN</span></button><div class="vent"><i></i><i></i><i></i><i></i><i></i></div></div>
-  <div class="lever" id="lever" aria-label="Lever"><div class="mount"></div><div class="arm"></div></div>
+  <button class="hot red" id="coin" aria-label="Insert coin"></button>
+  <button class="hot stick" id="stick" aria-label="Joystick: pull down to spin"></button>
+  <button class="hot b1" data-act="spin" aria-label="Spin"></button>
+  <button class="hot b2" data-act="spin" aria-label="Spin"></button>
+  <button class="hot b3" data-act="sound" aria-label="Sound on/off"></button>
+  <button class="hot b4" data-act="spin" aria-label="Spin"></button>
 </div>
-<p class="help">Space / ↵ spin · C insert coin · Every win opens a project</p>
+
+<div class="pop" id="pop"></div>
+<div class="popbar" id="popbar"><small>Jackpot</small><b id="pTitle"></b><a id="pOpen" href="#">Open project →</a><button id="pAgain">Play again</button></div>
 
 <script src="/content.js"></script>
 <script>
@@ -119,97 +105,118 @@ a{color:inherit}
 const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
+const isImg=f=>/\.(jpe?g|png|webp|gif|avif)$/i.test(f||'');
 
-/* projects with a cover image */
-const PROJ=RAW.filter(r=>!(r[4]&&r[4].hidden)).map(r=>{const key=(r[4]&&r[4].key)||slug(r[0]);const m=MEDIA[key];
-  let cover=m&&(m.cover||(m.thumbs&&m.thumbs[0]));return cover&&/\.(jpe?g|png|webp|gif|avif)$/i.test(cover)?{title:r[0],id:'p-'+slug(r[0]),img:'/media/'+cover}:null}).filter(Boolean);
+/* projects (with a cover image) and their media */
+const PROJ=RAW.filter(r=>!(r[4]&&r[4].hidden)).map(r=>{
+  const key=(r[4]&&r[4].key)||slug(r[0]);const m=MEDIA[key];if(!m)return null;
+  const cover=isImg(m.cover)?m.cover:(m.thumbs||[]).find(isImg);if(!cover)return null;
+  const items=[];
+  for(const it of (m.gallery||[])){
+    if(it[0]==='i'&&isImg(it[1]))items.push({img:it[1]});
+    else if(it[0]==='v')items.push({vid:it[1],img:it[2]});
+    else if((it[0]==='F'||it[0]==='f'||it[0]==='y')&&isImg(it[2]))items.push({img:it[2]});
+  }
+  if(!items.length)items.push({img:cover});
+  return {title:r[0],id:'p-'+slug(r[0]),img:'/media/'+cover,items};
+}).filter(Boolean);
 if(PROJ.length<3){$('msg').textContent='No projects';return}
 
 /* reels */
-const REELS=3,LOOPS=6;let cellH=0;
-const reels=[...Array(REELS)].map((_,r)=>{
+const REELS=3,LOOPS=6,N=PROJ.length;let cellH=0;
+const reels=[...Array(REELS)].map(()=>{
   const order=PROJ.map((_,i)=>i).sort(()=>Math.random()-.5);
   const el=document.createElement('div');el.className='reel';
   const strip=document.createElement('div');strip.className='strip';
-  let html='';for(let l=0;l<LOOPS;l++)for(const i of order)html+=`<div class="cell" data-i="${i}"><img src="${esc(PROJ[i].img)}" alt="" loading="${l?'lazy':'eager'}" decoding="async"><span>${esc(PROJ[i].title)}</span></div>`;
-  strip.innerHTML=html;el.appendChild(strip);
-  return {el,strip,order,pos:Math.floor(Math.random()*order.length)};
+  let h='';for(let l=0;l<LOOPS;l++)for(const i of order)h+=`<div class="cell"><img src="${esc(PROJ[i].img)}" alt="" loading="${l<2?'eager':'lazy'}" decoding="async"><span>${esc(PROJ[i].title)}</span></div>`;
+  strip.innerHTML=h;el.appendChild(strip);$('reels').appendChild(el);
+  return {el,strip,order,pos:N+Math.floor(Math.random()*N)};
 });
-reels.forEach(r=>$('reels').appendChild(r.el));
-function layout(){cellH=reels[0].el.clientHeight/1.6;document.documentElement.style.setProperty('--ch',cellH+'px');reels.forEach(r=>place(r,r.pos,false))}
-function place(r,idx,anim,dur){const N=r.order.length;const y=-(idx*cellH)+(r.el.clientHeight-cellH)/2;
-  r.strip.style.transition=anim?`transform ${dur}ms cubic-bezier(.12,.6,.18,1)`:'none';r.strip.style.transform=`translateY(${y}px)`}
+const place=(r,idx,anim,dur)=>{r.strip.style.transition=anim?`transform ${dur}ms cubic-bezier(.12,.6,.18,1)`:'none';r.strip.style.transform=`translateY(${-(idx*cellH)+(r.el.clientHeight-cellH)/2}px)`};
+const layout=()=>{cellH=reels[0].el.clientHeight/1.6;document.documentElement.style.setProperty('--ch',cellH+'px');reels.forEach(r=>place(r,r.pos,false))};
 addEventListener('resize',layout);
 
-/* sound (tiny synth, off by default) */
+/* tiny synth, off until the sound button */
 let snd=false,ac=null;
 const beep=(f,d=.06,type='square',v=.04)=>{if(!snd)return;ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.value=v;o.connect(g).connect(ac.destination);const t=ac.currentTime;g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d)};
-$('sound').onclick=()=>{snd=!snd;$('sound').classList.toggle('down',snd);if(snd)beep(880,.08)};
 
-/* game state */
-let credits=3,won=0,busy=false;
+/* game */
+let credits=10,won=0,busy=false;
 const hud=()=>{$('credits').textContent='Credits '+String(credits).padStart(2,'0');$('hi').textContent='Won '+String(won).padStart(2,'0')};
 const say=h=>$('msg').innerHTML=h;
-function coin(){if(busy)return;credits=Math.min(credits+3,99);hud();beep(1320,.05);setTimeout(()=>beep(1760,.07),60);say('<span>Credits added</span><span class="blink">Pull the lever</span>')}
-
+const press=el=>{el.classList.add('press');setTimeout(()=>el.classList.remove('press'),140)};
+function coin(){if(busy)return;credits=Math.min(credits+10,99);hud();beep(1320,.05);setTimeout(()=>beep(1760,.07),60);say('<span>+10 credits</span><span class="blink">Press a button to spin</span>')}
 function spin(){
-  if(busy)return;
-  if(credits<=0){say('<b>Insert coin</b><span class="blink">Press C or the coin slot</span>');beep(180,.2,'sawtooth');return}
+  if(busy||$('pop').classList.contains('on'))return;
+  if(credits<=0){say('<b>Insert coin</b><span class="blink">Red switches · or C</span>');beep(180,.2,'sawtooth');return}
   busy=true;credits--;hud();$('screen').classList.remove('win');document.querySelectorAll('.cell.hit').forEach(c=>c.classList.remove('hit'));
   say('<span class="blink">· · ·</span>');
-  const N=PROJ.length;
-  /* about one spin in three is a win; otherwise often a near miss */
-  const win=Math.random()<.34||credits===0&&won===0;
-  const target=Math.floor(Math.random()*N);
-  const pick=[target,target,target];
-  if(!win){const near=Math.random()<.55;pick[1]=near?target:(target+1+Math.floor(Math.random()*(N-1)))%N;pick[2]=(target+1+Math.floor(Math.random()*(N-1)))%N;if(!near&&Math.random()<.5)pick[0]=(pick[2]+1)%N}
-  let tick=setInterval(()=>beep(220+Math.random()*80,.02),70);
+  const win=Math.random()<.3||(credits===0&&won===0);
+  const t=Math.floor(Math.random()*N),pick=[t,t,t];
+  const other=()=> (t+1+Math.floor(Math.random()*(N-1)))%N;
+  if(!win){const near=Math.random()<.55;pick[2]=other();if(!near){pick[1]=other();if(Math.random()<.5)pick[0]=other()}}
+  const tick=setInterval(()=>beep(220+Math.random()*80,.02),70);
   reels.forEach((r,k)=>{
-    const want=r.order.indexOf(pick[k]);
-    const base=Math.floor(r.pos/N)*N;
-    let idx=base+N*(2+k)+want; /* spin forward a few loops */
-    if(idx>=N*LOOPS-1)idx=N+want;
-    /* jump back to an equivalent position before spinning so we never run out of strip */
-    const start=(r.pos%N);place(r,start,false);r.strip.offsetHeight;
-    const dur=1300+k*550;
-    place(r,N*(2+k)+want,true,dur);r.pos=N*(2+k)+want;
-    setTimeout(()=>{beep(520-k*60,.05,'triangle',.06);if(k===REELS-1){clearInterval(tick);done(win,pick[0])}},dur);
+    place(r,N+(r.pos%N),false);r.strip.offsetHeight;
+    const dest=N*(3+k)+r.order.indexOf(pick[k]),dur=1300+k*550;
+    place(r,dest,true,dur);r.pos=dest;
+    setTimeout(()=>{beep(520-k*60,.05,'triangle',.06);if(k===REELS-1){clearInterval(tick);done(win,t)}},dur);
   });
 }
 function done(win,i){
-  /* normalise positions to the first loop */
-  const N=PROJ.length;reels.forEach(r=>{r.pos=N+(r.pos%N);place(r,r.pos,false)});
-  if(win){
-    won++;hud();const p=PROJ[i];
-    $('screen').classList.add('win');reels.forEach(r=>{const c=r.strip.children[r.pos];c&&c.classList.add('hit')});
-    $('marquee').classList.add('flash');setTimeout(()=>$('marquee').classList.remove('flash'),1300);
-    [988,1319,1568,2093].forEach((f,k)=>setTimeout(()=>beep(f,.12,'square',.05),k*110));
-    let n=0;const fl=setInterval(()=>{$('screen').classList.toggle('inv');if(++n>5){clearInterval(fl);$('screen').classList.remove('inv')}},110);
-    say(`<b>${esc(p.title)}</b><span>Jackpot — opening <a href="/#${esc(p.id)}">now →</a></span>`);
-    setTimeout(()=>{location.href='/#'+p.id},2200);
-  }else{
-    busy=false;beep(160,.18,'sawtooth',.03);
-    say(credits>0?'<span>No match</span><span class="blink">Try again</span>':'<b>Game over</b><span class="blink">Insert coin to play again</span>');
-  }
+  reels.forEach(r=>{r.pos=N+(r.pos%N);place(r,r.pos,false)});
+  if(!win){busy=false;beep(160,.18,'sawtooth',.03);say(credits>0?'<span>No match</span><span class="blink">Spin again</span>':'<b>Game over</b><span class="blink">Insert coin · red switches</span>');return}
+  won++;hud();const p=PROJ[i];
+  $('screen').classList.add('win');reels.forEach(r=>{const c=r.strip.children[r.pos];c&&c.classList.add('hit')});
+  [988,1319,1568,2093].forEach((f,k)=>setTimeout(()=>beep(f,.12,'square',.05),k*110));
+  let n=0;const fl=setInterval(()=>{$('screen').classList.toggle('inv');if(++n>5){clearInterval(fl);$('screen').classList.remove('inv')}},110);
+  say(`<b>${esc(p.title)}</b><span>Jackpot</span>`);
+  setTimeout(()=>jackpot(p),700);
 }
 
-/* lever: click or drag down */
-const lever=$('lever');let ly=null;
-const pull=()=>{lever.classList.add('pulled');beep(140,.08,'triangle',.06);setTimeout(()=>lever.classList.remove('pulled'),260);spin()};
-lever.addEventListener('pointerdown',e=>{ly=e.clientY;lever.setPointerCapture(e.pointerId)});
-lever.addEventListener('pointerup',()=>{ly=null;pull()});
-$('spin').onclick=()=>{$('spin').classList.add('down');setTimeout(()=>$('spin').classList.remove('down'),120);spin()};
-$('coin').onclick=coin;
-/* joystick: wiggle + nudges a reel up/down for fun (only when idle) */
-const knob=$('knob'),stick=$('stick');let sx=null;
-stick.addEventListener('pointerdown',e=>{sx=[e.clientX,e.clientY];stick.setPointerCapture(e.pointerId)});
-stick.addEventListener('pointermove',e=>{if(!sx)return;const dx=Math.max(-1,Math.min(1,(e.clientX-sx[0])/30)),dy=Math.max(-1,Math.min(1,(e.clientY-sx[1])/30));knob.style.transform=`rotate(${dx*22}deg) rotateX(${-dy*22}deg)`});
-stick.addEventListener('pointerup',()=>{sx=null;knob.style.transform='';beep(300,.03)});
-addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();pull()} if(e.key==='c'||e.key==='C')coin();
-  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){knob.style.transform=`rotate(${e.key==='ArrowLeft'?-22:22}deg)`;setTimeout(()=>knob.style.transform='',160);beep(300,.03)}});
+/* every image of the project pops up around the cabinet */
+function jackpot(p){
+  const pop=$('pop');pop.innerHTML='';pop.classList.add('on');
+  const W=innerWidth,H=innerHeight,list=p.items.slice(0,18),n=list.length;
+  const mob=W<700,size=mob?Math.max(110,W*.36):Math.max(150,Math.min(W,H*1.4)*.17);
+  list.forEach((it,k)=>{
+    const d=document.createElement('div');d.className='pi';
+    /* spread around a ring, a bit of chaos, never all on the centre */
+    const a=(k/n)*Math.PI*2+Math.random()*.5-.25,rx=W*(mob?.33:.36),ry=H*(mob?.36:.34);
+    const x=W/2+Math.cos(a)*rx*(0.75+Math.random()*.35),y=H/2+Math.sin(a)*ry*(0.75+Math.random()*.35);
+    const w=size*(0.8+Math.random()*.5);
+    d.style.cssText=`left:${Math.max(w/2,Math.min(W-w/2,x))}px;top:${Math.max(w*.4+30,Math.min(H-w*.5-60,y))}px;width:${w}px;aspect-ratio:${[4/5,1,16/9,3/4][k%4]};z-index:${k+1}`;
+    d.innerHTML=it.vid?`<video src="/media/${esc(it.vid)}" poster="${it.img?'/media/'+esc(it.img):''}" muted loop playsinline autoplay></video>`:`<img src="/media/${esc(it.img)}" alt="" decoding="async">`;
+    d.onclick=e=>{e.stopPropagation();location.href='/#'+p.id};
+    /* a missing or broken file: fall back to the poster, else drop the tile */
+    const v=d.querySelector('video'),im=d.querySelector('img');
+    if(v)v.addEventListener('error',()=>{if(it.img){d.innerHTML=`<img src="/media/${esc(it.img)}" alt="">`;d.querySelector('img').onerror=()=>d.remove()}else d.remove()},true);
+    if(im)im.onerror=()=>d.remove();
+    pop.appendChild(d);
+    setTimeout(()=>{d.classList.add('in');beep(600+k*40,.03,'triangle',.04)},120+k*110);
+  });
+  setTimeout(()=>pop.classList.add('dim'),100);
+  $('pTitle').textContent=p.title;$('pOpen').href='/#'+p.id;
+  setTimeout(()=>$('popbar').classList.add('on'),300+n*110);
+}
+function closePop(){const pop=$('pop');[...pop.children].forEach((c,k)=>setTimeout(()=>c.classList.remove('in'),k*30));pop.classList.remove('dim');$('popbar').classList.remove('on');
+  setTimeout(()=>{pop.classList.remove('on');pop.innerHTML='';busy=false;say('<span class="blink">Press a button to spin</span>')},450)}
+$('pAgain').onclick=closePop;$('pop').onclick=closePop;
 
-/* clock, like the main site */
-const clk=()=>{const d=new Date();$('clock').textContent=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'})};clk();setInterval(clk,1000);
+/* controls */
+document.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',()=>{press(b);
+  if(b.dataset.act==='spin')spin();
+  if(b.dataset.act==='sound'){snd=!snd;beep(880,.08);say(snd?'<span>Sound on</span>':'<span>Sound off</span>')}}));
+$('coin').onclick=()=>{press($('coin'));coin()};
+$('stick').onclick=()=>{press($('stick'));beep(140,.08,'triangle',.06);spin()};
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&$('pop').classList.contains('on'))return closePop();
+  if(e.key===' '||e.key==='Enter'){e.preventDefault();if($('pop').classList.contains('on'))return closePop();press(document.querySelector('.b1'));spin()}
+  if(e.key==='c'||e.key==='C'){press($('coin'));coin()}
+  if(e.key==='ArrowDown'){press($('stick'));spin()}
+});
+
+const clk=()=>{$('clock').textContent=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'})};clk();setInterval(clk,1000);
 hud();requestAnimationFrame(layout);
 })();
 </script>
