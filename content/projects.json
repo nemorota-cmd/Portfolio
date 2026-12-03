@@ -1281,6 +1281,10 @@
       "media": [
         {
           "type": "image",
+          "file": "/media/numoda/numoda-live-01.webp"
+        },
+        {
+          "type": "image",
           "file": "/media/numoda/numoda-12.webp"
         },
         {
@@ -1381,6 +1385,18 @@
         {
           "type": "image",
           "file": "/media/numoda/capture-d-ecran-2026-11-30-a-17-26-38.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/numoda/numoda-web-02.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/numoda/numoda-web-03.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/numoda/numoda-web-04.webp"
         }
       ],
       "credits": [
@@ -1916,6 +1932,15 @@
       "hidden": false,
       "cover": "/media/max-style/max-style-v04-still1.webp",
       "media": [
+        {
+          "type": "loop",
+          "file": "/media/max-style/max-style-live-01-loop.mp4",
+          "poster": "/media/max-style/max-style-live-01-still.webp"
+        },
+        {
+          "type": "image",
+          "file": "/media/max-style/max-style-live-02.webp"
+        },
         {
           "type": "loop",
           "file": "/media/max-style/max-style-v01-loop.mp4",
